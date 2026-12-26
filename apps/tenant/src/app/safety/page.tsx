@@ -27,6 +27,16 @@ export default function SafetyPage() {
             <Stamp tier="visited" /> {guide.visited}
           </p>
         </Section>
+        <Section title={guide.viewHeading}>
+          <ul className="plain">
+            {guide.view.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </Section>
+        <Section title={guide.paying}>
+          <p>{guide.payingText}</p>
+        </Section>
         <Section title={guide.signsHeading}>
           <ul className="plain">
             {guide.signs.map((sign) => (
@@ -36,6 +46,9 @@ export default function SafetyPage() {
         </Section>
         <Section title={guide.reportHeading}>
           <p>{guide.report}</p>
+        </Section>
+        <Section title={guide.scamHeading}>
+          <p>{guide.scam}</p>
         </Section>
         <Section title={guide.notHeading}>
           <p>{guide.not}</p>

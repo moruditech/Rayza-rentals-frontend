@@ -34,6 +34,7 @@ export const FOOTER = {
         { href: '/about', label: 'About' },
         { href: '/terms', label: 'Terms of use' },
         { href: '/privacy', label: 'Privacy notice' },
+        { href: '/popia', label: 'POPIA terms' },
       ],
     },
   ],

@@ -10,3 +10,5 @@ matters more, so the tenant policy allows inline scripts. The two dashboards do 
 
 - Small buttons, menu items and section chips are 44 px high on phones (NFR-U1).
 - Sidebar group labels and the dark-mode "System status" badge have more contrast (WCAG 2.2 AA).
+
+- Legal pages (About, Safety guide, Terms, Privacy) rewritten and a POPIA terms page added at /popia, on request. Company details are in COMPANY in packages/content/src/pages.ts. The text still needs legal review.

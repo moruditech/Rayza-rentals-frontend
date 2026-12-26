@@ -1,7 +1,7 @@
 import type { Sitemap } from '@rayza/api-client';
 import { AREA_INDEX_MIN_ROOMS } from '@rayza/content';
 
-const PAGES = ['/', '/safety', '/about', '/terms', '/privacy'];
+const PAGES = ['/', '/safety', '/about', '/terms', '/privacy', '/popia'];
 
 export function sitemapEntries(data: Sitemap, siteUrl: string) {
   return [

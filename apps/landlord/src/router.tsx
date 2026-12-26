@@ -19,6 +19,7 @@ export const router = createBrowserRouter([
       { path: '/contact-admin', lazy: () => import('./routes/contact-admin/contact-admin') },
       { path: '/terms', lazy: () => import('./routes/terms/terms') },
       { path: '/privacy', lazy: () => import('./routes/privacy/privacy') },
+      { path: '/popia', lazy: () => import('./routes/popia/popia') },
       {
         element: <RequireSession />,
         children: [

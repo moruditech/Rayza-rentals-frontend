@@ -62,6 +62,7 @@ export function AppShell({
         { href: '/contact-admin', label: LANDLORD_NAV.contact, icon: 'help' },
         { href: '/terms', label: LANDLORD_NAV.terms },
         { href: '/privacy', label: LANDLORD_NAV.privacy },
+        { href: '/popia', label: LANDLORD_NAV.popia },
       ]}
       user={{
         name: account.fullName,

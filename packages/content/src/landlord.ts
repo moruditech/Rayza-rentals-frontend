@@ -1,5 +1,5 @@
 /** Wording of the landlord website, copied from the landlord prototype unless marked "new". */
-import type { DocPageContent } from './pages';
+import { PRIVACY, TERMS, type DocPageContent } from './pages';
 
 export const LANDLORD_NAV = {
   overview: 'Overview',
@@ -9,6 +9,7 @@ export const LANDLORD_NAV = {
   contact: 'Contact Admin',
   terms: 'Terms of use',
   privacy: 'Privacy notice',
+  popia: 'POPIA terms',
   availability: 'Availability',
   signIn: 'Sign in',
   signOut: 'Sign out',
@@ -171,40 +172,6 @@ export const PROBLEMS = {
   },
 } as const;
 
-export const LANDLORD_TERMS: DocPageContent = {
-  title: 'Terms of use',
-  lede: 'Plain-language summary for the Rayza Rentals Platform. Full text follows legal review.',
-  sections: [
-    {
-      heading: 'Advertiser only',
-      text: 'Rayza Rentals, operated by LekkerQ (Pty) Ltd, advertises rooms and checks landlords. It is not a party to any lease.',
-    },
-    {
-      heading: 'No payments',
-      text: 'The platform does not take rent, deposits or fees in version 1.',
-    },
-    {
-      heading: 'Your listings',
-      text: 'You are responsible for the accuracy of what you advertise. We can hide a listing or suspend an account after a report.',
-    },
-  ],
-};
-
-export const LANDLORD_PRIVACY: DocPageContent = {
-  title: 'Privacy notice',
-  lede: LANDLORD_TERMS.lede,
-  sections: [
-    {
-      heading: 'What we keep',
-      text: 'Your name, numbers, email, address and documents are encrypted. Documents are deleted within 30 days of a decision.',
-    },
-    {
-      heading: 'Who sees it',
-      text: 'Tenants see your number only after they tap Call or WhatsApp. Only administrators can see documents and your street address.',
-    },
-    {
-      heading: 'Your rights under POPIA',
-      text: 'You can ask us to delete your personal data at any time from your account page.',
-    },
-  ],
-};
+/** Landlords see the same legal text as tenants. */
+export const LANDLORD_TERMS: DocPageContent = TERMS;
+export const LANDLORD_PRIVACY: DocPageContent = PRIVACY;
