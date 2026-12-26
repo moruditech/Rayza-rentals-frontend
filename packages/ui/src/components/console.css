@@ -1,0 +1,156 @@
+/* Styles the landlord and admin dashboards share. */
+@layer pages {
+  .auths {
+    min-height: 100vh;
+    display: grid;
+    background: var(--paper);
+  }
+  .auths-l {
+    background: var(--foot);
+    color: #e6ebee;
+    padding: 24px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .auths-l .word {
+    color: #fff;
+  }
+  .auths-l h1 {
+    font: 800 clamp(38px, 6vw, 68px) / 0.95 var(--f);
+    font-stretch: 75%;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .auths-l .lede {
+    color: #a3b2bd;
+    max-width: 42ch;
+  }
+  .ben {
+    border-top: 1px solid #26323d;
+  }
+  .ben div {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #26323d;
+    color: #a3b2bd;
+  }
+  .ben dt {
+    color: #fff;
+    font-weight: 700;
+  }
+  .auths-r {
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+  }
+  .auth-f {
+    width: min(420px, 100%);
+  }
+  .auth-f a {
+    font-weight: 500;
+  }
+  .auth-f .btn.block {
+    margin-top: 6px;
+  }
+  .offline {
+    padding: 10px 16px;
+  }
+  .retry {
+    margin-top: 16px;
+  }
+  @media (min-width: 900px) {
+    .auths {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+    .auths-l {
+      padding: 44px 52px;
+      justify-content: space-between;
+    }
+    .auths-r {
+      padding: 48px;
+    }
+  }
+  @media (max-width: 899px) {
+    .auths .ben {
+      display: none;
+    }
+  }
+  .ov {
+    display: grid;
+    gap: 20px;
+  }
+  .ov-l,
+  .ov-r {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    min-width: 0;
+  }
+  .fr {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fr:last-child {
+    border-bottom: 0;
+  }
+  .fr-t {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14.5px;
+  }
+  .fr .m {
+    height: 6px;
+    background: var(--rule);
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .fr .m i {
+    display: block;
+    height: 100%;
+    background: var(--veld);
+  }
+  .fr.low .m i {
+    background: var(--warn);
+  }
+  .fr.low b {
+    color: var(--warn);
+  }
+  .bar-a {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .cl {
+    list-style: none;
+    padding: 0;
+  }
+  .cl li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cl .ok {
+    color: var(--veld);
+  }
+  .cl .no {
+    color: var(--bad);
+  }
+  @media (min-width: 1150px) {
+    .ov {
+      grid-template-columns: minmax(0, 1fr) 340px;
+    }
+  }
+}

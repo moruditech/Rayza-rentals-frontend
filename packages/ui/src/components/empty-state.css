@@ -1,0 +1,19 @@
+@layer components {
+  .empty {
+    padding: 48px 0;
+    max-width: 46ch;
+  }
+  .empty h3 {
+    font: 800 28px/1.05 var(--f);
+    font-stretch: 75%;
+    margin-bottom: 10px;
+  }
+  .empty p {
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .empty-a {
+    padding: 22px 20px;
+    color: var(--muted);
+  }
+}

@@ -1,0 +1,64 @@
+@layer components {
+  .more {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+  }
+  .more {
+    position: relative;
+  }
+  .more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-width: 40px;
+    padding: 0 10px;
+  }
+  .more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .more .menu {
+    position: absolute;
+    right: 0;
+    top: 44px;
+    z-index: 15;
+    min-width: 170px;
+    background: var(--paper);
+    border: 1px solid var(--rule2);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    padding: 4px;
+  }
+  .mi {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    background: none;
+    border: 0;
+    border-radius: 3px;
+    text-align: left;
+    font: 500 15px var(--f);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .mi:hover {
+    background: var(--wash);
+  }
+  .mi.dng {
+    color: var(--bad);
+  }
+  .more {
+    display: flex;
+  }
+  .more > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* 44 px on phones (NFR-U1). Wider screens keep the prototype sizes. */
+  @media (max-width: 699px) {
+    .mi {
+      min-height: 44px;
+    }
+  }
+}

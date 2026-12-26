@@ -1,0 +1,4 @@
+{
+  "extends": "@rayza/config/tsconfig/base.json",
+  "include": ["src"]
+}

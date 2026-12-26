@@ -1,0 +1,128 @@
+@layer components {
+  .rows {
+    list-style: none;
+    padding: 0;
+  }
+  .row-l {
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row-a {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .row-a:hover {
+    background: var(--wash);
+  }
+  .ph img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .rb {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding-right: 44px;
+  }
+  .row-a:hover .t {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .rent {
+    font: 800 38px/1 var(--f);
+    font-stretch: 75%;
+    letter-spacing: -0.025em;
+  }
+  .rent-m {
+    font: 800 28px/1 var(--f);
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+  }
+  .rent-m small {
+    font: 500 13.5px var(--f);
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .rr {
+    display: none;
+  }
+  .per {
+    display: block;
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .save {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .save:hover {
+    background: var(--wash);
+  }
+  .save[aria-pressed='true'] svg {
+    fill: currentColor;
+  }
+  @media (min-width: 700px) {
+    .row-a {
+      grid-template-columns: 208px minmax(0, 1fr) 150px;
+      gap: 28px;
+      padding: 22px 12px;
+      margin: 0 -12px;
+    }
+    .rb {
+      padding-right: 0;
+    }
+    .rent-m {
+      display: none;
+    }
+    .rr {
+      display: block;
+      text-align: right;
+    }
+    .save {
+      right: 2px;
+      top: auto;
+      bottom: 14px;
+    }
+  }
+  .rent-s {
+    font: 800 26px/1 var(--f);
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+  }
+  .rent-s small {
+    font: 500 13.5px var(--f);
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+}

@@ -1,0 +1,7 @@
+@layer base {
+  .wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+}

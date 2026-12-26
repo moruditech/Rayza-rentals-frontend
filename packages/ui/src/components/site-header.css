@@ -1,0 +1,52 @@
+@layer components {
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top-in {
+    display: flex;
+    align-items: center;
+    gap: 8px 32px;
+    flex-wrap: wrap;
+    min-height: 68px;
+  }
+  .nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 22px;
+  }
+  .nav a,
+  .saved-l {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 46px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .nav a[aria-current='page'],
+  .saved-l[aria-current='page'] {
+    box-shadow: inset 0 -3px 0 var(--hivis);
+  }
+  .saved-l {
+    margin-left: auto;
+  }
+  @media (min-width: 760px) {
+    .nav {
+      order: 0;
+      width: auto;
+      overflow: visible;
+    }
+    .nav a,
+    .saved-l {
+      min-height: 68px;
+    }
+  }
+}

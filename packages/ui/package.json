@@ -1,0 +1,30 @@
+{
+  "name": "@rayza/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./preview": "./src/preview/index.ts",
+    "./styles/tenant.css": "./src/styles/tenant.css",
+    "./styles/dashboard.css": "./src/styles/dashboard.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@rayza/content": "0.0.0",
+    "@rayza/utils": "0.0.0"
+  },
+  "devDependencies": {
+    "@rayza/config": "0.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8"
+  }
+}

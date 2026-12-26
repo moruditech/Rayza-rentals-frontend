@@ -1,0 +1,81 @@
+@layer components {
+  .sn {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: 700 13.5px var(--f);
+  }
+  [aria-current='step'] .sn {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .sn.dn {
+    background: var(--veld);
+    border-color: var(--veld);
+    color: var(--on-veld);
+  }
+  .stepper {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    border-bottom: 1px solid var(--rule);
+    overflow-x: auto;
+  }
+  .stepper li {
+    flex: 1;
+    min-width: 0;
+  }
+  .stepper button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 58px;
+    padding: 0 12px;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    font: 600 15px var(--f);
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .stepper button[aria-current='step'] {
+    color: var(--ink);
+    border-bottom-color: var(--hivis);
+  }
+  .stepper .sn {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .stepper [aria-current='step'] .sn {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (max-width: 699px) {
+    .stepper .sl {
+      display: none;
+    }
+    .stepper [aria-current='step'] .sl {
+      display: inline;
+    }
+  }
+  .stepper li {
+    flex: 1 1 auto;
+  }
+  .stepper button {
+    padding: 0 10px;
+    gap: 8px;
+    font-size: 14.5px;
+  }
+  .stepper .sl {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

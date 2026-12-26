@@ -1,0 +1,114 @@
+# Render Blueprint. Values marked "sync: false" are typed into Render, never committed.
+services:
+  - type: web
+    name: rayza-tenant
+    runtime: node
+    buildCommand: npm ci --include=dev && npm run build -w @rayza/tenant
+    startCommand: npm run start -w @rayza/tenant
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_LANDLORD_URL
+        sync: false
+      - key: API_INTERNAL_URL
+        sync: false
+      - key: IMAGE_ORIGINS
+        sync: false
+      - key: REVALIDATE_SECRET
+        sync: false
+      - key: TENANT_SERVER_SECRET
+        sync: false
+
+  - type: web
+    name: rayza-landlord
+    runtime: static
+    buildCommand: npm ci --include=dev && npm run build -w @rayza/landlord
+    staticPublishPath: apps/landlord/dist
+    autoDeployTrigger: checksPass
+    headers:
+      - path: /*
+        name: Strict-Transport-Security
+        value: 'max-age=31536000'
+      - path: /*
+        name: X-Content-Type-Options
+        value: 'nosniff'
+      - path: /*
+        name: Referrer-Policy
+        value: 'no-referrer'
+      - path: /*
+        name: Permissions-Policy
+        value: 'camera=(), microphone=(), geolocation=(), payment=()'
+      - path: /*
+        name: X-Frame-Options
+        value: 'DENY'
+      - path: /*
+        name: Content-Security-Policy
+        value: "frame-ancestors 'none'"
+      - path: /*
+        name: X-Robots-Tag
+        value: 'noindex, nofollow'
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_SITE_URL
+        sync: false
+      - key: VITE_IMAGE_ORIGINS
+        sync: false
+
+  - type: web
+    name: rayza-admin
+    runtime: static
+    buildCommand: npm ci --include=dev && npm run build -w @rayza/admin
+    staticPublishPath: apps/admin/dist
+    autoDeployTrigger: checksPass
+    headers:
+      - path: /*
+        name: Strict-Transport-Security
+        value: 'max-age=31536000'
+      - path: /*
+        name: X-Content-Type-Options
+        value: 'nosniff'
+      - path: /*
+        name: Referrer-Policy
+        value: 'no-referrer'
+      - path: /*
+        name: Permissions-Policy
+        value: 'camera=(), microphone=(), geolocation=(), payment=()'
+      - path: /*
+        name: X-Frame-Options
+        value: 'DENY'
+      - path: /*
+        name: Content-Security-Policy
+        value: "frame-ancestors 'none'"
+      - path: /*
+        name: X-Robots-Tag
+        value: 'noindex, nofollow'
+      - path: /*
+        name: Cache-Control
+        value: 'no-store'
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_SITE_URL
+        sync: false
+      - key: VITE_IMAGE_ORIGINS
+        sync: false
+      - key: VITE_IDLE_MINUTES
+        value: '15'

@@ -1,0 +1,121 @@
+import type { Listing, ListingStats, Property } from '@rayza/api-client';
+import { LISTING_STATUS_LABELS, ROOM_TYPE_LABELS, ROOMS } from '@rayza/content';
+
+export interface Room {
+  listing: Listing;
+  title: string;
+  area: string;
+  landmark: string;
+  views: number;
+  contacts: number;
+  /** Null unless the room is live. */
+  daysLeft: number | null;
+}
+
+const DAY_MS = 86_400_000;
+
+export function daysLeft(expiresAt: string | null, now: Date): number | null {
+  if (expiresAt === null) return null;
+  return Math.max(0, Math.ceil((Date.parse(expiresAt) - now.getTime()) / DAY_MS));
+}
+
+export function buildRooms(
+  listings: Listing[],
+  stats: ListingStats['items'],
+  properties: Property[],
+  now: Date,
+): Room[] {
+  return listings.map((listing) => {
+    const counted = stats.find((item) => item.listingId === listing.id);
+    const property = properties.find((item) => item.id === listing.propertyId);
+    const area = listing.area?.name ?? property?.areaName ?? ROOMS.yourArea;
+    const type = listing.roomType ? ROOM_TYPE_LABELS[listing.roomType] : ROOMS.genericRoom;
+    return {
+      listing,
+      title: `${type} in ${area}`,
+      area,
+      landmark: property?.landmarks || ROOMS.noLandmark,
+      views: counted?.totalViews ?? 0,
+      contacts: counted?.totalContacts ?? 0,
+      daysLeft: listing.status === 'active' ? daysLeft(listing.expiresAt, now) : null,
+    };
+  });
+}
+
+export type TabId = 'all' | 'active' | 'pending_review' | 'draft' | 'more';
+
+const NEEDS_ACTION: readonly Listing['status'][] = ['rejected', 'flagged', 'paused', 'expired'];
+
+export function inTab(room: Room, tab: TabId): boolean {
+  if (tab === 'all') return true;
+  if (tab === 'more') return NEEDS_ACTION.includes(room.listing.status);
+  return room.listing.status === tab;
+}
+
+export type SortKey = 'room' | 'status' | 'rent' | 'views' | 'contacts' | 'expires';
+export interface Sort {
+  key: SortKey;
+  direction: 1 | -1;
+}
+
+const SORT_VALUE: Record<SortKey, (room: Room) => string | number> = {
+  room: (room) => room.title,
+  status: (room) => LISTING_STATUS_LABELS[room.listing.status],
+  rent: (room) => room.listing.rentCents ?? 0,
+  views: (room) => room.views,
+  contacts: (room) => room.contacts,
+  expires: (room) => room.daysLeft ?? 999,
+};
+
+export function sortRooms(rooms: Room[], { key, direction }: Sort): Room[] {
+  const value = SORT_VALUE[key];
+  return [...rooms].sort((a, b) => {
+    const x = value(a);
+    const y = value(b);
+    return (x > y ? 1 : x < y ? -1 : 0) * direction;
+  });
+}
+
+/** The same column again reverses it. Text starts A to Z, numbers start high. */
+export function nextSort(current: Sort, key: SortKey): Sort {
+  if (current.key === key) return { key, direction: current.direction === 1 ? -1 : 1 };
+  return { key, direction: key === 'room' || key === 'status' ? 1 : -1 };
+}
+
+export type RoomAction = 'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew';
+export interface ActionButton {
+  action: RoomAction;
+  label: string;
+  danger?: boolean;
+}
+
+/** Only what the API allows from each status. */
+export function roomActions(status: Listing['status']): {
+  main: ActionButton | null;
+  more: ActionButton[];
+} {
+  const { actions } = ROOMS;
+  const remove: ActionButton = { action: 'delete', label: actions.delete, danger: true };
+  const edit: ActionButton = { action: 'edit', label: actions.edit };
+  const rented: ActionButton = { action: 'rented', label: actions.rented };
+  const renew: ActionButton = { action: 'renew', label: actions.renew };
+  switch (status) {
+    case 'draft':
+    case 'rejected':
+      return { main: { action: 'edit', label: actions.continue }, more: [remove] };
+    case 'active':
+      return { main: edit, more: [{ action: 'pause', label: actions.pause }, rented] };
+    case 'paused':
+      return { main: renew, more: [{ action: 'resume', label: actions.resume }, edit] };
+    case 'expired':
+      return { main: renew, more: [edit] };
+    case 'flagged':
+      return { main: edit, more: [rented] };
+    case 'rented':
+      return { main: null, more: [remove] };
+    default:
+      return { main: null, more: [] };
+  }
+}
+
+export type Tier = 'registered' | 'documents_checked' | 'visited';

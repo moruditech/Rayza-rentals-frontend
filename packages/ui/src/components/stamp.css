@@ -1,0 +1,25 @@
+@layer components {
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px 2px 6px;
+    border-radius: 3px;
+    font: 600 13px/1.45 var(--f);
+    white-space: nowrap;
+  }
+  .s-vis {
+    background: var(--veld);
+    color: var(--on-veld);
+  }
+  .s-doc {
+    color: var(--veld);
+    box-shadow: inset 0 0 0 1.5px var(--veld);
+    background: var(--veld-wash);
+  }
+  .s-reg {
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1.5px var(--rule);
+    padding-left: 9px;
+  }
+}

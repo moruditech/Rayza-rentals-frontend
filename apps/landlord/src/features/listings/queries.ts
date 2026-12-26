@@ -1,0 +1,105 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ROOMS } from '@rayza/content';
+import { useToast } from '@rayza/ui';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router';
+import { landlordApi, publicApi } from '../../lib/api';
+import { hasCode, problemText } from '../../lib/problem';
+import { attentionFor } from './attention';
+import { buildRooms, type RoomAction } from './model';
+
+export const useListings = () =>
+  useQuery({
+    queryKey: ['listings'],
+    queryFn: ({ signal }) => landlordApi.listings({ signal }),
+  });
+
+export const useProperties = () =>
+  useQuery({
+    queryKey: ['properties'],
+    queryFn: ({ signal }) => landlordApi.properties({ signal }),
+  });
+
+export const useStats = () =>
+  useQuery({
+    queryKey: ['stats'],
+    queryFn: ({ signal }) => landlordApi.stats(undefined, { signal }),
+  });
+
+export const useVerifications = () =>
+  useQuery({
+    queryKey: ['verifications'],
+    queryFn: ({ signal }) => landlordApi.verifications({ signal }),
+  });
+
+export const useLocations = () =>
+  useQuery({
+    queryKey: ['locations'],
+    queryFn: ({ signal }) => publicApi.locations({ signal }),
+  });
+
+/** Everything the overview, the table and the menu counts show. */
+export function useRooms() {
+  const listings = useListings();
+  const properties = useProperties();
+  const stats = useStats();
+  const verifications = useVerifications();
+  const all = [listings, properties, stats, verifications];
+
+  const rooms = useMemo(
+    () =>
+      buildRooms(
+        listings.data?.items ?? [],
+        stats.data?.items ?? [],
+        properties.data?.items ?? [],
+        new Date(),
+      ),
+    [listings.data, stats.data, properties.data],
+  );
+  const tier = verifications.data?.tier;
+  const hasDocuments = (verifications.data?.items ?? []).some(
+    (item) => item.kind === 'documents' && item.status !== 'rejected',
+  );
+
+  return {
+    rooms,
+    tier,
+    attention: attentionFor(rooms, tier, hasDocuments),
+    ready: all.every((query) => query.data !== undefined),
+    loaded: listings.data !== undefined,
+    error: all.find((query) => query.isError && query.data === undefined)?.error,
+    retry: () => all.forEach((query) => void query.refetch()),
+  };
+}
+
+export function useRoomAction() {
+  const client = useQueryClient();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const refresh = () => {
+    client.invalidateQueries({ queryKey: ['listings'] });
+    client.invalidateQueries({ queryKey: ['stats'] });
+  };
+  const mutation = useMutation({
+    mutationFn: async ({ id, action }: { id: string; action: Exclude<RoomAction, 'edit'> }) => {
+      if (action === 'delete') await landlordApi.deleteListing(id);
+      else await landlordApi.listingAction(id, action);
+    },
+    onSuccess: (_reply, { action }) => {
+      toast(ROOMS.done[action]);
+      refresh();
+    },
+    onError: (error) => {
+      toast(hasCode(error, 'CONFLICT', 'NOT_FOUND') ? ROOMS.changed : problemText(error), 'bad');
+      refresh();
+    },
+  });
+
+  return {
+    busy: mutation.isPending,
+    run: (id: string, action: RoomAction) => {
+      if (action === 'edit') void navigate(`/listings/${id}/edit`);
+      else mutation.mutate({ id, action });
+    },
+  };
+}

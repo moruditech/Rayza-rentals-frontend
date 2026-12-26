@@ -1,0 +1,19 @@
+@layer components {
+  .callout {
+    border-left: 5px solid var(--hivis);
+    padding: 6px 0 6px 14px;
+    font-size: 15px;
+  }
+  .callout.bad {
+    border-color: var(--bad);
+  }
+  .callout.ok {
+    border-color: var(--veld);
+  }
+  .callout.info {
+    border-color: var(--focus);
+  }
+  .callout b {
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,102 @@
+@layer components {
+  .mast {
+    padding: 36px 0 30px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mast-in {
+    display: grid;
+    gap: 28px;
+    align-items: end;
+  }
+  .mast h1 {
+    font: 800 clamp(44px, 8vw, 84px)/0.92 var(--f);
+    font-stretch: 75%;
+    letter-spacing: -0.035em;
+  }
+  .dek {
+    margin-top: 18px;
+    font-size: 19px;
+    max-width: 42ch;
+    color: var(--muted);
+  }
+  .dek b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .legend summary {
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+  }
+  .legend summary::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform 0.15s;
+  }
+  .legend[open] summary::after {
+    transform: rotate(-135deg);
+  }
+  .legend dl > div {
+    display: grid;
+    grid-template-columns: minmax(150px, 185px) 1fr;
+    align-items: start;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .legend dt {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @media (min-width: 900px) {
+    .mast {
+      padding: 52px 0 40px;
+    }
+    .mast-in {
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      gap: 64px;
+    }
+    .legend summary {
+      display: none;
+    }
+    .legend dl {
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+  .strip {
+    background: var(--hivis);
+    color: var(--hivis-ink);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .strip .wrap {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  .strip a {
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .legend::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+  }
+  @supports not selector(::details-content) {
+    @media (min-width: 900px) {
+      .legend summary {
+        display: flex;
+      }
+    }
+  }
+}

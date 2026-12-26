@@ -1,0 +1,33 @@
+@layer components {
+  @media (min-width: 960px) {
+    .dock {
+      display: none;
+    }
+  }
+  .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    gap: 10px;
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+  }
+  .dock .btn {
+    flex: 1;
+  }
+  @media (min-width: 960px) {
+    .dock {
+      display: none;
+    }
+  }
+  .dock .sv {
+    flex: none;
+    width: 48px;
+    padding: 0;
+  }
+  .dock .sv[aria-pressed='true'] svg {
+    fill: currentColor;
+  }
+}

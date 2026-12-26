@@ -1,0 +1,15 @@
+@layer components {
+  .lede {
+    margin: 16px 0 30px;
+    font-size: 19px;
+    max-width: 52ch;
+    color: var(--muted);
+  }
+  .t {
+    font: 700 18px/1.25 var(--f);
+  }
+  .d {
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+}

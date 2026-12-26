@@ -1,0 +1,24 @@
+{
+  "name": "@rayza/config",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./env": {
+      "types": "./env.d.mts",
+      "default": "./env.mjs"
+    },
+    "./security": {
+      "types": "./security.d.mts",
+      "default": "./security.mjs"
+    },
+    "./eslint": "./eslint.mjs",
+    "./prettier": "./prettier.json",
+    "./vitest": "./vitest.mjs",
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/react.json": "./tsconfig/react.json"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

@@ -1,0 +1,177 @@
+import * as f from './fixtures';
+
+/** One success reply for every operation in the specification. */
+export const routes = [
+  { method: 'GET', path: '/api/locations', status: 200, body: { items: [f.location] } },
+  { method: 'GET', path: '/api/listings', status: 200, body: f.searchPage },
+  { method: 'GET', path: '/api/listings/{slug}', status: 200, body: f.publicListing },
+  { method: 'GET', path: '/api/sitemap', status: 200, body: f.sitemap },
+  { method: 'POST', path: '/api/listings/{slug}/view', status: 204, body: null },
+  {
+    method: 'POST',
+    path: '/api/listings/{slug}/contact',
+    status: 200,
+    body: { url: 'https://example.com/link' },
+  },
+  { method: 'POST', path: '/api/listings/{slug}/reports', status: 204, body: null },
+  { method: 'POST', path: '/api/listings/{slug}/unavailable', status: 204, body: null },
+  { method: 'GET', path: '/api/availability/{token}', status: 200, body: f.availability },
+  { method: 'POST', path: '/api/availability/{token}', status: 204, body: null },
+  { method: 'POST', path: '/api/contact-admin', status: 202, body: { received: true } },
+  { method: 'POST', path: '/api/auth/register', status: 201, body: { status: 'ok' } },
+  { method: 'POST', path: '/api/auth/verify-email', status: 200, body: { status: 'ok' } },
+  { method: 'POST', path: '/api/auth/resend-verification', status: 202, body: { status: 'ok' } },
+  { method: 'POST', path: '/api/auth/login', status: 200, body: f.account },
+  { method: 'POST', path: '/api/auth/logout', status: 204, body: null },
+  { method: 'POST', path: '/api/auth/forgot-password', status: 202, body: { status: 'ok' } },
+  { method: 'POST', path: '/api/auth/reset-password', status: 200, body: { status: 'ok' } },
+  { method: 'GET', path: '/api/me', status: 200, body: f.account },
+  { method: 'PATCH', path: '/api/me', status: 200, body: f.account },
+  { method: 'DELETE', path: '/api/me', status: 204, body: null },
+  { method: 'POST', path: '/api/me/password', status: 200, body: { status: 'ok' } },
+  { method: 'GET', path: '/api/me/properties', status: 200, body: { items: [f.property] } },
+  { method: 'POST', path: '/api/me/properties', status: 201, body: f.property },
+  { method: 'GET', path: '/api/me/properties/{id}', status: 200, body: f.property },
+  {
+    method: 'PATCH',
+    path: '/api/me/properties/{id}',
+    status: 200,
+    body: { property: f.property, listingsReturnedToReview: 0 },
+  },
+  { method: 'GET', path: '/api/me/listings', status: 200, body: { items: [f.listing] } },
+  { method: 'POST', path: '/api/me/listings', status: 201, body: f.listing },
+  { method: 'GET', path: '/api/me/listings/{id}', status: 200, body: f.listing },
+  { method: 'PATCH', path: '/api/me/listings/{id}', status: 200, body: f.listing },
+  { method: 'DELETE', path: '/api/me/listings/{id}', status: 204, body: null },
+  { method: 'POST', path: '/api/me/listings/{id}/photos', status: 201, body: f.listing },
+  { method: 'PATCH', path: '/api/me/listings/{id}/photos', status: 200, body: f.listing },
+  {
+    method: 'DELETE',
+    path: '/api/me/listings/{id}/photos/{photoId}',
+    status: 200,
+    body: f.listing,
+  },
+  { method: 'POST', path: '/api/me/listings/{id}/submit', status: 200, body: f.listing },
+  { method: 'POST', path: '/api/me/listings/{id}/pause', status: 200, body: f.listing },
+  { method: 'POST', path: '/api/me/listings/{id}/resume', status: 200, body: f.listing },
+  { method: 'POST', path: '/api/me/listings/{id}/rented', status: 200, body: f.listing },
+  { method: 'POST', path: '/api/me/listings/{id}/renew', status: 200, body: f.listing },
+  { method: 'GET', path: '/api/me/stats', status: 200, body: f.listingStats },
+  {
+    method: 'GET',
+    path: '/api/me/verifications',
+    status: 200,
+    body: { items: [f.verification], tier: 'registered' },
+  },
+  { method: 'POST', path: '/api/me/verifications', status: 201, body: f.verification },
+  {
+    method: 'POST',
+    path: '/api/me/verifications/visit-request',
+    status: 201,
+    body: f.verification,
+  },
+  { method: 'POST', path: '/api/admin/auth/login', status: 200, body: { mfaRequired: true } },
+  { method: 'POST', path: '/api/admin/auth/totp', status: 200, body: { status: 'ok' } },
+  { method: 'POST', path: '/api/admin/auth/logout', status: 204, body: null },
+  { method: 'GET', path: '/api/admin/me', status: 200, body: f.account },
+  { method: 'GET', path: '/api/admin/stats', status: 200, body: f.adminStats },
+  { method: 'GET', path: '/api/admin/system/status', status: 200, body: f.systemStatus },
+  { method: 'GET', path: '/api/admin/audit-logs', status: 200, body: f.auditPage },
+  {
+    method: 'GET',
+    path: '/api/admin/listings/queue',
+    status: 200,
+    body: { items: [f.adminListing] },
+  },
+  { method: 'POST', path: '/api/admin/listings/{id}/decision', status: 204, body: null },
+  { method: 'POST', path: '/api/admin/listings/{id}/visit', status: 204, body: null },
+  {
+    method: 'GET',
+    path: '/api/admin/landlords/search',
+    status: 200,
+    body: { items: [f.adminLandlord] },
+  },
+  { method: 'GET', path: '/api/admin/landlords/{id}', status: 200, body: f.adminLandlord },
+  {
+    method: 'GET',
+    path: '/api/admin/landlords/{id}/rooms',
+    status: 200,
+    body: { items: [f.adminRoom] },
+  },
+  { method: 'POST', path: '/api/admin/landlords/{id}/change-email', status: 204, body: null },
+  { method: 'POST', path: '/api/admin/landlords/{id}/suspend', status: 204, body: null },
+  { method: 'POST', path: '/api/admin/landlords/{id}/reinstate', status: 204, body: null },
+  { method: 'POST', path: '/api/admin/landlords/{id}/delete', status: 204, body: null },
+  {
+    method: 'GET',
+    path: '/api/admin/contact-requests',
+    status: 200,
+    body: { items: [f.contactRequest] },
+  },
+  { method: 'POST', path: '/api/admin/contact-requests/{id}/outcome', status: 204, body: null },
+  {
+    method: 'GET',
+    path: '/api/admin/verifications',
+    status: 200,
+    body: { items: [f.adminVerification] },
+  },
+  { method: 'POST', path: '/api/admin/verifications/{id}/decision', status: 204, body: null },
+  {
+    method: 'POST',
+    path: '/api/admin/verifications/{id}/documents/{docId}/link',
+    status: 201,
+    body: { url: 'https://example.com/link' },
+  },
+  {
+    method: 'GET',
+    path: '/api/admin/verifications/{id}/documents/{docId}',
+    status: 200,
+    body: 'example file',
+  },
+  { method: 'GET', path: '/api/admin/reports', status: 200, body: { items: [f.adminReport] } },
+  { method: 'POST', path: '/api/admin/reports/{id}/action', status: 204, body: null },
+  { method: 'GET', path: '/api/admin/report-summary', status: 200, body: f.reportSummary },
+  { method: 'GET', path: '/api/admin/blocklist', status: 200, body: { items: [f.blocklistEntry] } },
+  { method: 'POST', path: '/api/admin/blocklist', status: 204, body: null },
+  { method: 'DELETE', path: '/api/admin/blocklist/{id}', status: 204, body: null },
+  { method: 'GET', path: '/api/admin/locations', status: 200, body: { items: [f.location] } },
+  { method: 'POST', path: '/api/admin/locations', status: 201, body: f.location },
+  { method: 'PATCH', path: '/api/admin/locations/{id}', status: 200, body: f.location },
+] as const;
+
+export type MockScenario = 'success' | 'error' | 'rateLimited';
+
+export interface MockReply {
+  status: number;
+  /** null for an empty reply; a string is sent as a file. */
+  body: unknown;
+  headers: Record<string, string>;
+}
+
+export function mockReply(
+  route: { status: number; body: unknown },
+  scenario: MockScenario = 'success',
+): MockReply {
+  if (scenario === 'success') return { status: route.status, body: route.body, headers: {} };
+  const limited = scenario === 'rateLimited';
+  return {
+    status: limited ? 429 : 500,
+    headers: limited ? { 'Retry-After': '30' } : {},
+    body: {
+      error: {
+        code: limited ? 'RATE_LIMITED' : 'INTERNAL_ERROR',
+        message: 'Mock error',
+        requestId: 'mock-request',
+      },
+    },
+  };
+}
+
+export function findRoute(method: string, pathname: string) {
+  const matches = routes.filter((route) => {
+    const pattern = route.path.replace(/\{[^}]+\}/g, '[^/]+');
+    return route.method === method && new RegExp(`^${pattern}$`).test(pathname);
+  });
+  // A fixed path such as /listings/queue wins over one with a parameter.
+  return matches.sort((a, b) => a.path.split('{').length - b.path.split('{').length)[0];
+}

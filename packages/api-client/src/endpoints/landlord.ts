@@ -1,0 +1,132 @@
+import {
+  createHttp,
+  segment,
+  UPLOAD_TIMEOUT_MS,
+  type CallOptions,
+  type ClientOptions,
+} from '../http';
+import {
+  itemsOf,
+  statusReplySchema,
+  type Inclusion,
+  type RoomType,
+  type Sharing,
+  type Term,
+} from '../schemas/common';
+import {
+  accountSchema,
+  listingSchema,
+  listingStatsSchema,
+  propertySchema,
+  propertyUpdateSchema,
+  verificationListSchema,
+  verificationSchema,
+} from '../schemas/landlord';
+
+export interface PropertyInput {
+  areaId: string;
+  exactAddress: string;
+  latitude?: number;
+  longitude?: number;
+  landmarks?: string;
+  livesOnProperty?: boolean;
+}
+
+export interface ListingInput {
+  propertyId?: string;
+  roomType?: RoomType;
+  rentCents?: number;
+  depositCents?: number;
+  inclusions?: Inclusion[];
+  sharing?: Sharing;
+  occupants?: number;
+  rules?: string[];
+  description?: string;
+  terms?: Partial<Record<Term, boolean>>;
+  availableFrom?: string | null;
+}
+
+export type ListingAction = 'submit' | 'pause' | 'resume' | 'rented' | 'renew';
+
+export function createLandlordApi(options: ClientOptions) {
+  const http = createHttp({ ...options, credentials: 'include' });
+  const property = (id: string) => `/api/me/properties/${segment(id)}`;
+  const listing = (id: string) => `/api/me/listings/${segment(id)}`;
+  const get = (path: string, call?: CallOptions) => ({ ...call, method: 'GET' as const, path });
+
+  return {
+    account: (call?: CallOptions) => http.json(accountSchema, get('/api/me', call)),
+    updateAccount: (body: { fullName?: string; mobile?: string; whatsappNumber?: string | null }) =>
+      http.json(accountSchema, { method: 'PATCH', path: '/api/me', json: body }),
+    deleteAccount: () =>
+      http.send({ method: 'DELETE', path: '/api/me', json: { confirm: 'DELETE' } }),
+    changePassword: (body: { currentPassword: string; password: string }) =>
+      http.json(statusReplySchema, { method: 'POST', path: '/api/me/password', json: body }),
+
+    properties: (call?: CallOptions) =>
+      http.json(itemsOf(propertySchema), get('/api/me/properties', call)),
+    property: (id: string, call?: CallOptions) =>
+      http.json(propertySchema, get(property(id), call)),
+    createProperty: (body: PropertyInput) =>
+      http.json(propertySchema, { method: 'POST', path: '/api/me/properties', json: body }),
+    updateProperty: (id: string, body: Partial<PropertyInput>) =>
+      http.json(propertyUpdateSchema, { method: 'PATCH', path: property(id), json: body }),
+
+    listings: (call?: CallOptions) =>
+      http.json(itemsOf(listingSchema), get('/api/me/listings', call)),
+    listing: (id: string, call?: CallOptions) => http.json(listingSchema, get(listing(id), call)),
+    createListing: (propertyId: string) =>
+      http.json(listingSchema, { method: 'POST', path: '/api/me/listings', json: { propertyId } }),
+    updateListing: (id: string, body: ListingInput) =>
+      http.json(listingSchema, { method: 'PATCH', path: listing(id), json: body }),
+    deleteListing: (id: string) => http.send({ method: 'DELETE', path: listing(id) }),
+    listingAction: (id: string, action: ListingAction) =>
+      http.json(listingSchema, { method: 'POST', path: `${listing(id)}/${action}` }),
+
+    addPhoto: (id: string, photo: Blob) => {
+      const form = new FormData();
+      form.append('photo', photo);
+      return http.json(listingSchema, {
+        method: 'POST',
+        path: `${listing(id)}/photos`,
+        form,
+        timeoutMs: UPLOAD_TIMEOUT_MS,
+      });
+    },
+    orderPhotos: (id: string, photoIds: string[]) =>
+      http.json(listingSchema, {
+        method: 'PATCH',
+        path: `${listing(id)}/photos`,
+        json: { photoIds },
+      }),
+    deletePhoto: (id: string, photoId: string) =>
+      http.json(listingSchema, {
+        method: 'DELETE',
+        path: `${listing(id)}/photos/${segment(photoId)}`,
+      }),
+
+    stats: (days?: number, call?: CallOptions) =>
+      http.json(listingStatsSchema, { ...get('/api/me/stats', call), query: { days } }),
+
+    verifications: (call?: CallOptions) =>
+      http.json(verificationListSchema, get('/api/me/verifications', call)),
+    submitDocuments: (documents: Blob[]) => {
+      const form = new FormData();
+      for (const document of documents) form.append('documents', document);
+      return http.json(verificationSchema, {
+        method: 'POST',
+        path: '/api/me/verifications',
+        form,
+        timeoutMs: UPLOAD_TIMEOUT_MS,
+      });
+    },
+    requestVisit: (body: { listingId: string; note?: string; preferredDay?: string }) =>
+      http.json(verificationSchema, {
+        method: 'POST',
+        path: '/api/me/verifications/visit-request',
+        json: body,
+      }),
+  };
+}
+
+export type LandlordApi = ReturnType<typeof createLandlordApi>;

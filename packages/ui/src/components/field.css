@@ -1,0 +1,90 @@
+@layer components {
+  select,
+  .fi {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line, var(--rule));
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+  }
+  select:hover,
+  .fi:hover {
+    border-color: var(--ink);
+  }
+  textarea.fi {
+    padding: 10px 12px;
+    min-height: 96px;
+    width: 100%;
+  }
+  input.fi {
+    width: 100%;
+  }
+  .ig {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+  }
+  .ig:hover {
+    border-color: var(--ink);
+  }
+  .ig:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+  .ig span {
+    padding-left: 11px;
+    color: var(--muted);
+  }
+  .ig input {
+    border: 0;
+    outline: 0;
+    background: none;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px 0 5px;
+  }
+  .field {
+    margin: 14px 0;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .chk {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+  }
+  .chk input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+  }
+  .chk label {
+    font-weight: 500;
+    font-size: 16px;
+  }
+  .err {
+    color: var(--bad);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .hint {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .fi[type='file'] {
+    padding: 10px;
+    min-height: 48px;
+  }
+  .chk input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+    flex: none;
+  }
+}

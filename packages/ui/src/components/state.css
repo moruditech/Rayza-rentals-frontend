@@ -1,0 +1,33 @@
+@layer components {
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .state::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c, var(--rule2));
+  }
+  .st-active {
+    --c: var(--veld);
+  }
+  .st-pending_review {
+    --c: var(--focus);
+  }
+  .st-paused,
+  .st-expired {
+    --c: var(--warn);
+  }
+  .st-flagged,
+  .st-rejected,
+  .st-suspended {
+    --c: var(--bad);
+  }
+  .st-rented {
+    --c: var(--ink);
+  }
+}

@@ -1,0 +1,62 @@
+@layer components {
+  .modal-root {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-root[hidden] {
+    display: none;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 12, 16, 0.6);
+  }
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    width: min(520px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: 6px 6px 0 0;
+    border-top: 5px solid var(--hivis);
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .sheet h2 {
+    font: 800 28px/1.05 var(--f);
+    font-stretch: 75%;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+  }
+  .sheet p {
+    margin-bottom: 10px;
+  }
+  @media (min-width: 600px) {
+    .modal-root {
+      align-items: center;
+    }
+    .sheet {
+      border-radius: 6px;
+    }
+  }
+  .quote {
+    border-left: 4px solid var(--ink);
+    padding: 4px 0 4px 14px;
+    margin: 14px 0;
+  }
+  .row-e {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .sheet .rent {
+    font-size: 44px;
+  }
+}

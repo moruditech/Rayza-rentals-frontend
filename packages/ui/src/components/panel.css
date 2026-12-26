@@ -1,0 +1,120 @@
+@layer components {
+  .alert-r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--wash);
+    border-left: 5px solid var(--hivis);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .pn {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .ph2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ph2 h2 {
+    font: 700 17px/1.2 var(--f);
+  }
+  .ph2 > a,
+  .ph2 > .d,
+  .ph2 > .key {
+    margin-left: auto;
+  }
+  .nct {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 99px;
+    background: var(--hivis);
+    color: var(--hivis-ink);
+    font: 700 13px var(--f);
+  }
+  .ai {
+    position: relative;
+    display: grid;
+    gap: 10px 20px;
+    padding: 16px 20px 16px 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ai:last-child {
+    border-bottom: 0;
+  }
+  .ai::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--hivis);
+  }
+  .ai.bad::before {
+    background: var(--bad);
+  }
+  .ai.info::before {
+    background: var(--focus);
+  }
+  .ai b {
+    font-weight: 700;
+  }
+  @media (min-width: 760px) {
+    .ai {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+  .key {
+    display: flex;
+    gap: 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .key i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+  }
+  .key-v {
+    background: var(--ink);
+  }
+  .key-c {
+    background: var(--veld);
+  }
+  .set {
+    display: grid;
+    gap: 14px 40px;
+    padding: 22px 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .pn > .set:first-child {
+    border-top: 0;
+  }
+  .set > h2 {
+    font: 700 17px/1.2 var(--f);
+  }
+  .set p {
+    margin-bottom: 10px;
+  }
+  @media (min-width: 900px) {
+    .set {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .set > div {
+      max-width: 560px;
+    }
+  }
+}
