@@ -82,11 +82,13 @@ export function useRoomAction() {
   };
   const mutation = useMutation({
     mutationFn: async ({ id, action }: { id: string; action: Exclude<RoomAction, 'edit'> }) => {
-      if (action === 'delete') await landlordApi.deleteListing(id);
-      else await landlordApi.listingAction(id, action);
+      if (action !== 'delete') return landlordApi.listingAction(id, action);
+      await landlordApi.deleteListing(id);
+      return undefined;
     },
-    onSuccess: (_reply, { action }) => {
-      toast(ROOMS.done[action]);
+    onSuccess: (listing, { action }) => {
+      const reviewing = action === 'relist' && listing?.status === 'pending_review';
+      toast(reviewing ? ROOMS.relistReview : ROOMS.done[action]);
       refresh();
     },
     onError: (error) => {

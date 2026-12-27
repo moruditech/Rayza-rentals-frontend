@@ -1,5 +1,10 @@
 # API specification changes
 
+## 2026-12-27: relist a rented room
+
+- New: `POST /api/me/listings/{id}/relist`. Returns the listing as `active`, or `pending_review` if
+  contact numbers or property details changed while it was rented.
+
 ## 2026-12-27: other included items
 
 - Listings and public rooms have `otherInclusions`: up to 10 items of 100 characters each, in the

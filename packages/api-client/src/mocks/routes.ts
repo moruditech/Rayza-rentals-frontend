@@ -56,6 +56,7 @@ export const routes = [
   { method: 'POST', path: '/api/me/listings/{id}/resume', status: 200, body: f.listing },
   { method: 'POST', path: '/api/me/listings/{id}/rented', status: 200, body: f.listing },
   { method: 'POST', path: '/api/me/listings/{id}/renew', status: 200, body: f.listing },
+  { method: 'POST', path: '/api/me/listings/{id}/relist', status: 200, body: f.listing },
   { method: 'GET', path: '/api/me/stats', status: 200, body: f.listingStats },
   {
     method: 'GET',

@@ -67,6 +67,7 @@ describe('rooms', () => {
 
   it('offers only actions the API allows', () => {
     expect(roomActions('pending_review')).toEqual({ main: null, more: [] });
+    expect(roomActions('rented').main?.action).toBe('relist');
     expect(roomActions('paused').more.map((a) => a.action)).toEqual(['resume', 'edit']);
     expect(roomActions('draft').main?.action).toBe('edit');
   });

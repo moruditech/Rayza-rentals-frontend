@@ -89,6 +89,7 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
   'POST /api/me/listings/{id}/resume': (a) => a.me.listingAction(ID, 'resume'),
   'POST /api/me/listings/{id}/rented': (a) => a.me.listingAction(ID, 'rented'),
   'POST /api/me/listings/{id}/renew': (a) => a.me.listingAction(ID, 'renew'),
+  'POST /api/me/listings/{id}/relist': (a) => a.me.listingAction(ID, 'relist'),
   'GET /api/me/stats': (a) => a.me.stats(30),
   'GET /api/me/verifications': (a) => a.me.verifications(),
   'POST /api/me/verifications': (a) => a.me.submitDocuments([file]),

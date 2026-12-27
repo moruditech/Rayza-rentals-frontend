@@ -277,6 +277,7 @@ export const ADMIN_AUDIT = {
     'listing.paused': 'Listing paused',
     'listing.resumed': 'Listing resumed',
     'listing.renewed': 'Listing renewed',
+    'listing.relisted': 'Listing relisted',
     'listing.marked_rented': 'Listing marked rented',
     'listing.deleted': 'Listing deleted',
     'listing.photo_added': 'Photo added',

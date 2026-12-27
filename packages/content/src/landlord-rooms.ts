@@ -16,6 +16,8 @@ export const ROOMS = {
     pause: 'Pause',
     rented: 'Mark rented',
     renew: 'Renew',
+    /** New. */
+    relist: 'Relist',
     resume: 'Resume',
     stillAvailable: 'Still available',
     yesStillAvailable: 'Yes, still available',
@@ -30,8 +32,12 @@ export const ROOMS = {
     rented: 'Marked as rented. Congratulations!',
     delete: 'Listing deleted.',
     /** New. */
+    relist: 'Relisted. Live for 14 days.',
+    /** New. */
     resume: 'Resumed. Tenants can see this room again.',
   },
+  /** New. */
+  relistReview: 'Sent for review.',
   /** New. */
   changed: 'This room has changed, so that could not be done. The list is now up to date.',
 } as const;

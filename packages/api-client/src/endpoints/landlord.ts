@@ -48,7 +48,7 @@ export interface ListingInput {
   availableFrom?: string | null;
 }
 
-export type ListingAction = 'submit' | 'pause' | 'resume' | 'rented' | 'renew';
+export type ListingAction = 'submit' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist';
 
 export function createLandlordApi(options: ClientOptions) {
   const http = createHttp({ ...options, credentials: 'include' });

@@ -82,7 +82,7 @@ export function nextSort(current: Sort, key: SortKey): Sort {
   return { key, direction: key === 'room' || key === 'status' ? 1 : -1 };
 }
 
-export type RoomAction = 'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew';
+export type RoomAction = 'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist';
 export interface ActionButton {
   action: RoomAction;
   label: string;
@@ -112,7 +112,7 @@ export function roomActions(status: Listing['status']): {
     case 'flagged':
       return { main: edit, more: [rented] };
     case 'rented':
-      return { main: null, more: [remove] };
+      return { main: { action: 'relist', label: actions.relist }, more: [remove] };
     default:
       return { main: null, more: [] };
   }
