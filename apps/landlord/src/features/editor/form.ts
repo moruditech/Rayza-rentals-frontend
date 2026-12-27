@@ -3,8 +3,8 @@ import { EDITOR } from '@rayza/content';
 import { z } from 'zod';
 import { parseDate, writeDate } from './dates';
 
-export const MAX_RULES = 10;
-export const MAX_RULE_LENGTH = 100;
+export const MAX_ITEMS = 10;
+export const MAX_ITEM_LENGTH = 100;
 /** The three the prototype offers. Others already on a room are kept. */
 export const OFFERED = ['water', 'electricity', 'wifi'] as const;
 
@@ -37,7 +37,8 @@ export const editorSchema = z.object({
   weeklyPaymentAccepted: z.boolean(),
   noPayslipRequired: z.boolean(),
   shortStayAccepted: z.boolean(),
-  rules: z.array(z.string()).max(MAX_RULES),
+  rules: z.array(z.string()).max(MAX_ITEMS),
+  otherInclusions: z.array(z.string()).max(MAX_ITEMS),
   description: z.string().trim().max(1000, EDITOR.errors.description),
 });
 
@@ -73,6 +74,7 @@ export function toForm(listing?: Listing, property?: Property): EditorValues {
     noPayslipRequired: listing?.terms.noPayslipRequired ?? false,
     shortStayAccepted: listing?.terms.shortStayAccepted ?? false,
     rules: listing?.rules ?? [],
+    otherInclusions: listing?.otherInclusions ?? [],
     description: listing?.description ?? '',
   };
 }
@@ -129,13 +131,14 @@ export function listingInput(values: EditorValues, listing: Listing): ListingInp
       shortStayAccepted: values.shortStayAccepted,
     },
     rules: values.rules,
+    otherInclusions: values.otherInclusions,
     description: values.description.trim(),
     availableFrom: date,
   };
 }
 
-export function addRule(rules: string[], text: string): string[] {
-  const rule = text.trim().slice(0, MAX_RULE_LENGTH);
-  if (!rule || rules.length >= MAX_RULES || rules.includes(rule)) return rules;
-  return [...rules, rule];
+export function addItem(items: string[], text: string): string[] {
+  const item = text.trim().slice(0, MAX_ITEM_LENGTH);
+  if (!item || items.length >= MAX_ITEMS || items.includes(item)) return items;
+  return [...items, item];
 }

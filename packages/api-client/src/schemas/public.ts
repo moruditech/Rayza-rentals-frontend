@@ -26,6 +26,7 @@ export const listingCardSchema = z.object({
   area: z.object({ name: z.string(), townName: z.string() }),
   terms: z.array(termSchema),
   inclusions: z.array(inclusionSchema),
+  otherInclusions: z.array(z.string()).default([]),
   tier: z.enum(['documents_checked', 'visited']),
   lastConfirmedAvailableAt: dateTime.nullable(),
   thumbUrl: z.string().nullable(),

@@ -27,6 +27,7 @@ export function RoomView({
   );
   const included = [
     ...room.inclusions.map((item) => INCLUSION_LABELS[item]),
+    ...room.otherInclusions,
     ...(room.sharing ? [SHARING_LABELS[room.sharing]] : []),
   ];
   const terms = Object.entries(TERM_LABELS).filter(
@@ -91,8 +92,8 @@ export function RoomView({
             ) : null}
             <Section title="Included">
               <ul className="inc">
-                {included.map((item) => (
-                  <li key={item}>
+                {included.map((item, index) => (
+                  <li key={index}>
                     <Icon name="check" size={18} />
                     <span>{item}</span>
                   </li>

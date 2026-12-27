@@ -28,6 +28,10 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     padding: 4px;
   }
+  .more .menu.from-left {
+    left: 0;
+    right: auto;
+  }
   .mi {
     display: block;
     width: 100%;

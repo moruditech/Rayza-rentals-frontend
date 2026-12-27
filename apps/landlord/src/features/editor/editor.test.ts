@@ -1,7 +1,7 @@
 import type { Listing, ListingInput, Property } from '@rayza/api-client';
 import { describe, expect, it } from 'vitest';
 import { parseDate, writeDate } from './dates';
-import { addRule, listingInput, toForm } from './form';
+import { addItem, listingInput, toForm } from './form';
 import { saveDraft, savesAsYouGo, type Draft, type SaveApi } from './save';
 
 const property: Property = {
@@ -72,9 +72,9 @@ describe('form', () => {
   });
 
   it('adds house rules one at a time, without blanks or repeats', () => {
-    expect(addRule([], '  No parties ')).toEqual(['No parties']);
-    expect(addRule(['No parties'], 'No parties')).toEqual(['No parties']);
-    expect(addRule(['a'], '  ')).toEqual(['a']);
+    expect(addItem([], '  No parties ')).toEqual(['No parties']);
+    expect(addItem(['No parties'], 'No parties')).toEqual(['No parties']);
+    expect(addItem(['a'], '  ')).toEqual(['a']);
   });
 });
 

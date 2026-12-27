@@ -25,8 +25,11 @@ export function Preview({
     .filter((term) => values[term])
     .map((term, index) => (index ? TERM_LABELS[term].toLowerCase() : TERM_LABELS[term]))
     .join(', ');
-  const included = OFFERED.filter((name) => values[name])
-    .map((name) => INCLUSION_LABELS[name])
+  const included = [
+    ...OFFERED.filter((name) => values[name]).map((name) => INCLUSION_LABELS[name]),
+    ...values.otherInclusions,
+  ]
+    .slice(0, 3)
     .join(', ');
 
   return (

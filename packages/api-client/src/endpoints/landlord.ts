@@ -39,6 +39,7 @@ export interface ListingInput {
   rentCents?: number;
   depositCents?: number;
   inclusions?: Inclusion[];
+  otherInclusions?: string[];
   sharing?: Sharing;
   occupants?: number;
   rules?: string[];

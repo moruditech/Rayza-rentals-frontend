@@ -99,7 +99,13 @@ export function Editor({
                 onPickProperty={pickProperty}
               />
             ) : null}
-            {step === 2 ? <RoomStep {...fields} /> : null}
+            {step === 2 ? (
+              <RoomStep
+                {...fields}
+                other={values.otherInclusions}
+                onOther={(items) => setValue('otherInclusions', items)}
+              />
+            ) : null}
             {step === 3 ? (
               <TermsStep
                 {...fields}

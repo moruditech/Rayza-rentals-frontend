@@ -1762,6 +1762,15 @@
                       ]
                     }
                   },
+                  "otherInclusions": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
                   "sharing": {
                     "type": "string",
                     "enum": [
@@ -4939,6 +4948,12 @@
               ]
             }
           },
+          "otherInclusions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "tier": {
             "type": "string",
             "enum": [
@@ -4995,6 +5010,7 @@
           "area",
           "terms",
           "inclusions",
+          "otherInclusions",
           "tier",
           "lastConfirmedAvailableAt",
           "thumbUrl",
@@ -5161,6 +5177,12 @@
               ]
             }
           },
+          "otherInclusions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "tier": {
             "type": "string",
             "enum": [
@@ -5323,6 +5345,7 @@
           "area",
           "terms",
           "inclusions",
+          "otherInclusions",
           "tier",
           "lastConfirmedAvailableAt",
           "thumbUrl",
@@ -5617,6 +5640,12 @@
               ]
             }
           },
+          "otherInclusions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "sharing": {
             "anyOf": [
               {
@@ -5754,6 +5783,7 @@
           "rentCents",
           "depositCents",
           "inclusions",
+          "otherInclusions",
           "sharing",
           "occupants",
           "rules",

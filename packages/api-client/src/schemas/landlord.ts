@@ -54,6 +54,7 @@ export const listingSchema = z.object({
   rentCents: z.int().nullable(),
   depositCents: z.int().nullable(),
   inclusions: z.array(inclusionSchema),
+  otherInclusions: z.array(z.string()).default([]),
   sharing: sharingSchema.nullable(),
   occupants: z.int().nullable(),
   rules: z.array(z.string()),

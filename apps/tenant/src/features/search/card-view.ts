@@ -23,7 +23,10 @@ export function cardView(card: ListingCard) {
     image: card.thumbUrl ? { src: card.thumbUrl, alt: `Photo of the ${title}` } : null,
     rentCents: card.rentCents,
     terms: termsText(card.terms),
-    inclusions: card.inclusions.map((item) => INCLUSION_LABELS[item]),
+    inclusions: [
+      ...card.inclusions.map((item) => INCLUSION_LABELS[item]),
+      ...card.otherInclusions,
+    ],
     tier: toTier(card.tier),
     confirmedDaysAgo: confirmed ? daysSince(confirmed) : null,
   };

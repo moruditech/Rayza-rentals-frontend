@@ -106,6 +106,7 @@ export const ADMIN_LISTINGS = {
   terms: 'Terms',
   noTerms: 'None stated',
   photos: 'Photos',
+  otherIncluded: 'Other items in the rent',
   rules: 'Rules text to read',
   noRules: 'No house rules entered.',
   checks: 'Checks',

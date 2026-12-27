@@ -1,6 +1,6 @@
 import { EDITOR } from '@rayza/content';
 import { Checkbox, TextAreaField } from '@rayza/ui';
-import { RulesInput } from './rules-input';
+import { ListInput } from './list-input';
 import type { StepProps } from './step-props';
 
 export function TermsStep({
@@ -16,7 +16,15 @@ export function TermsStep({
         <Checkbox key={term} label={EDITOR.termOptions[term]} {...register(term)} />
       ))}
       <div className="after-terms">
-        <RulesInput rules={rules} onChange={onRules} />
+        <ListInput
+          label={EDITOR.rules}
+          items={rules}
+          onChange={onRules}
+          placeholder={EDITOR.rulePlaceholder}
+          addLabel={EDITOR.addRule}
+          removeLabel={EDITOR.removeRule}
+          hint={EDITOR.rulesHint}
+        />
         <TextAreaField
           label={EDITOR.about}
           maxLength={1000}

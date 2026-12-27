@@ -1,5 +1,10 @@
 # API specification changes
 
+## 2026-12-27: other included items
+
+- Listings and public rooms have `otherInclusions`: up to 10 items of 100 characters each, in the
+  landlord's words, next to the fixed `inclusions`.
+
 ## 2026-12-27
 
 Two-step sign-in is now an optional 6-digit code by email, for landlords and administrators.

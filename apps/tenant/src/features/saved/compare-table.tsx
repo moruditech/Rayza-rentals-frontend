@@ -54,6 +54,9 @@ export function CompareTable({ rooms }: { rooms: PublicListing[] }) {
               {room.inclusions.map((item) => (
                 <li key={item}>{INCLUSION_LABELS[item]}</li>
               ))}
+              {room.otherInclusions.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
             </ul>
           ))}
         </tbody>

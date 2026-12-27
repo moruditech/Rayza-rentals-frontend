@@ -71,6 +71,12 @@ export function Detail({ listing, photoMatch }: { listing: AdminListing; photoMa
         ))}
       </dl>
       <div className="rules">
+        {listing.otherInclusions.length ? (
+          <>
+            <b>{ADMIN_LISTINGS.otherIncluded}</b>
+            <p>{listing.otherInclusions.join(', ')}</p>
+          </>
+        ) : null}
         <b>{ADMIN_LISTINGS.rules}</b>
         <p>{listing.rules.length ? listing.rules.join('. ') : ADMIN_LISTINGS.noRules}</p>
         {listing.description ? <p className="d">{listing.description}</p> : null}
