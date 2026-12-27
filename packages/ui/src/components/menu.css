@@ -7,6 +7,10 @@
   .more {
     position: relative;
   }
+  /* The "Show more" button shares the class name; its top margin is not for the menu. */
+  details.more {
+    margin-top: 0;
+  }
   .more > summary {
     list-style: none;
     cursor: pointer;
