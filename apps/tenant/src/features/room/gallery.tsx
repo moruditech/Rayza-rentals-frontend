@@ -2,6 +2,7 @@
 
 import { Icon } from '@rayza/ui';
 import { useRef, useState, type MouseEvent } from 'react';
+import { PhotoViewer } from './photo-viewer';
 
 export interface GalleryPhoto {
   large: string;
@@ -13,6 +14,7 @@ export interface GalleryPhoto {
 /** Each control is a link, so photos can be changed without JavaScript. */
 export function Gallery({ photos, initial }: { photos: GalleryPhoto[]; initial: number }) {
   const [index, setIndex] = useState(initial);
+  const [full, setFull] = useState(false);
   const touch = useRef<number | null>(null);
   const count = photos.length;
   const photo = photos[index];
@@ -39,14 +41,26 @@ export function Gallery({ photos, initial }: { photos: GalleryPhoto[]; initial: 
           if (Math.abs(moved) > 40) show(index + (moved < 0 ? 1 : -1))();
         }}
       >
-        <img
-          src={photo.large}
-          srcSet={`${photo.small} 480w, ${photo.large} 1200w`}
-          sizes="(min-width: 960px) 816px, 100vw"
-          width={photo.width}
-          height={photo.height}
-          alt={`Photo ${index + 1} of the room`}
-        />
+        {/* Without JavaScript this opens the photo itself. */}
+        <a
+          className="g-open"
+          href={photo.large}
+          aria-label={`View photo ${index + 1} full screen`}
+          onClick={(event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            setFull(true);
+          }}
+        >
+          <img
+            src={photo.large}
+            srcSet={`${photo.small} 480w, ${photo.large} 1200w`}
+            sizes="(min-width: 960px) 816px, 100vw"
+            width={photo.width}
+            height={photo.height}
+            alt={`Photo ${index + 1} of the room`}
+          />
+        </a>
         {count > 1 ? (
           <>
             <a
@@ -71,6 +85,14 @@ export function Gallery({ photos, initial }: { photos: GalleryPhoto[]; initial: 
           {index + 1} / {count}
         </span>
       </div>
+      {full ? (
+        <PhotoViewer
+          photos={photos}
+          index={index}
+          onIndex={setIndex}
+          onClose={() => setFull(false)}
+        />
+      ) : null}
       <div className="g-th">
         {photos.map((thumb, i) => (
           <a

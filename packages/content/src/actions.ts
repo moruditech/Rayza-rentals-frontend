@@ -12,7 +12,7 @@ export const ACTIONS = {
   copyLink: 'Copy link',
   linkCopied: 'Link copied',
   report: 'Report this listing',
-  taken: 'This room is already taken',
+  taken: 'Is this room already taken?',
   needScript: 'Turn on JavaScript to contact the landlord.',
 } as const;
 
