@@ -8,3 +8,4 @@ export * from './site';
 export * from './landlord-rooms';
 export * from './landlord-account';
 export * from './admin';
+export * from './two-step';

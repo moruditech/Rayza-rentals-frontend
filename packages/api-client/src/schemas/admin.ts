@@ -125,7 +125,10 @@ export const auditPageSchema = z.object({
   nextCursor: z.string().nullable(),
 });
 
-export const mfaReplySchema = z.object({ mfaRequired: z.boolean() });
+export const adminLoginReplySchema = z.object({
+  twoStep: z.boolean(),
+  challenge: z.string().optional(),
+});
 
 export type AdminListing = z.infer<typeof adminListingSchema>;
 export type AdminVerification = z.infer<typeof adminVerificationSchema>;

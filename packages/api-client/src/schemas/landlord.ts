@@ -18,7 +18,14 @@ export const accountSchema = z.object({
   email: z.string(),
   mobile: z.string().nullable(),
   whatsappNumber: z.string().nullable(),
+  twoStep: z.boolean(),
 });
+
+/** Stands for a sign-in, or a change, that is waiting for its emailed code. */
+export const challengeSchema = z.object({ challenge: z.string() });
+
+/** The account, or a challenge when a code is needed first. */
+export const loginReplySchema = z.union([challengeSchema, accountSchema]);
 
 export const propertySchema = z.object({
   id: z.string(),
@@ -102,6 +109,7 @@ export const verificationListSchema = z.object({
 });
 
 export type Account = z.infer<typeof accountSchema>;
+export type LoginReply = z.infer<typeof loginReplySchema>;
 export type Property = z.infer<typeof propertySchema>;
 export type Listing = z.infer<typeof listingSchema>;
 export type ListingStats = z.infer<typeof listingStatsSchema>;

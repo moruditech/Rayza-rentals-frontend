@@ -10,7 +10,6 @@ import * as f from '../packages/api-client/src/mocks/fixtures.ts';
 
 const PORT = Number(process.env.E2E_API_PORT ?? 4010);
 const PASSWORD = 'Rooms#2026';
-const CODE = '123456';
 
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#8a9aa8"/></svg>';
@@ -22,7 +21,6 @@ function reset() {
     mode: 'ok',
     photo: { thumbUrl: image, displayUrl: image, width: 800, height: 600 },
     sessions: new Set(),
-    pending: false,
     listings: [],
     properties: [],
     verifications: [],
@@ -135,13 +133,8 @@ function landlordRoutes(request, method, path, response, body) {
 function adminRoutes(request, method, path, response, body) {
   if (path === '/api/admin/auth/login') {
     if (body.password !== PASSWORD) return fail(response, 401, 'INVALID_CREDENTIALS');
-    state.pending = true;
-    return json(response, 200, { mfaRequired: true });
-  }
-  if (path === '/api/admin/auth/totp') {
-    if (!state.pending || body.code !== CODE) return fail(response, 401, 'INVALID_CODE');
     signIn(response, 'admin');
-    return json(response, 200, { status: 'ok' });
+    return json(response, 200, { twoStep: false });
   }
   if (!signedIn(request, 'admin')) return fail(response, 401, 'UNAUTHENTICATED');
   if (path === '/api/admin/auth/logout') {

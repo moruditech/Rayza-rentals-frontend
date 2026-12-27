@@ -1,5 +1,5 @@
 import { ApiError } from '@rayza/api-client';
-import { PROBLEMS } from '@rayza/content';
+import { PROBLEMS, TWO_STEP } from '@rayza/content';
 
 /** Our wording for a failed call. The API's own message is never shown. */
 export function problemText(error: unknown): string {
@@ -24,4 +24,12 @@ export function refusedFields<Field extends string>(
 ): Field[] {
   if (!(error instanceof ApiError)) return [];
   return known.filter((field) => field in error.fields);
+}
+
+/** Words for a refused step while turning two-step on or off. */
+export function twoStepProblem(error: unknown): string {
+  if (refusedFields(error, ['password']).length) return TWO_STEP.wrongPassword;
+  if (refusedFields(error, ['code']).length) return TWO_STEP.refused;
+  if (hasCode(error, 'FEATURE_UNAVAILABLE', 'SERVICE_UNAVAILABLE')) return TWO_STEP.notSent;
+  return problemText(error);
 }

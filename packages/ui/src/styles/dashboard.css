@@ -13,4 +13,11 @@
   body {
     background: var(--wash);
   }
+
+  /* The buttons under the two-step forms. */
+  .two-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 }

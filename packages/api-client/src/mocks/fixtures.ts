@@ -84,6 +84,7 @@ export const account = {
   email: 'landlord@example.com',
   mobile: null,
   whatsappNumber: null,
+  twoStep: false,
 };
 
 export const property = {

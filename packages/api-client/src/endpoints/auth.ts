@@ -1,6 +1,6 @@
 import { createHttp, type CallOptions, type ClientOptions } from '../http';
 import { statusReplySchema } from '../schemas/common';
-import { accountSchema } from '../schemas/landlord';
+import { accountSchema, loginReplySchema } from '../schemas/landlord';
 
 export interface RegisterInput {
   fullName: string;
@@ -24,7 +24,11 @@ export function createAuthApi(options: ClientOptions) {
     resendVerification: (identifier: string) =>
       http.json(statusReplySchema, post('/api/auth/resend-verification', { identifier })),
     login: (body: { identifier: string; password: string; keepSignedIn?: boolean }) =>
-      http.json(accountSchema, post('/api/auth/login', body)),
+      http.json(loginReplySchema, post('/api/auth/login', body)),
+    loginCode: (challenge: string, code: string) =>
+      http.json(accountSchema, post('/api/auth/login/code', { challenge, code })),
+    loginResend: (challenge: string) =>
+      http.json(statusReplySchema, post('/api/auth/login/resend', { challenge })),
     logout: (call?: CallOptions) => http.send({ ...call, ...post('/api/auth/logout') }),
     forgotPassword: (identifier: string) =>
       http.json(statusReplySchema, post('/api/auth/forgot-password', { identifier })),

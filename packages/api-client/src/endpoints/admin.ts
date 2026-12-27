@@ -10,11 +10,12 @@ import {
   auditPageSchema,
   blocklistEntrySchema,
   contactRequestSchema,
-  mfaReplySchema,
+  adminLoginReplySchema,
   reportSummarySchema,
   systemStatusSchema,
 } from '../schemas/admin';
 import { accountSchema } from '../schemas/landlord';
+import { twoStepApi } from './two-step';
 import { locationSchema, type Location } from '../schemas/public';
 
 export interface AuditQuery {
@@ -35,8 +36,12 @@ export function createAdminApi(options: ClientOptions) {
 
   return {
     login: (body: { email: string; password: string }) =>
-      http.json(mfaReplySchema, post('/api/admin/auth/login', body)),
-    totp: (code: string) => http.json(statusReplySchema, post('/api/admin/auth/totp', { code })),
+      http.json(adminLoginReplySchema, post('/api/admin/auth/login', body)),
+    loginCode: (challenge: string, code: string) =>
+      http.json(statusReplySchema, post('/api/admin/auth/login/code', { challenge, code })),
+    loginResend: (challenge: string) =>
+      http.json(statusReplySchema, post('/api/admin/auth/login/resend', { challenge })),
+    twoStep: twoStepApi(http, '/api/admin/security/two-step'),
     logout: () => http.send(post('/api/admin/auth/logout')),
     account: (call?: CallOptions) => http.json(accountSchema, get('/api/admin/me', call)),
 

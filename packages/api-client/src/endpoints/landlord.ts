@@ -5,6 +5,7 @@ import {
   type CallOptions,
   type ClientOptions,
 } from '../http';
+import { twoStepApi } from './two-step';
 import {
   itemsOf,
   statusReplySchema,
@@ -55,6 +56,7 @@ export function createLandlordApi(options: ClientOptions) {
   const get = (path: string, call?: CallOptions) => ({ ...call, method: 'GET' as const, path });
 
   return {
+    twoStep: twoStepApi(http, '/api/me/two-step'),
     account: (call?: CallOptions) => http.json(accountSchema, get('/api/me', call)),
     updateAccount: (body: { fullName?: string; mobile?: string; whatsappNumber?: string | null }) =>
       http.json(accountSchema, { method: 'PATCH', path: '/api/me', json: body }),

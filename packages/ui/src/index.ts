@@ -13,6 +13,7 @@ export * from './components/kpi';
 export * from './components/field';
 export * from './components/modal';
 export * from './components/toast';
+export * from './components/two-step';
 export * from './components/shell';
 export * from './components/site-header';
 export * from './components/masthead';

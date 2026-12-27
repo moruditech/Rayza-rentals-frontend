@@ -1,5 +1,16 @@
 # API specification changes
 
+## 2026-12-27
+
+Two-step sign-in is now an optional 6-digit code by email, for landlords and administrators.
+
+- `POST /api/auth/login` and `POST /api/admin/auth/login` return `twoStep` and `challenge` when a code
+  is needed.
+- New: `/api/auth/login/code`, `/api/auth/login/resend`, `/api/admin/auth/login/code`,
+  `/api/admin/auth/login/resend`, `/api/me/two-step/*` and `/api/admin/security/two-step/*`.
+- Removed: `POST /api/admin/auth/totp`.
+- `Account` has `twoStep`.
+
 ## 2026-12-23 (second)
 
 - `rules` on rooms changed from text to a list of text.

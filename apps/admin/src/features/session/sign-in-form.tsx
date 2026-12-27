@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ADMIN_SIGN_IN } from '@rayza/content';
-import { Button, Callout, TextField } from '@rayza/ui';
+import { ADMIN_SIGN_IN, TWO_STEP } from '@rayza/content';
+import { Button, Callout, CodeForm, TextField, useToast } from '@rayza/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { adminApi } from '../../lib/api';
 import { hasCode, problemText } from '../../lib/problem';
@@ -10,38 +11,85 @@ import { signInSchema, type SignInValues } from './sign-in-schema';
 
 function failure(error: unknown): string {
   if (hasCode(error, 'INVALID_CREDENTIALS')) return ADMIN_SIGN_IN.wrong;
-  if (hasCode(error, 'INVALID_CODE')) return ADMIN_SIGN_IN.wrongCode;
+  if (hasCode(error, 'INVALID_CODE')) return TWO_STEP.wrongCode;
+  if (hasCode(error, 'UNAUTHENTICATED')) return TWO_STEP.expired;
+  if (hasCode(error, 'FEATURE_UNAVAILABLE', 'SERVICE_UNAVAILABLE')) return TWO_STEP.notSent;
   return problemText(error);
 }
 
 export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
   const client = useQueryClient();
+  const toast = useToast();
+  const [challenge, setChallenge] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(signInSchema),
-    defaultValues: { email: '', password: '', code: '' },
+    defaultValues: { email: '', password: '' },
   });
 
-  // Two calls behind one button: the password, then the code.
+  async function enter() {
+    client.setQueryData(SESSION_KEY, await adminApi.account());
+    onSignedIn();
+  }
+
   const signIn = useMutation({
-    mutationFn: async ({ email, password, code }: SignInValues) => {
-      await adminApi.login({ email, password });
-      await adminApi.totp(code);
-      return adminApi.account();
-    },
-    onSuccess: (account) => {
-      client.setQueryData(SESSION_KEY, account);
-      onSignedIn();
+    mutationFn: (values: SignInValues) => adminApi.login(values),
+    onSuccess: async (reply) => {
+      if (reply.challenge) setChallenge(reply.challenge);
+      else await enter();
     },
   });
-  const invalid = errors.email?.message ?? errors.password?.message ?? errors.code?.message;
-  const message = invalid ?? (signIn.error ? failure(signIn.error) : null);
+  const verify = useMutation({
+    mutationFn: ({ held, code }: { held: string; code: string }) => adminApi.loginCode(held, code),
+    onSuccess: enter,
+    onError: (error) => {
+      // The code can no longer be used: back to the password.
+      if (hasCode(error, 'UNAUTHENTICATED')) setChallenge(null);
+    },
+  });
+  const resend = useMutation({
+    mutationFn: (held: string) => adminApi.loginResend(held),
+    onSuccess: () => toast(TWO_STEP.sent),
+    onError: (error) => {
+      if (hasCode(error, 'UNAUTHENTICATED')) setChallenge(null);
+    },
+  });
+
+  if (challenge) {
+    const error = verify.error ?? resend.error;
+    return (
+      <CodeForm
+        submitLabel={TWO_STEP.verify}
+        pending={verify.isPending || resend.isPending}
+        error={error ? failure(error) : null}
+        onSubmit={(code) => {
+          resend.reset();
+          verify.mutate({ held: challenge, code });
+        }}
+        onResend={() => {
+          verify.reset();
+          resend.mutate(challenge);
+        }}
+      />
+    );
+  }
+
+  const invalid = errors.email?.message ?? errors.password?.message;
+  const earlier = signIn.error ?? verify.error ?? resend.error;
+  const message = invalid ?? (earlier ? failure(earlier) : null);
 
   return (
-    <form noValidate onSubmit={handleSubmit((values) => signIn.mutate(values))}>
+    <form
+      noValidate
+      onSubmit={handleSubmit((values) => {
+        verify.reset();
+        resend.reset();
+        signIn.mutate(values);
+      })}
+    >
       {message ? <Callout tone="bad">{message}</Callout> : null}
       <TextField
         label={ADMIN_SIGN_IN.email}
@@ -55,13 +103,6 @@ export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
         type="password"
         autoComplete="current-password"
         {...register('password')}
-      />
-      <TextField
-        label={ADMIN_SIGN_IN.code}
-        inputMode="numeric"
-        maxLength={6}
-        autoComplete="one-time-code"
-        {...register('code')}
       />
       <Button type="submit" variant="primary" block disabled={signIn.isPending}>
         {ADMIN_SIGN_IN.submit}
