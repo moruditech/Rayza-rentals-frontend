@@ -145,6 +145,19 @@ export function createLandlordApi(options: ClientOptions) {
       http.json(tenancyReplySchema, { method: 'POST', path: rent(id), json: body }),
     addPayment: (id: string, body: PaymentInput) =>
       http.json(tenancyReplySchema, { method: 'POST', path: `${rent(id)}/payments`, json: body }),
+    editTenant: (id: string, body: TenantInput) =>
+      http.json(tenancyReplySchema, { method: 'PATCH', path: rent(id), json: body }),
+    editPayment: (id: string, paymentId: string, body: PaymentInput) =>
+      http.json(tenancyReplySchema, {
+        method: 'PATCH',
+        path: `${rent(id)}/payments/${encodeURIComponent(paymentId)}`,
+        json: body,
+      }),
+    deletePayment: (id: string, paymentId: string) =>
+      http.json(tenancyReplySchema, {
+        method: 'DELETE',
+        path: `${rent(id)}/payments/${encodeURIComponent(paymentId)}`,
+      }),
     movedOut: (id: string) => http.send({ method: 'DELETE', path: rent(id) }),
 
     stats: (days?: number, call?: CallOptions) =>

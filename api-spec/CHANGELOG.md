@@ -6,6 +6,7 @@
   `POST /api/listings/{slug}/waiting-list`, `POST /api/waiting-list/unsubscribe`.
 - New: `GET /api/me/rent`, `GET|POST|DELETE /api/me/rent/{listingId}`,
   `POST /api/me/rent/{listingId}/payments`.
+- New: `PATCH /api/me/rent/{listingId}`, `PATCH|DELETE /api/me/rent/{listingId}/payments/{paymentId}`.
 - Room cards, public rooms and listings have `freeFrom`. A public room has `taken`.
 
 ## 2026-12-27: relist a rented room

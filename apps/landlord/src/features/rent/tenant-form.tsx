@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { Tenancy } from '@rayza/api-client';
 import { RENT } from '@rayza/content';
 import { Button, MoneyField, TextField, useToast } from '@rayza/ui';
 import { sastDate } from '@rayza/utils';
@@ -9,7 +10,18 @@ import { problemText } from '../../lib/problem';
 import { toMobile } from '../session/mobile';
 import { tenantSchema, toCents, type TenantValues } from './schemas';
 
-export function TenantForm({ listingId, rentCents }: { listingId: string; rentCents: number | null }) {
+export function TenantForm({
+  listingId,
+  rentCents,
+  tenancy,
+  onDone,
+}: {
+  listingId: string;
+  rentCents: number | null;
+  /** Set when correcting the tenant who is already there. */
+  tenancy?: Tenancy;
+  onDone?: () => void;
+}) {
   const client = useQueryClient();
   const toast = useToast();
   const {
@@ -19,17 +31,17 @@ export function TenantForm({ listingId, rentCents }: { listingId: string; rentCe
   } = useForm({
     resolver: zodResolver(tenantSchema),
     defaultValues: {
-      name: '',
-      mobile: '',
+      name: tenancy?.name ?? '',
+      mobile: tenancy?.mobile ?? '',
       rent: rentCents === null ? '' : String(rentCents / 100),
-      dueDay: '1',
-      moveInDate: sastDate(),
+      dueDay: String(tenancy?.dueDay ?? 1),
+      moveInDate: tenancy?.moveInDate ?? sastDate(),
     },
   });
 
   const save = useMutation({
     mutationFn: (values: TenantValues) =>
-      landlordApi.addTenant(listingId, {
+      (tenancy ? landlordApi.editTenant : landlordApi.addTenant)(listingId, {
         name: values.name.trim(),
         mobile: toMobile(values.mobile) ?? values.mobile,
         rentCents: toCents(values.rent) ?? 0,
@@ -39,7 +51,8 @@ export function TenantForm({ listingId, rentCents }: { listingId: string; rentCe
     onSuccess: (reply) => {
       client.setQueryData(['tenancy', listingId], reply);
       client.invalidateQueries({ queryKey: ['rent'] });
-      toast(RENT.added);
+      toast(tenancy ? RENT.tenantSaved : RENT.added);
+      onDone?.();
     },
     onError: (error) => toast(problemText(error), 'bad'),
   });

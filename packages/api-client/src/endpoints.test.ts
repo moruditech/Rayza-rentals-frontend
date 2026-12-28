@@ -114,6 +114,22 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
       method: 'cash',
     }),
   'DELETE /api/me/rent/{listingId}': (a) => a.me.movedOut(ID),
+  'PATCH /api/me/rent/{listingId}': (a) =>
+    a.me.editTenant(ID, {
+      name: 'Example Tenant',
+      mobile: '+27821234567',
+      rentCents: 180000,
+      dueDay: 1,
+      moveInDate: '2026-01-01',
+    }),
+  'PATCH /api/me/rent/{listingId}/payments/{paymentId}': (a) =>
+    a.me.editPayment(ID, ID, {
+      month: '2026-01',
+      amountCents: 180000,
+      paidOn: '2026-01-01',
+      method: 'cash',
+    }),
+  'DELETE /api/me/rent/{listingId}/payments/{paymentId}': (a) => a.me.deletePayment(ID, ID),
   'GET /api/me/verifications': (a) => a.me.verifications(),
   'POST /api/me/verifications': (a) => a.me.submitDocuments([file]),
   'POST /api/me/verifications/visit-request': (a) =>

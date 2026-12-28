@@ -51,6 +51,13 @@
     padding: 14px 20px;
     border-bottom: 1px solid var(--rule);
   }
+  .pay-acts {
+    display: flex;
+    gap: 8px;
+  }
+  .pay-delete {
+    margin-top: 12px;
+  }
   .pays li:last-child {
     border-bottom: 0;
   }

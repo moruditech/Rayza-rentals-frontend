@@ -76,6 +76,24 @@ export const routes = [
     body: { tenancy: f.tenancy },
   },
   { method: 'DELETE', path: '/api/me/rent/{listingId}', status: 204, body: null },
+  {
+    method: 'PATCH',
+    path: '/api/me/rent/{listingId}',
+    status: 200,
+    body: { tenancy: f.tenancy },
+  },
+  {
+    method: 'PATCH',
+    path: '/api/me/rent/{listingId}/payments/{paymentId}',
+    status: 200,
+    body: { tenancy: f.tenancy },
+  },
+  {
+    method: 'DELETE',
+    path: '/api/me/rent/{listingId}/payments/{paymentId}',
+    status: 200,
+    body: { tenancy: f.tenancy },
+  },
   { method: 'GET', path: '/api/me/stats', status: 200, body: f.listingStats },
   {
     method: 'GET',

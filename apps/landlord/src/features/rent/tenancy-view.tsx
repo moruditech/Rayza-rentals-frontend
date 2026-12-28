@@ -9,6 +9,7 @@ import { problemText } from '../../lib/problem';
 import { PaymentDialog } from './payment-dialog';
 import { downloadPdf, receiptPdf } from './receipt-pdf';
 import { reminderUrl } from './reminder';
+import { TenantForm } from './tenant-form';
 
 /** Rand with cents only when there are cents. */
 const money = (cents: number) =>
@@ -27,7 +28,8 @@ export function TenancyView({
 }) {
   const client = useQueryClient();
   const toast = useToast();
-  const [dialog, setDialog] = useState<'payment' | 'movedOut' | null>(null);
+  const [dialog, setDialog] = useState<'payment' | 'tenant' | 'movedOut' | null>(null);
+  const [editing, setEditing] = useState<Payment | null>(null);
 
   const movedOut = useMutation({
     mutationFn: () => landlordApi.movedOut(tenancy.listingId),
@@ -91,6 +93,7 @@ export function TenancyView({
                 <Icon name="chat" size={20} /> {RENT.remind}
               </a>
             )}
+            <Button onClick={() => setDialog('tenant')}>{RENT.editTenant}</Button>
             <Button variant="danger" onClick={() => setDialog('movedOut')}>
               {RENT.movedOut}
             </Button>
@@ -113,9 +116,14 @@ export function TenancyView({
                     {payment.receiptNumber}
                   </span>
                 </div>
-                <Button size="xs" onClick={() => receipt(payment)}>
-                  {RENT.receipt}
-                </Button>
+                <div className="pay-acts">
+                  <Button size="xs" onClick={() => setEditing(payment)}>
+                    {RENT.edit}
+                  </Button>
+                  <Button size="xs" onClick={() => receipt(payment)}>
+                    {RENT.receipt}
+                  </Button>
+                </div>
               </li>
             ))}
           </ul>
@@ -123,6 +131,19 @@ export function TenancyView({
       </Panel>
       {dialog === 'payment' ? (
         <PaymentDialog tenancy={tenancy} onClose={() => setDialog(null)} />
+      ) : null}
+      {editing ? (
+        <PaymentDialog tenancy={tenancy} payment={editing} onClose={() => setEditing(null)} />
+      ) : null}
+      {dialog === 'tenant' ? (
+        <Modal title={RENT.editTenant} onClose={() => setDialog(null)}>
+          <TenantForm
+            listingId={tenancy.listingId}
+            rentCents={tenancy.rentCents}
+            tenancy={tenancy}
+            onDone={() => setDialog(null)}
+          />
+        </Modal>
       ) : null}
       {dialog === 'movedOut' ? (
         <Modal title={RENT.movedOutTitle} onClose={() => setDialog(null)}>
