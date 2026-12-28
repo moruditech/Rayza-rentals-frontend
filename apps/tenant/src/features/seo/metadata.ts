@@ -47,11 +47,11 @@ export const searchMetadata = (params: Record<string, unknown>): Metadata =>
     index: Object.keys(params).length === 0,
   });
 
-export const areaMetadata = (name: string, slug: string, rooms: number): Metadata =>
+export const areaMetadata = (name: string, path: string, rooms: number): Metadata =>
   pageMetadata({
     title: `Rooms to rent in ${name}, Witbank`,
     description: `Verified rooms to rent in ${name}, Witbank (eMalahleni). Contact landlords directly, free.`,
-    path: `/areas/${encodeURIComponent(slug)}`,
+    path,
     index: rooms >= AREA_INDEX_MIN_ROOMS,
   });
 

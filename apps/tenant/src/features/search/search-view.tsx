@@ -10,10 +10,10 @@ import { cardView } from './card-view';
 import { FilterLink } from './filter-link';
 import { FilterRail } from './filter-rail';
 import { ListingTile } from './listing-tile';
+import { areaKey, findArea } from './places';
 import {
   activeTags,
   clearHref,
-  findArea,
   searchHref,
   toApiParams,
   type SearchState,
@@ -22,8 +22,11 @@ import { SortBar } from './sort-bar';
 
 async function load(state: SearchState) {
   const locations = await getLocations();
-  const areas = locations.filter((place) => place.type === 'area' && place.active);
-  const area = findArea(areas, state.area);
+  const areas = locations
+    .filter((place) => place.type === 'area' && place.active)
+    // The filters write this into the address, so it must say which town when two share a name.
+    .map((place) => ({ ...place, slug: areaKey(place, locations) }));
+  const area = findArea(locations, state.area);
   // An area that does not exist is sent as is, so that it matches nothing.
   const params = toApiParams(state, state.area ? (area?.id ?? state.area) : undefined);
   const [page, all] = await Promise.all([searchRooms(params), searchRooms({})]);

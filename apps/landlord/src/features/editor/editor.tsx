@@ -17,12 +17,14 @@ import { useEditorSave } from './use-editor-save';
 export function Editor({
   listing,
   properties,
+  towns,
   areas,
   tier,
   hasDocuments,
 }: {
   listing?: Listing;
   properties: Property[];
+  towns: Location[];
   areas: Location[];
   tier: Tier;
   hasDocuments: boolean;
@@ -93,7 +95,10 @@ export function Editor({
             {step === 1 ? (
               <PlaceStep
                 {...fields}
+                towns={towns}
                 areas={areas}
+                areaId={values.areaId}
+                onClearArea={() => setValue('areaId', '')}
                 properties={saver.properties}
                 propertyId={values.propertyId}
                 onPickProperty={pickProperty}

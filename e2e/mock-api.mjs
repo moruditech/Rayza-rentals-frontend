@@ -60,7 +60,11 @@ function signIn(response, role) {
 function publicRoutes(method, path, response, body) {
   const card = { ...f.searchPage.items[0], thumbUrl: state.photo.thumbUrl };
   const room = { ...f.publicListing, thumbUrl: card.thumbUrl, photos: [state.photo] };
-  if (path === '/api/locations') return items(response, [f.location]);
+  if (path === '/api/locations') {
+    const townId = 'b'.repeat(24);
+    const town = { ...f.location, id: townId, type: 'town', name: 'Example Town', slug: 'example-town' };
+    return items(response, [town, { ...f.location, parentId: townId }]);
+  }
   if (path === '/api/listings') return json(response, 200, { ...f.searchPage, items: [card] });
   if (path === '/api/sitemap') return json(response, 200, f.sitemap);
   if (path === `/api/listings/${room.slug}`) return json(response, 200, room);

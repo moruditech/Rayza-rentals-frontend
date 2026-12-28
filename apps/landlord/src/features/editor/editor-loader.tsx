@@ -26,6 +26,7 @@ export function EditorLoader({ listingId }: { listingId?: string }) {
       key={listingId ?? 'new'}
       listing={listing}
       properties={properties.data.items}
+      towns={locations.data.items.filter((item) => item.type === 'town' && item.active)}
       areas={locations.data.items.filter((item) => item.type === 'area' && item.active)}
       tier={verifications.data.tier}
       hasDocuments={verifications.data.items.some(

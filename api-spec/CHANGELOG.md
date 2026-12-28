@@ -1,5 +1,10 @@
 # API specification changes
 
+## 2026-12-28: towns
+
+- A town created by `POST /api/admin/locations` starts with `active: false`.
+- `GET /api/locations` leaves out the areas of a town that is not active.
+
 ## 2026-12-28: coming soon, waiting list and rent tracker
 
 - New: `POST /api/me/listings/{id}/coming-soon`, `GET /api/me/waiting-list`,

@@ -1,4 +1,4 @@
-import type { Location, RoomType, SearchParams, Term } from '@rayza/api-client';
+import type { RoomType, SearchParams, Term } from '@rayza/api-client';
 import { ROOM_TYPE_LABELS, SORT_LABELS, TERM_LABELS } from '@rayza/content';
 import { formatRand } from '@rayza/utils';
 
@@ -93,9 +93,6 @@ export function toApiParams(state: SearchState, areaId: string | undefined): Sea
     cursor: state.cursor,
   };
 }
-
-export const findArea = (locations: Location[], slug: string | undefined) =>
-  locations.find((place) => place.type === 'area' && place.slug === slug);
 
 /** The histogram described in the API specification: 8 bars of R300, the last one open. */
 export const BIN_RAND = 300;

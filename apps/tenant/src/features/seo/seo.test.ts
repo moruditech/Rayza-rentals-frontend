@@ -13,9 +13,13 @@ describe('search engine data', () => {
         ],
       },
       'https://rayza.example',
+      [
+        { id: 't', type: 'town', name: 'Witbank', slug: 'witbank', parentId: null, active: true },
+        { id: '1', type: 'area', name: 'Klarinet', slug: 'klarinet', parentId: 't', active: true },
+      ],
     ).map((entry) => entry.url);
     expect(urls).toContain('https://rayza.example/rooms/a-room');
-    expect(urls).toContain('https://rayza.example/areas/klarinet');
+    expect(urls).toContain('https://rayza.example/areas/witbank/klarinet');
     expect(urls.join(' ')).not.toContain('ackerville');
   });
 

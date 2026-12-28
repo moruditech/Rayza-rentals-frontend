@@ -2,6 +2,7 @@ import { ApiError, type ListingCard, type PublicListing } from '@rayza/api-clien
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { RoomView } from '../../../features/room/room-view';
+import { areaOfRoom, areaPath } from '../../../features/search/places';
 import { similarRooms } from '../../../features/room/similar';
 import { JsonLd } from '../../../features/seo/json-ld';
 import { roomMetadata } from '../../../features/seo/metadata';
@@ -25,10 +26,11 @@ export async function generateMetadata({
   }
 }
 
-async function areaSlug(name: string) {
+async function roomAreaPath(at: PublicListing['area']) {
   try {
-    return (await getLocations()).find((place) => place.type === 'area' && place.name === name)
-      ?.slug;
+    const places = await getLocations();
+    const area = areaOfRoom(places, at);
+    return area && areaPath(area, places);
   } catch (error) {
     if (error instanceof ApiError) return undefined;
     throw error;
@@ -38,9 +40,7 @@ async function areaSlug(name: string) {
 /** Extra content: if it cannot be loaded, the room page still shows. */
 async function findSimilar(room: PublicListing): Promise<ListingCard[]> {
   try {
-    const area = (await getLocations()).find(
-      (place) => place.type === 'area' && place.name === room.area.name,
-    );
+    const area = areaOfRoom(await getLocations(), room.area);
     const [nearby, any] = await Promise.all([
       area ? searchRooms({ areaId: area.id }) : null,
       searchRooms({}),
@@ -79,7 +79,7 @@ export default async function RoomPage({
         data={roomStructuredData(
           room,
           publicEnv.NEXT_PUBLIC_SITE_URL,
-          await areaSlug(room.area.name),
+          await roomAreaPath(room.area),
         )}
       />
       <RoomView room={room} similar={await findSimilar(room)} photo={Math.trunc(photo)} />

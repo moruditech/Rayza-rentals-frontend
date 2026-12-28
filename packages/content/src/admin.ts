@@ -217,12 +217,23 @@ export const ADMIN_LANDLORDS = {
 } as const;
 
 export const ADMIN_LOCATIONS = {
-  areas: (count: number) => `${count} areas`,
+  areas: (count: number) => (count === 1 ? '1 area' : `${count} areas`),
   add: 'Add an area',
   placeholder: 'New area name',
   submit: 'Add area',
   bad: 'Enter a new area name.',
-  added: 'Area added. It now appears in search.',
+  added: 'Area added.',
+  addTown: 'Add town',
+  province: 'Province',
+  townName: 'Town name',
+  badTown: 'Enter a new town name.',
+  townAdded: 'Town added. It is hidden until you switch it on.',
+  hidden: 'Hidden',
+  switchOn: 'Switch on',
+  switchOnTitle: (town: string) => `Switch on ${town}?`,
+  switchOnBody: 'Landlords can list rooms there and tenants will see them.',
+  cancel: 'Cancel',
+  switchedOn: 'Town switched on.',
 } as const;
 
 export const ADMIN_BLOCKLIST = {

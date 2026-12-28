@@ -129,6 +129,8 @@ export const EDITOR = {
   sharedAddress: 'Changes here apply to every room at this address.',
   area: 'Area',
   chooseArea: 'Choose an area',
+  town: 'Town',
+  chooseTown: 'Choose a town',
   landmark: 'Nearby landmark (public)',
   landmarkPlaceholder: 'Near the taxi rank',
   landmarkHint: 'Tenants see this as an approximate location.',

@@ -7,14 +7,12 @@ export const jsonLdText = (data: unknown) => JSON.stringify(data).replace(/</g, 
 export function roomStructuredData(
   room: PublicListing,
   siteUrl: string,
-  areaSlug: string | undefined,
+  areaPath: string | undefined,
 ) {
   const url = `${siteUrl}/rooms/${encodeURIComponent(room.slug)}`;
   const trail = [
     { name: 'All rooms', item: `${siteUrl}/` },
-    ...(areaSlug
-      ? [{ name: room.area.name, item: `${siteUrl}/areas/${encodeURIComponent(areaSlug)}` }]
-      : []),
+    ...(areaPath ? [{ name: room.area.name, item: `${siteUrl}${areaPath}` }] : []),
     { name: roomTitle(room), item: url },
   ];
   return {
