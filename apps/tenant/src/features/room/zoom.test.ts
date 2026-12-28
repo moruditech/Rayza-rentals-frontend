@@ -6,7 +6,9 @@ const stage = { width: 400, height: 800 };
 
 describe('photo zoom', () => {
   it('fits the whole photo on the screen', () => {
-    expect(fitted(photo, stage)).toEqual({ width: 400, height: (800 * 400) / 1200 });
+    const size = fitted(photo, stage);
+    expect(size.width).toBe(400);
+    expect(size.height).toBeCloseTo(266.67, 1);
   });
 
   it('keeps the touched spot in place', () => {

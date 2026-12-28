@@ -585,6 +585,25 @@
     display: grid;
     gap: 6px;
   }
+  /* Rented and coming soon rooms. */
+  .soon {
+    font-weight: 700;
+    margin-top: 14px;
+  }
+  .rt-state {
+    margin-bottom: 18px;
+  }
+  .wait {
+    max-width: 420px;
+    margin-top: 12px;
+  }
+  .wait h2 {
+    font: 700 18px/1.3 var(--f);
+    margin-bottom: 10px;
+  }
+  .wait .btn {
+    margin-bottom: 8px;
+  }
   .panel {
     border: 1.5px solid var(--ink);
     border-radius: 4px;

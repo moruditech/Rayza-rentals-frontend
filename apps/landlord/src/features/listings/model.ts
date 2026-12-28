@@ -1,5 +1,20 @@
-import type { Listing, ListingStats, Property } from '@rayza/api-client';
-import { LISTING_STATUS_LABELS, ROOM_TYPE_LABELS, ROOMS } from '@rayza/content';
+import type {
+  Listing,
+  ListingStats,
+  Property,
+  RentState,
+  RentSummary,
+  WaitingCount,
+} from '@rayza/api-client';
+import {
+  LISTING_STATUS_LABELS,
+  RENT,
+  ROOM_TYPE_LABELS,
+  ROOMS,
+  SOON,
+  WAITING,
+} from '@rayza/content';
+import { dayText, sastDate } from '@rayza/utils';
 
 export interface Room {
   listing: Listing;
@@ -10,6 +25,22 @@ export interface Room {
   contacts: number;
   /** Null unless the room is live. */
   daysLeft: number | null;
+  /** People on the waiting list. */
+  waiting: number;
+  /** Null when no tenant is recorded. */
+  rent: RentState | null;
+}
+
+/** "Coming soon: 1 February 2027 · 3 waiting · Rent: Late", or nothing. */
+export function roomNote({ listing, waiting, rent }: Room, today = sastDate()): string {
+  const soon = listing.freeFrom && listing.freeFrom >= today ? listing.freeFrom : null;
+  return [
+    soon ? SOON.label(dayText(soon)) : '',
+    waiting > 0 ? WAITING.count(waiting) : '',
+    rent ? RENT.line(RENT.states[rent]) : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }
 
 const DAY_MS = 86_400_000;
@@ -24,6 +55,8 @@ export function buildRooms(
   stats: ListingStats['items'],
   properties: Property[],
   now: Date,
+  waiting: WaitingCount[] = [],
+  rent: RentSummary[] = [],
 ): Room[] {
   return listings.map((listing) => {
     const counted = stats.find((item) => item.listingId === listing.id);
@@ -38,6 +71,8 @@ export function buildRooms(
       views: counted?.totalViews ?? 0,
       contacts: counted?.totalContacts ?? 0,
       daysLeft: listing.status === 'active' ? daysLeft(listing.expiresAt, now) : null,
+      waiting: waiting.find((item) => item.listingId === listing.id)?.count ?? 0,
+      rent: rent.find((item) => item.listingId === listing.id)?.state ?? null,
     };
   });
 }
@@ -82,7 +117,7 @@ export function nextSort(current: Sort, key: SortKey): Sort {
   return { key, direction: key === 'room' || key === 'status' ? 1 : -1 };
 }
 
-export type RoomAction = 'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist';
+export type RoomAction = 'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist' | 'comingSoon' | 'rent';
 export interface ActionButton {
   action: RoomAction;
   label: string;
@@ -90,7 +125,17 @@ export interface ActionButton {
 }
 
 /** Only what the API allows from each status. */
-export function roomActions(status: Listing['status']): {
+export function roomActions(
+  status: Listing['status'],
+  hasTenant = false,
+): { main: ActionButton | null; more: ActionButton[] } {
+  const actions = statusActions(status);
+  // A tenant can still be on record after the room is listed again.
+  if (hasTenant && status !== 'rented') actions.more.push({ action: 'rent', label: RENT.title });
+  return actions;
+}
+
+function statusActions(status: Listing['status']): {
   main: ActionButton | null;
   more: ActionButton[];
 } {
@@ -112,7 +157,14 @@ export function roomActions(status: Listing['status']): {
     case 'flagged':
       return { main: edit, more: [rented] };
     case 'rented':
-      return { main: { action: 'relist', label: actions.relist }, more: [remove] };
+      return {
+        main: { action: 'relist', label: actions.relist },
+        more: [
+          { action: 'comingSoon', label: SOON.action },
+          { action: 'rent', label: RENT.title },
+          remove,
+        ],
+      };
     default:
       return { main: null, more: [] };
   }

@@ -26,9 +26,10 @@ export const listingCardSchema = z.object({
   area: z.object({ name: z.string(), townName: z.string() }),
   terms: z.array(termSchema),
   inclusions: z.array(inclusionSchema),
-  otherInclusions: z.array(z.string()).default([]),
+  otherInclusions: z.array(z.string()),
   tier: z.enum(['documents_checked', 'visited']),
   lastConfirmedAvailableAt: dateTime.nullable(),
+  freeFrom: date.nullable(),
   thumbUrl: z.string().nullable(),
   thumbWidth: z.int().nullable(),
   thumbHeight: z.int().nullable(),
@@ -51,6 +52,7 @@ export const searchPageSchema = z.object({
 });
 
 export const publicListingSchema = listingCardSchema.extend({
+  taken: z.boolean(),
   terms: termFlagsSchema,
   depositCents: z.int().nullable(),
   sharing: sharingSchema.nullable(),

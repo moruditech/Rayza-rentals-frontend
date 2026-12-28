@@ -63,6 +63,10 @@ export function createPublicApi(options: ClientOptions) {
       http.send({ method: 'POST', path: `${room(slug)}/reports`, json: body }),
     flagUnavailable: (slug: string) =>
       http.send({ method: 'POST', path: `${room(slug)}/unavailable` }),
+    joinWaitingList: (slug: string, email: string) =>
+      http.send({ method: 'POST', path: `${room(slug)}/waiting-list`, json: { email } }),
+    leaveWaitingList: (token: string) =>
+      http.send({ method: 'POST', path: '/api/waiting-list/unsubscribe', json: { token } }),
     availability: (token: string) =>
       http.json(availabilitySchema, { method: 'GET', path: availability(token) }),
     answerAvailability: (token: string, answer: 'available' | 'rented') =>

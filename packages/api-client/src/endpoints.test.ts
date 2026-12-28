@@ -91,6 +91,29 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
   'POST /api/me/listings/{id}/renew': (a) => a.me.listingAction(ID, 'renew'),
   'POST /api/me/listings/{id}/relist': (a) => a.me.listingAction(ID, 'relist'),
   'GET /api/me/stats': (a) => a.me.stats(30),
+  'POST /api/listings/{slug}/waiting-list': (a) =>
+    a.pub.joinWaitingList('example-room', 'tenant@example.com'),
+  'POST /api/waiting-list/unsubscribe': (a) => a.pub.leaveWaitingList(TOKEN),
+  'POST /api/me/listings/{id}/coming-soon': (a) => a.me.comingSoon(ID, '2026-02-01'),
+  'GET /api/me/waiting-list': (a) => a.me.waitingCounts(),
+  'GET /api/me/rent': (a) => a.me.rentSummaries(),
+  'GET /api/me/rent/{listingId}': (a) => a.me.tenancy(ID),
+  'POST /api/me/rent/{listingId}': (a) =>
+    a.me.addTenant(ID, {
+      name: 'Example',
+      mobile: '0000000000',
+      rentCents: 180000,
+      dueDay: 1,
+      moveInDate: '2026-01-01',
+    }),
+  'POST /api/me/rent/{listingId}/payments': (a) =>
+    a.me.addPayment(ID, {
+      month: '2026-01',
+      amountCents: 180000,
+      paidOn: '2026-01-01',
+      method: 'cash',
+    }),
+  'DELETE /api/me/rent/{listingId}': (a) => a.me.movedOut(ID),
   'GET /api/me/verifications': (a) => a.me.verifications(),
   'POST /api/me/verifications': (a) => a.me.submitDocuments([file]),
   'POST /api/me/verifications/visit-request': (a) =>

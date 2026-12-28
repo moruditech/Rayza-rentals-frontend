@@ -1,5 +1,13 @@
 # API specification changes
 
+## 2026-12-28: coming soon, waiting list and rent tracker
+
+- New: `POST /api/me/listings/{id}/coming-soon`, `GET /api/me/waiting-list`,
+  `POST /api/listings/{slug}/waiting-list`, `POST /api/waiting-list/unsubscribe`.
+- New: `GET /api/me/rent`, `GET|POST|DELETE /api/me/rent/{listingId}`,
+  `POST /api/me/rent/{listingId}/payments`.
+- Room cards, public rooms and listings have `freeFrom`. A public room has `taken`.
+
 ## 2026-12-27: relist a rented room
 
 - New: `POST /api/me/listings/{id}/relist`. Returns the listing as `active`, or `pending_review` if

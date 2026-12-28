@@ -2349,6 +2349,478 @@
         }
       }
     },
+    "/api/me/listings/{id}/coming-soon": {
+      "post": {
+        "summary": "Set or remove Coming soon on a rented room",
+        "security": [
+          {
+            "landlordSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "freeFrom": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "freeFrom"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Listing"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/listings/{slug}/waiting-list": {
+      "post": {
+        "summary": "Email me when this room is listed again",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "maxLength": 254
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/waiting-list/unsubscribe": {
+      "post": {
+        "summary": "Leave a waiting list with the emailed link",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/waiting-list": {
+      "get": {
+        "summary": "How many are waiting for each room",
+        "security": [
+          {
+            "landlordSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitingCounts"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/rent": {
+      "get": {
+        "summary": "Where each tenant stands",
+        "security": [
+          {
+            "landlordSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RentSummaries"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/rent/{listingId}": {
+      "get": {
+        "summary": "One room's tenant and payments",
+        "security": [
+          {
+            "landlordSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "listingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenancyReply"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add the tenant of a rented room",
+        "security": [
+          {
+            "landlordSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "listingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100
+                  },
+                  "mobile": {
+                    "type": "string"
+                  },
+                  "rentCents": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000000
+                  },
+                  "dueDay": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 31
+                  },
+                  "moveInDate": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "mobile",
+                  "rentCents",
+                  "dueDay",
+                  "moveInDate"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenancyReply"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Moved out: delete the tenant and payments",
+        "security": [
+          {
+            "landlordSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "listingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/rent/{listingId}/payments": {
+      "post": {
+        "summary": "Record a payment",
+        "security": [
+          {
+            "landlordSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "listingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "month": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+                  },
+                  "amountCents": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000000
+                  },
+                  "paidOn": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "cash",
+                      "eft"
+                    ]
+                  }
+                },
+                "required": [
+                  "month",
+                  "amountCents",
+                  "paidOn",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenancyReply"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/me/stats": {
       "get": {
         "summary": "Views and contacts per listing",
@@ -5017,6 +5489,17 @@
               }
             ]
           },
+          "freeFrom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "thumbUrl": {
             "anyOf": [
               {
@@ -5058,6 +5541,7 @@
           "otherInclusions",
           "tier",
           "lastConfirmedAvailableAt",
+          "freeFrom",
           "thumbUrl",
           "thumbWidth",
           "thumbHeight"
@@ -5145,6 +5629,9 @@
       "PublicListing": {
         "type": "object",
         "properties": {
+          "taken": {
+            "type": "boolean"
+          },
           "slug": {
             "type": "string"
           },
@@ -5240,6 +5727,17 @@
               {
                 "type": "string",
                 "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeFrom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
               },
               {
                 "type": "null"
@@ -5384,6 +5882,7 @@
           }
         },
         "required": [
+          "taken",
           "slug",
           "roomType",
           "rentCents",
@@ -5393,6 +5892,7 @@
           "otherInclusions",
           "tier",
           "lastConfirmedAvailableAt",
+          "freeFrom",
           "thumbUrl",
           "thumbWidth",
           "thumbHeight",
@@ -5801,6 +6301,17 @@
               }
             ]
           },
+          "freeFrom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "tier": {
             "type": "string",
             "enum": [
@@ -5838,6 +6349,7 @@
           "photos",
           "expiresAt",
           "reviewNote",
+          "freeFrom",
           "tier",
           "createdAt",
           "updatedAt"
@@ -5893,6 +6405,190 @@
               "landlordChecked"
             ]
           }
+        ]
+      },
+      "WaitingCounts": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "listingId": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "listingId",
+                "count"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "RentSummaries": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "listingId": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "paid",
+                    "part_paid",
+                    "late",
+                    "due"
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                },
+                "dueDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "balanceCents": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "listingId",
+                "state",
+                "month",
+                "dueDate",
+                "balanceCents"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "TenancyReply": {
+        "type": "object",
+        "properties": {
+          "tenancy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tenancy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "tenancy"
+        ]
+      },
+      "Tenancy": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "paid",
+              "part_paid",
+              "late",
+              "due"
+            ]
+          },
+          "month": {
+            "type": "string"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "balanceCents": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mobile": {
+            "type": "string"
+          },
+          "rentCents": {
+            "type": "integer"
+          },
+          "dueDay": {
+            "type": "integer"
+          },
+          "moveInDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "receiptNumber": {
+                  "type": "string"
+                },
+                "month": {
+                  "type": "string"
+                },
+                "amountCents": {
+                  "type": "integer"
+                },
+                "paidOn": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "cash",
+                    "eft"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "receiptNumber",
+                "month",
+                "amountCents",
+                "paidOn",
+                "method"
+              ]
+            }
+          }
+        },
+        "required": [
+          "listingId",
+          "state",
+          "month",
+          "dueDate",
+          "balanceCents",
+          "name",
+          "mobile",
+          "rentCents",
+          "dueDay",
+          "moveInDate",
+          "payments"
         ]
       },
       "ListingStats": {

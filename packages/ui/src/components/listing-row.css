@@ -115,6 +115,11 @@
       bottom: 14px;
     }
   }
+  .row-a .meta .soon,
+  .tile .soon {
+    font-weight: 700;
+    color: var(--ink);
+  }
   .rent-s {
     font: 800 26px/1 var(--f);
     font-stretch: 75%;

@@ -13,6 +13,8 @@ export interface ListingRowProps {
   inclusions: string[];
   tier: Tier;
   confirmedDaysAgo: number | null;
+  /** "Coming soon: 1 February 2027". Shown instead of the confirmed date. */
+  soon?: string | null;
   /** The save button. Kept outside the link. */
   action?: ReactNode;
 }
@@ -30,6 +32,7 @@ export function ListingRow({
   inclusions,
   tier,
   confirmedDaysAgo,
+  soon,
   action,
 }: ListingRowProps) {
   const rent = formatRand(rentCents);
@@ -52,7 +55,9 @@ export function ListingRow({
           <span className="d">{inclusions.slice(0, 3).join(', ')}</span>
           <span className="meta">
             <Stamp tier={tier} />
-            {confirmedDaysAgo === null ? null : (
+            {soon ? (
+              <span className="soon">{soon}</span>
+            ) : confirmedDaysAgo === null ? null : (
               <span className={confirmedDaysAgo > 10 ? 'late' : undefined}>
                 Confirmed {daysAgo(confirmedDaysAgo)}
               </span>

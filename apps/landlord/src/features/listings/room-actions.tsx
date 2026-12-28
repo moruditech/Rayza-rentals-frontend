@@ -1,5 +1,7 @@
 import { ROOMS } from '@rayza/content';
 import { Button, Menu, MenuItem } from '@rayza/ui';
+import { useState } from 'react';
+import { ComingSoonDialog } from './coming-soon-dialog';
 import { roomActions, type Room, type RoomAction } from './model';
 
 export function RoomActions({
@@ -11,7 +13,8 @@ export function RoomActions({
   busy: boolean;
   onAction: (id: string, action: RoomAction) => void;
 }) {
-  const { main, more } = roomActions(room.listing.status);
+  const { main, more } = roomActions(room.listing.status, room.rent !== null);
+  const [comingSoon, setComingSoon] = useState(false);
   return (
     <>
       {main ? (
@@ -28,13 +31,17 @@ export function RoomActions({
               disabled={busy}
               onClick={(event) => {
                 event.currentTarget.closest('details')?.removeAttribute('open');
-                onAction(room.listing.id, action);
+                if (action === 'comingSoon') setComingSoon(true);
+                else onAction(room.listing.id, action);
               }}
             >
               {label}
             </MenuItem>
           ))}
         </Menu>
+      ) : null}
+      {comingSoon ? (
+        <ComingSoonDialog listing={room.listing} onClose={() => setComingSoon(false)} />
       ) : null}
     </>
   );

@@ -35,7 +35,8 @@ export function SavedList() {
       let broken = false;
       results.forEach((result, index) => {
         const slug = slugs[index] as string;
-        if (result.status === 'fulfilled') found[slug] = result.value;
+        if (result.status === 'fulfilled' && result.value.taken) gone.push(slug);
+        else if (result.status === 'fulfilled') found[slug] = result.value;
         else if (errorInfo(result.reason).kind === 'not_found') gone.push(slug);
         else broken = true;
       });

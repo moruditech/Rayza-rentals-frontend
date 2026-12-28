@@ -1,4 +1,64 @@
 @layer pages {
+  .r-note {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  /* Rent tracker. */
+  .rent-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    max-width: 640px;
+  }
+  .rent-page .back {
+    margin-bottom: 0;
+    justify-self: start;
+  }
+  .rent-room {
+    font-weight: 700;
+  }
+  .rent-b {
+    display: grid;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .rent-state {
+    font: 800 38px/1 var(--f);
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+  }
+  .rent-state.is-paid {
+    color: var(--veld);
+  }
+  .rent-state.is-late {
+    color: var(--bad);
+  }
+  .rent-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pays {
+    list-style: none;
+    padding: 0;
+  }
+  .pays li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pays li:last-child {
+    border-bottom: 0;
+  }
+  .pays span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+  }
   .lk {
     display: flex;
     flex-wrap: wrap;

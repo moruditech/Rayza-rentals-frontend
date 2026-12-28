@@ -1,7 +1,7 @@
 import { ROOMS } from '@rayza/content';
 import { State } from '@rayza/ui';
 import { formatRand } from '@rayza/utils';
-import type { Room, RoomAction } from './model';
+import { roomNote, type Room, type RoomAction } from './model';
 import { RoomActions } from './room-actions';
 
 /** Without onAction it is the short list on the overview. */
@@ -27,6 +27,7 @@ export function RoomRows({
           <div>
             <div className="t">{room.title}</div>
             <div className="d">{room.landmark}</div>
+            {roomNote(room) ? <div className="d r-note">{roomNote(room)}</div> : null}
           </div>
         </div>
         <div className="c-meta">

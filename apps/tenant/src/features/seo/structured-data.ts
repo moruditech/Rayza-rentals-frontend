@@ -37,7 +37,11 @@ export function roomStructuredData(
         url,
         price: room.rentCents / 100,
         priceCurrency: 'ZAR',
-        availability: 'https://schema.org/InStock',
+        availability: room.taken
+          ? 'https://schema.org/SoldOut'
+          : room.freeFrom
+            ? 'https://schema.org/PreOrder'
+            : 'https://schema.org/InStock',
         itemOffered: { '@type': 'Accommodation', name: roomTitle(room) },
       },
       {

@@ -21,6 +21,7 @@ const card = {
   inclusions: ['water', 'electricity'],
   otherInclusions: [],
   tier: 'documents_checked',
+  freeFrom: null,
   lastConfirmedAvailableAt: AT,
   thumbUrl: null,
   thumbWidth: null,
@@ -52,6 +53,7 @@ const photo = { thumbUrl: null, displayUrl: null, width: 800, height: 600 };
 
 export const publicListing = {
   ...card,
+  taken: false,
   terms: termFlags,
   depositCents: 180000,
   sharing: 'private_room',
@@ -120,9 +122,37 @@ export const listing = {
   photos: [{ ...photo, id: ID }],
   expiresAt: null,
   reviewNote: null,
+  freeFrom: null,
   tier: 'registered',
   createdAt: AT,
   updatedAt: AT,
+};
+
+export const rentSummary = {
+  listingId: ID,
+  state: 'due',
+  month: '2026-02',
+  dueDate: '2026-02-01',
+  balanceCents: 180000,
+};
+
+export const tenancy = {
+  ...rentSummary,
+  name: 'Example Tenant',
+  mobile: '+27000000000',
+  rentCents: 180000,
+  dueDay: 1,
+  moveInDate: '2026-01-01',
+  payments: [
+    {
+      id: '1',
+      receiptNumber: 'ABC123-001',
+      month: '2026-01',
+      amountCents: 180000,
+      paidOn: '2026-01-01',
+      method: 'cash',
+    },
+  ],
 };
 
 export const listingStats = {

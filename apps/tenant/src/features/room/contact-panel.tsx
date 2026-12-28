@@ -147,7 +147,8 @@ export function RoomActions({ slug, children }: { slug: string; children: ReactN
   );
 }
 
-export function PanelActions() {
+/** A coming soon room is rented already, so it cannot be reported as taken. */
+export function PanelActions({ comingSoon = false }: { comingSoon?: boolean }) {
   const { slug, busy, contact, open, copyLink } = useActions();
   const { saved, toggle } = useSaveToggle(slug);
   return (
@@ -181,11 +182,13 @@ export function PanelActions() {
             <Icon name="flag" size={18} /> {ACTIONS.report}
           </button>
         </li>
-        <li>
-          <button type="button" onClick={() => open('flag')}>
-            <Icon name="x" size={18} /> {ACTIONS.taken}
-          </button>
-        </li>
+        {comingSoon ? null : (
+          <li>
+            <button type="button" onClick={() => open('flag')}>
+              <Icon name="x" size={18} /> {ACTIONS.taken}
+            </button>
+          </li>
+        )}
       </ul>
     </>
   );

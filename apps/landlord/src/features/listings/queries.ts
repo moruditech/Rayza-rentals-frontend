@@ -32,6 +32,19 @@ export const useVerifications = () =>
     queryFn: ({ signal }) => landlordApi.verifications({ signal }),
   });
 
+/** Extras on a room's row. The list still shows if they cannot be loaded. */
+export const useWaiting = () =>
+  useQuery({
+    queryKey: ['waiting'],
+    queryFn: ({ signal }) => landlordApi.waitingCounts({ signal }),
+  });
+
+export const useRent = () =>
+  useQuery({
+    queryKey: ['rent'],
+    queryFn: ({ signal }) => landlordApi.rentSummaries({ signal }),
+  });
+
 export const useLocations = () =>
   useQuery({
     queryKey: ['locations'],
@@ -44,6 +57,8 @@ export function useRooms() {
   const properties = useProperties();
   const stats = useStats();
   const verifications = useVerifications();
+  const waiting = useWaiting();
+  const rent = useRent();
   const all = [listings, properties, stats, verifications];
 
   const rooms = useMemo(
@@ -53,8 +68,10 @@ export function useRooms() {
         stats.data?.items ?? [],
         properties.data?.items ?? [],
         new Date(),
+        waiting.data?.items,
+        rent.data?.items,
       ),
-    [listings.data, stats.data, properties.data],
+    [listings.data, stats.data, properties.data, waiting.data, rent.data],
   );
   const tier = verifications.data?.tier;
   const hasDocuments = (verifications.data?.items ?? []).some(
@@ -81,7 +98,13 @@ export function useRoomAction() {
     client.invalidateQueries({ queryKey: ['stats'] });
   };
   const mutation = useMutation({
-    mutationFn: async ({ id, action }: { id: string; action: Exclude<RoomAction, 'edit'> }) => {
+    mutationFn: async ({
+      id,
+      action,
+    }: {
+      id: string;
+      action: Exclude<RoomAction, 'edit' | 'comingSoon' | 'rent'>;
+    }) => {
       if (action !== 'delete') return landlordApi.listingAction(id, action);
       await landlordApi.deleteListing(id);
       return undefined;
@@ -101,7 +124,9 @@ export function useRoomAction() {
     busy: mutation.isPending,
     run: (id: string, action: RoomAction) => {
       if (action === 'edit') void navigate(`/listings/${id}/edit`);
-      else mutation.mutate({ id, action });
+      else if (action === 'rent') void navigate(`/listings/${id}/rent`);
+      // Coming soon has its own dialog.
+      else if (action !== 'comingSoon') mutation.mutate({ id, action });
     },
   };
 }

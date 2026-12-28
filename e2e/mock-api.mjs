@@ -109,6 +109,7 @@ function landlordRoutes(request, method, path, response, body) {
       ? json(response, 200, state.properties[0])
       : json(response, 200, { property: state.properties[0], listingsReturnedToReview: 0 });
   }
+  if (path === '/api/me/waiting-list' || path === '/api/me/rent') return items(response, []);
   if (path === '/api/me/listings') {
     if (method === 'GET') return items(response, state.listings);
     const listing = { ...f.listing, ...body, roomType: null, rentCents: null, photos: [] };

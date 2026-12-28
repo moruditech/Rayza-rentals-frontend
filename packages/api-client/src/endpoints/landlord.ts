@@ -20,6 +20,10 @@ import {
   listingStatsSchema,
   propertySchema,
   propertyUpdateSchema,
+  rentSummarySchema,
+  tenancyReplySchema,
+  waitingCountSchema,
+  type PaymentMethod,
   verificationListSchema,
   verificationSchema,
 } from '../schemas/landlord';
@@ -50,10 +54,26 @@ export interface ListingInput {
 
 export type ListingAction = 'submit' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist';
 
+export interface TenantInput {
+  name: string;
+  mobile: string;
+  rentCents: number;
+  dueDay: number;
+  moveInDate: string;
+}
+
+export interface PaymentInput {
+  month: string;
+  amountCents: number;
+  paidOn: string;
+  method: PaymentMethod;
+}
+
 export function createLandlordApi(options: ClientOptions) {
   const http = createHttp({ ...options, credentials: 'include' });
   const property = (id: string) => `/api/me/properties/${segment(id)}`;
   const listing = (id: string) => `/api/me/listings/${segment(id)}`;
+  const rent = (id: string) => `/api/me/rent/${segment(id)}`;
   const get = (path: string, call?: CallOptions) => ({ ...call, method: 'GET' as const, path });
 
   return {
@@ -107,6 +127,25 @@ export function createLandlordApi(options: ClientOptions) {
         method: 'DELETE',
         path: `${listing(id)}/photos/${segment(photoId)}`,
       }),
+
+    comingSoon: (id: string, freeFrom: string | null) =>
+      http.json(listingSchema, {
+        method: 'POST',
+        path: `${listing(id)}/coming-soon`,
+        json: { freeFrom },
+      }),
+    waitingCounts: (call?: CallOptions) =>
+      http.json(itemsOf(waitingCountSchema), get('/api/me/waiting-list', call)),
+
+    rentSummaries: (call?: CallOptions) =>
+      http.json(itemsOf(rentSummarySchema), get('/api/me/rent', call)),
+    tenancy: (id: string, call?: CallOptions) =>
+      http.json(tenancyReplySchema, get(rent(id), call)),
+    addTenant: (id: string, body: TenantInput) =>
+      http.json(tenancyReplySchema, { method: 'POST', path: rent(id), json: body }),
+    addPayment: (id: string, body: PaymentInput) =>
+      http.json(tenancyReplySchema, { method: 'POST', path: `${rent(id)}/payments`, json: body }),
+    movedOut: (id: string) => http.send({ method: 'DELETE', path: rent(id) }),
 
     stats: (days?: number, call?: CallOptions) =>
       http.json(listingStatsSchema, { ...get('/api/me/stats', call), query: { days } }),

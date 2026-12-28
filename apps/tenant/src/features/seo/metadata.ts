@@ -68,5 +68,6 @@ export function roomMetadata(room: PublicListing): Metadata {
     description,
     path: `/rooms/${encodeURIComponent(room.slug)}`,
     image: room.shareImageUrl ?? room.photos[0]?.displayUrl,
+    index: !room.taken,
   });
 }

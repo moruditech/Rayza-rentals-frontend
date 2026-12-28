@@ -54,7 +54,7 @@ export const listingSchema = z.object({
   rentCents: z.int().nullable(),
   depositCents: z.int().nullable(),
   inclusions: z.array(inclusionSchema),
-  otherInclusions: z.array(z.string()).default([]),
+  otherInclusions: z.array(z.string()),
   sharing: sharingSchema.nullable(),
   occupants: z.int().nullable(),
   rules: z.array(z.string()),
@@ -64,6 +64,7 @@ export const listingSchema = z.object({
   photos: z.array(photoSizeSchema.extend({ id: z.string() })),
   expiresAt: dateTime.nullable(),
   reviewNote: z.string().nullable(),
+  freeFrom: date.nullable(),
   tier: tierSchema,
   createdAt: dateTime,
   updatedAt: dateTime,
@@ -109,6 +110,48 @@ export const verificationListSchema = z.object({
   tier: tierSchema,
 });
 
+export const waitingCountSchema = z.object({ listingId: z.string(), count: z.int() });
+
+export const rentStateSchema = z.enum(['paid', 'part_paid', 'late', 'due']);
+export const paymentMethodSchema = z.enum(['cash', 'eft']);
+
+const rentSummary = {
+  listingId: z.string(),
+  state: rentStateSchema,
+  month: z.string(),
+  dueDate: date,
+  balanceCents: z.int(),
+};
+export const rentSummarySchema = z.object(rentSummary);
+export const waitingCountsSchema = z.object({ items: z.array(waitingCountSchema) });
+export const rentSummariesSchema = z.object({ items: z.array(rentSummarySchema) });
+
+export const paymentSchema = z.object({
+  id: z.string(),
+  receiptNumber: z.string(),
+  month: z.string(),
+  amountCents: z.int(),
+  paidOn: date,
+  method: paymentMethodSchema,
+});
+
+export const tenancySchema = z.object({
+  ...rentSummary,
+  name: z.string(),
+  mobile: z.string(),
+  rentCents: z.int(),
+  dueDay: z.int(),
+  moveInDate: date,
+  payments: z.array(paymentSchema),
+});
+export const tenancyReplySchema = z.object({ tenancy: tenancySchema.nullable() });
+
+export type WaitingCount = z.infer<typeof waitingCountSchema>;
+export type RentState = z.infer<typeof rentStateSchema>;
+export type PaymentMethod = z.infer<typeof paymentMethodSchema>;
+export type RentSummary = z.infer<typeof rentSummarySchema>;
+export type Payment = z.infer<typeof paymentSchema>;
+export type Tenancy = z.infer<typeof tenancySchema>;
 export type Account = z.infer<typeof accountSchema>;
 export type LoginReply = z.infer<typeof loginReplySchema>;
 export type Property = z.infer<typeof propertySchema>;

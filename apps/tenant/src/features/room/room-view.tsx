@@ -1,13 +1,22 @@
 import type { ListingCard, PublicListing } from '@rayza/api-client';
-import { ACTIONS, INCLUSION_LABELS, ROOM_PAGE, SHARING_LABELS, TERM_LABELS } from '@rayza/content';
+import {
+  ACTIONS,
+  INCLUSION_LABELS,
+  ROOM_PAGE,
+  SHARING_LABELS,
+  SOON,
+  TERM_LABELS,
+  WAITING,
+} from '@rayza/content';
 import { Icon, ListingRow, ListingRows, Stamp } from '@rayza/ui';
-import { availability, daysAgo, daysSince, formatRand } from '@rayza/utils';
+import { availability, daysAgo, daysSince, dayText, formatRand } from '@rayza/utils';
 import { RoomSave } from '../saved/room-save';
 import { cardView, roomTitle, toTier } from '../search/card-view';
 import { DockActions, PanelActions, RoomActions } from './contact-panel';
 import { Gallery } from './gallery';
 import { Section } from './section';
 import { ViewPing } from './view-ping';
+import { WaitingForm } from './waiting-form';
 
 export function RoomView({
   room,
@@ -37,7 +46,7 @@ export function RoomView({
 
   return (
     <RoomActions key={room.slug} slug={room.slug}>
-      <ViewPing slug={room.slug} />
+      {room.taken ? null : <ViewPing slug={room.slug} />}
       <div className="wrap">
         <div className="crumb">
           <a href="/">
@@ -62,6 +71,14 @@ export function RoomView({
                 <Stamp tier={toTier(room.tier)} />
               </div>
             </div>
+            {room.taken || room.freeFrom ? (
+              <div className="rt-state">
+                <p className="soon">
+                  {room.freeFrom ? SOON.label(dayText(room.freeFrom)) : WAITING.taken}
+                </p>
+                <WaitingForm key={room.slug} slug={room.slug} />
+              </div>
+            ) : null}
             <dl className="facts">
               <div>
                 <dt>Rent</dt>
@@ -75,7 +92,13 @@ export function RoomView({
               </div>
               <div>
                 <dt>Available</dt>
-                <dd>{availability(room.availableFrom)}</dd>
+                <dd>
+                  {room.taken
+                    ? WAITING.taken
+                    : room.freeFrom
+                      ? dayText(room.freeFrom)
+                      : availability(room.availableFrom)}
+                </dd>
               </div>
               <div>
                 <dt>Confirmed</dt>
@@ -139,14 +162,20 @@ export function RoomView({
             <div className="rent">{formatRand(room.rentCents)}</div>
             <span className="per">per month{deposit ? `, deposit ${deposit}` : ''}</span>
             <Stamp tier={toTier(room.tier)} />
-            <PanelActions />
-            <noscript>
-              <p className="hint">{ACTIONS.needScript}</p>
-            </noscript>
-            <p className="note">
-              <b>{ROOM_PAGE.noteStrong}</b>
-              {ROOM_PAGE.noteRest}
-            </p>
+            {room.taken ? (
+              <p className="soon">{WAITING.taken}</p>
+            ) : (
+              <>
+                <PanelActions comingSoon={room.freeFrom !== null} />
+                <noscript>
+                  <p className="hint">{ACTIONS.needScript}</p>
+                </noscript>
+                <p className="note">
+                  <b>{ROOM_PAGE.noteStrong}</b>
+                  {ROOM_PAGE.noteRest}
+                </p>
+              </>
+            )}
           </aside>
         </div>
         {similar.length ? (
@@ -167,7 +196,7 @@ export function RoomView({
           </div>
         ) : null}
       </div>
-      <DockActions />
+      {room.taken ? null : <DockActions />}
     </RoomActions>
   );
 }

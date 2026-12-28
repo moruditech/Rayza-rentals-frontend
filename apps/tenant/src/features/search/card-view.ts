@@ -1,6 +1,12 @@
 import type { ListingCard } from '@rayza/api-client';
-import { INCLUSION_LABELS, ROOM_TYPE_LABELS, TERM_LABELS, type Tier } from '@rayza/content';
-import { daysSince } from '@rayza/utils';
+import {
+  INCLUSION_LABELS,
+  ROOM_TYPE_LABELS,
+  SOON,
+  TERM_LABELS,
+  type Tier,
+} from '@rayza/content';
+import { daysSince, dayText } from '@rayza/utils';
 
 export const roomTitle = (card: Pick<ListingCard, 'roomType' | 'area'>) =>
   `${card.roomType ? ROOM_TYPE_LABELS[card.roomType] : 'Room'} in ${card.area.name}`;
@@ -29,5 +35,6 @@ export function cardView(card: ListingCard) {
     ],
     tier: toTier(card.tier),
     confirmedDaysAgo: confirmed ? daysSince(confirmed) : null,
+    soon: card.freeFrom ? SOON.label(dayText(card.freeFrom)) : null,
   };
 }

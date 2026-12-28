@@ -12,7 +12,7 @@ export const COMPANY = {
   address: '46 Langkloof, Witbank, 1046',
   email: 'nelsonmohlala617@gmail.com',
   informationOfficer: 'Kgotatso Nelson Mohlala',
-  updated: '26 December 2026',
+  updated: '28 December 2026',
 } as const;
 
 const identity = `Rayza Rentals is operated by ${COMPANY.name}, registration number ${COMPANY.registration}, ${COMPANY.address}. Email: ${COMPANY.email}.`;
@@ -107,6 +107,14 @@ export const PRIVACY: DocPageContent = {
       text: 'You do not register. We count listing views and Call or WhatsApp taps using a pseudonymised visitor code, not your name. These records are deleted after 90 days; totals that identify no one may be kept. Saved rooms stay on your device.',
     },
     {
+      heading: 'Waiting list',
+      text: 'If you ask to be emailed when a room is listed again, we keep your email address for that room and delete it after 90 days. Every email has a link to unsubscribe. The landlord sees only how many people are waiting.',
+    },
+    {
+      heading: 'Rent tracker',
+      text: 'A landlord may record a tenant’s name, cellphone number, rent, move-in date and payments, to keep track of rent and issue receipts. Only that landlord can see them in the service, and they are stored encrypted. The landlord decides what to record and must have a lawful reason to do so; we process it for the landlord. The record is deleted when the landlord marks the tenant as moved out, or deletes the room or their account. Tenants can ask the landlord or us about their information.',
+    },
+    {
       heading: 'Reports',
       text: 'If you report a listing, we keep the reason and any details you type. We do not ask for your name. Do not include other people’s personal information unless it is needed.',
     },
@@ -132,11 +140,11 @@ export const PRIVACY: DocPageContent = {
     },
     {
       heading: 'Security',
-      text: 'Landlord contact details, addresses and documents are encrypted, passwords are stored only in scrambled form, and access is limited. Internet addresses are used to limit abuse and protect accounts.',
+      text: 'Landlord contact details, addresses and documents, tenant records and waiting list emails are encrypted, passwords are stored only in scrambled form, and access is limited. Internet addresses are used to limit abuse and protect accounts.',
     },
     {
       heading: 'How long',
-      text: 'Verification documents are deleted within 30 days of a decision. Visit statistics are deleted after 90 days. Other account information is kept while you have an account, unless the law requires longer.',
+      text: 'Verification documents are deleted within 30 days of a decision. Visit statistics and waiting list emails are deleted after 90 days. Other account information is kept while you have an account, unless the law requires longer.',
     },
     {
       heading: 'Cookies and storage',
@@ -164,6 +172,10 @@ export const POPIA: DocPageContent = {
     {
       heading: 'How we process',
       text: 'We collect only what we need, use it for the purposes in our privacy notice, keep it accurate and secure, and do not keep it longer than needed.',
+    },
+    {
+      heading: 'Tenant records',
+      text: 'When a landlord records a tenant in the rent tracker, the landlord is the responsible party and we act as operator under section 21. Tell the tenant that you keep the record, and mark them as moved out when you no longer need it.',
     },
     {
       heading: 'Consent',

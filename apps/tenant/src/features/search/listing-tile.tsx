@@ -22,7 +22,9 @@ export function ListingTile({
         <div className="meta">
           <Stamp tier={room.tier} />
         </div>
-        {room.confirmedDaysAgo === null ? null : (
+        {room.soon ? (
+          <div className="d soon">{room.soon}</div>
+        ) : room.confirmedDaysAgo === null ? null : (
           <div className="d">Confirmed {daysAgo(room.confirmedDaysAgo)}</div>
         )}
       </a>
