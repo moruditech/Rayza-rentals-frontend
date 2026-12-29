@@ -15,18 +15,6 @@
   .add-first {
     margin-bottom: 20px;
   }
-  /* Roles that see fewer queues have fewer figures: no empty cells. */
-  .kpis > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-  @media (min-width: 800px) {
-    .kpis:has(> :nth-child(3):last-child) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .kpis > :last-child:nth-child(3) {
-      grid-column: auto;
-    }
-  }
   .stack-list {
     display: grid;
     gap: 20px;

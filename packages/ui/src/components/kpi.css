@@ -41,4 +41,16 @@
   .kpis > a:hover {
     background: var(--wash);
   }
+  /* A strip with fewer figures (some staff roles) has no empty cells. */
+  .kpis > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 800px) {
+    .kpis:has(> :nth-child(3):last-child) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .kpis > :last-child:nth-child(3) {
+      grid-column: auto;
+    }
+  }
 }
