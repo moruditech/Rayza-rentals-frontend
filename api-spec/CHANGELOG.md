@@ -1,5 +1,12 @@
 # API specification changes
 
+## 2026-12-29: review changes while the room stays live
+
+- A published room with changes to rent, photos, area, property, address or numbers keeps its status.
+  Listings have `changesPending`. Tenants see the approved version until the decision. A lower rent shows at once.
+- `AdminListing` has `mobileCheck`, `whatsappCheck` and `previous`.
+- New: `POST /api/admin/listings/{id}/number-confirmed`, `GET /api/saved-listings`.
+
 ## 2026-12-28: towns
 
 - A town created by `POST /api/admin/locations` starts with `active: false`.

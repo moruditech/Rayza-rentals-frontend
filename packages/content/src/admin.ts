@@ -131,6 +131,27 @@ export const ADMIN_LISTINGS = {
   changesLabel: 'What should change?',
   changesOk: 'Send back',
   sentBack: 'Sent back to the landlord.',
+  /** Changes to a published room. */
+  liveChange: 'Changes to a published room',
+  changesWaiting: (waited: string) => `Changes, waiting ${waited}`,
+  whatChanged: 'What changed',
+  approvedValue: 'Approved',
+  newValue: 'New',
+  address: 'Address',
+  approvedPhotos: 'Approved photos',
+  newPhotos: 'New photos',
+  none: 'None',
+  keepBody: 'The room keeps its approved details. The landlord sees this reason.',
+  changesApproved: 'Approved. Tenants now see the changes.',
+  changesRefused: 'The approved details stay.',
+  /** Phone numbers. */
+  phone: 'Phone',
+  whatsapp: 'WhatsApp',
+  confirm: 'Number confirmed',
+  confirmedOn: (date: string) => `Confirmed ${date}`,
+  otherAccount: 'Used by another account',
+  blocked: 'On the blocklist',
+  confirmSaved: 'Saved.',
 } as const;
 
 export const ADMIN_VERIFY = {

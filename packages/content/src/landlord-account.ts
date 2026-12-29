@@ -20,7 +20,7 @@ export const PHOTOS = {
   full: 'A room can have up to 12 photos.',
   needPlace: 'Add the area and street address on the first step, then you can add photos.',
   liveTitle: 'Change the photos?',
-  liveBody: 'This room goes back to review and is hidden from tenants until approved.',
+  liveBody: 'New photos are reviewed first. Tenants see the current ones until then.',
   liveOk: 'Change photos',
   cancel: 'Cancel',
 } as const;
@@ -75,7 +75,7 @@ export const ACCOUNT = {
   fullName: 'Full name',
   mobile: 'Mobile number',
   whatsapp: 'WhatsApp number (if different)',
-  numbersHint: 'Changing a number sends your live rooms back to review.',
+  numbersHint: 'A new number is reviewed before tenants see it.',
   save: 'Save changes',
   saved: 'Saved.',
   email: 'Email',
@@ -91,7 +91,7 @@ export const ACCOUNT = {
   deleted: 'Your data was deleted.',
   numbersTitle: 'Change contact numbers?',
   numbersBody: (count: number) =>
-    `${count} live listing(s) will go back to review and stay hidden until approved.`,
+    `${count} live listing(s) will be reviewed. Tenants see the current number until then.`,
   numbersOk: 'Change numbers',
   cancel: 'Cancel',
   /** New from here down. */

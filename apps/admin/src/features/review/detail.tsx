@@ -3,7 +3,10 @@ import { ADMIN_LISTINGS, SHARING_LABELS } from '@rayza/content';
 import { Icon, Stamp } from '@rayza/ui';
 import { formatRand } from '@rayza/utils';
 import { STAMPS } from '../../lib/stamps';
+import { Changes } from './changes';
 import { Decisions } from './decisions';
+import { Gallery } from './gallery';
+import { Numbers } from './numbers';
 import { roomTitle, termsText } from './model';
 
 const MIN_PHOTOS = 3;
@@ -48,20 +51,9 @@ export function Detail({ listing, photoMatch }: { listing: AdminListing; photoMa
           <Stamp tier={STAMPS[listing.tier]} />
         </span>
       </div>
-      <div className="gal">
-        {listing.photos.map((photo, index) =>
-          photo.displayUrl ? (
-            <a key={photo.id} href={photo.displayUrl} target="_blank" rel="noreferrer">
-              <img
-                src={photo.thumbUrl ?? photo.displayUrl}
-                width={260}
-                height={195}
-                alt={ADMIN_LISTINGS.photo(index + 1)}
-              />
-            </a>
-          ) : null,
-        )}
-      </div>
+      {listing.changesPending ? <p className="live-note">{ADMIN_LISTINGS.liveChange}</p> : null}
+      <Changes listing={listing} />
+      <Gallery photos={listing.photos} />
       <dl className="facts2">
         {facts.map(([term, value]) => (
           <div key={term}>
@@ -70,6 +62,7 @@ export function Detail({ listing, photoMatch }: { listing: AdminListing; photoMa
           </div>
         ))}
       </dl>
+      <Numbers listing={listing} />
       <div className="rules">
         {listing.otherInclusions.length ? (
           <>

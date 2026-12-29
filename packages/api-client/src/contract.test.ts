@@ -23,6 +23,8 @@ const schemas: Record<string, z.ZodType> = {
   Verification: landlord.verificationSchema,
   VerificationList: landlord.verificationListSchema,
   AdminListing: admin.adminListingSchema,
+  NumberCheck: admin.numberCheckSchema,
+  ApprovedVersion: admin.approvedVersionSchema,
   AdminVerification: admin.adminVerificationSchema,
   ContactRequest: admin.contactRequestSchema,
   AdminLandlord: admin.adminLandlordSchema,

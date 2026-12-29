@@ -38,6 +38,7 @@ export const ROOMS = {
   },
   /** New. */
   relistReview: 'Sent for review.',
+  changesInReview: 'Changes in review',
   /** New. */
   changed: 'This room has changed, so that could not be done. The list is now up to date.',
 } as const;
@@ -185,7 +186,7 @@ export const EDITOR = {
   done: 'Done',
   notDone: 'Not done',
   reviewNote:
-    'If you later change rent, photos, area, property or contact numbers on a live listing, it returns to review and is hidden until approved.',
+    'On a live listing, changes to rent, photos, area, property or contact numbers are reviewed first. Tenants see the current version until then. A lower rent shows at once.',
   backStep: 'Back',
   saveDraft: 'Save draft',
   next: 'Next',
@@ -202,7 +203,7 @@ export const EDITOR = {
   savedToast: 'Draft saved',
   submitted: 'Submitted. We will review it soon.',
   sentBack:
-    'Sent back to review because rent, photos, area or property changed. It is hidden until approved.',
+    'Saved. Tenants see the current version until we approve the changes.',
   liveSaved: 'Saved. Changes are live.',
   /** New. */
   saved: 'Saved.',

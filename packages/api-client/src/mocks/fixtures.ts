@@ -121,6 +121,7 @@ export const listing = {
   availableFrom: null,
   photos: [{ ...photo, id: ID }],
   expiresAt: null,
+  changesPending: false,
   reviewNote: null,
   freeFrom: null,
   tier: 'registered',
@@ -184,6 +185,9 @@ export const adminListing = {
   whatsappNumber: null,
   exactAddress: '1 Example Street',
   landlordChecked: false,
+  mobileCheck: null,
+  whatsappCheck: null,
+  previous: null,
 };
 
 export const adminVerification = {

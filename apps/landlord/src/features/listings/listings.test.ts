@@ -28,6 +28,7 @@ const listing = (id: string, changes: Partial<Listing>): Listing => ({
   availableFrom: null,
   photos: [],
   expiresAt: null,
+  changesPending: false,
   reviewNote: null,
   tier: 'registered',
   createdAt: '2027-01-01T00:00:00.000Z',

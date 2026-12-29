@@ -35,6 +35,7 @@ export interface Room {
 export function roomNote({ listing, waiting, rent }: Room, today = sastDate()): string {
   const soon = listing.freeFrom && listing.freeFrom >= today ? listing.freeFrom : null;
   return [
+    listing.changesPending ? ROOMS.changesInReview : '',
     soon ? SOON.label(dayText(soon)) : '',
     waiting > 0 ? WAITING.count(waiting) : '',
     rent ? RENT.line(RENT.states[rent]) : '',
@@ -84,6 +85,8 @@ const NEEDS_ACTION: readonly Listing['status'][] = ['rejected', 'flagged', 'paus
 export function inTab(room: Room, tab: TabId): boolean {
   if (tab === 'all') return true;
   if (tab === 'more') return NEEDS_ACTION.includes(room.listing.status);
+  // A live room with changes waiting is in review as well.
+  if (tab === 'pending_review' && room.listing.changesPending) return true;
   return room.listing.status === tab;
 }
 

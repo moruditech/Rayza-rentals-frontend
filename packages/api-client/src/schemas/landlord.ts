@@ -62,6 +62,7 @@ export const listingSchema = z.object({
   terms: termFlagsSchema,
   availableFrom: date.nullable(),
   photos: z.array(photoSizeSchema.extend({ id: z.string() })),
+  changesPending: z.boolean(),
   expiresAt: dateTime.nullable(),
   reviewNote: z.string().nullable(),
   freeFrom: date.nullable(),

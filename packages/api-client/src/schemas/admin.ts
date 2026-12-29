@@ -3,11 +3,27 @@ import {
   date,
   dateTime,
   listingStatusSchema,
+  photoSizeSchema,
   reportReasonSchema,
   roomTypeSchema,
   tierSchema,
 } from './common';
 import { listingSchema, verificationSchema } from './landlord';
+
+export const numberCheckSchema = z.object({
+  confirmedAt: dateTime.nullable(),
+  otherAccount: z.boolean(),
+  blocked: z.boolean(),
+});
+
+export const approvedVersionSchema = z.object({
+  rentCents: z.int().nullable(),
+  areaName: z.string(),
+  exactAddress: z.string(),
+  mobile: z.string().nullable(),
+  whatsappNumber: z.string().nullable(),
+  photos: z.array(photoSizeSchema.extend({ id: z.string() })),
+});
 
 export const adminListingSchema = listingSchema.extend({
   landlordUserId: z.string(),
@@ -16,6 +32,9 @@ export const adminListingSchema = listingSchema.extend({
   whatsappNumber: z.string().nullable(),
   exactAddress: z.string(),
   landlordChecked: z.boolean(),
+  mobileCheck: numberCheckSchema.nullable(),
+  whatsappCheck: numberCheckSchema.nullable(),
+  previous: approvedVersionSchema.nullable(),
 });
 
 export const adminVerificationSchema = verificationSchema.extend({

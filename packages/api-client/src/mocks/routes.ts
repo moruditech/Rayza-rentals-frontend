@@ -5,6 +5,7 @@ export const routes = [
   { method: 'GET', path: '/api/locations', status: 200, body: { items: [f.location] } },
   { method: 'GET', path: '/api/listings', status: 200, body: f.searchPage },
   { method: 'GET', path: '/api/listings/{slug}', status: 200, body: f.publicListing },
+  { method: 'GET', path: '/api/saved-listings', status: 200, body: { items: [f.publicListing] } },
   { method: 'GET', path: '/api/sitemap', status: 200, body: f.sitemap },
   { method: 'POST', path: '/api/listings/{slug}/view', status: 204, body: null },
   {
@@ -131,6 +132,7 @@ export const routes = [
     body: { items: [f.adminListing] },
   },
   { method: 'POST', path: '/api/admin/listings/{id}/decision', status: 204, body: null },
+  { method: 'POST', path: '/api/admin/listings/{id}/number-confirmed', status: 204, body: null },
   { method: 'POST', path: '/api/admin/listings/{id}/visit', status: 204, body: null },
   {
     method: 'GET',

@@ -114,7 +114,7 @@ export function useEditorSave(
         if (before === 'draft' || before === 'rejected') {
           draft.current.listing = await landlordApi.listingAction(saved.id, 'submit');
           toast(EDITOR.submitted);
-        } else if (listing?.status !== 'pending_review' && saved.status === 'pending_review') {
+        } else if (saved.changesPending) {
           toast(EDITOR.sentBack);
         } else {
           toast(

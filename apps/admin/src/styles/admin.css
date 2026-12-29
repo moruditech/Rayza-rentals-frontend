@@ -229,6 +229,61 @@
     padding: 0 20px;
     margin: 6px 0 4px;
   }
+  .live-note {
+    margin: 0;
+    padding: 16px 20px 0;
+    font-weight: 700;
+  }
+
+  .diff {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+  }
+
+  .diff > b {
+    display: block;
+    padding: 8px 20px 0;
+  }
+
+  .diff-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+    padding: 8px 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .diff-row b {
+    grid-column: 1 / -1;
+  }
+
+  .diff-row .d,
+  .nums li > span:first-child > span {
+    display: block;
+  }
+
+  .nums {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nums li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nums a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .cks {
     padding: 0 20px;
   }

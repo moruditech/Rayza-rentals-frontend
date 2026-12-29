@@ -61,6 +61,8 @@ export function createAdminApi(options: ClientOptions) {
         seenUpdatedAt: string;
       },
     ) => http.send(post(`/api/admin/listings/${id(listingId)}/decision`, body)),
+    confirmNumber: (listingId: string, body: { channel: 'mobile' | 'whatsapp'; number: string }) =>
+      http.send(post(`/api/admin/listings/${id(listingId)}/number-confirmed`, body)),
     recordVisit: (listingId: string) =>
       http.send(post(`/api/admin/listings/${id(listingId)}/visit`)),
 

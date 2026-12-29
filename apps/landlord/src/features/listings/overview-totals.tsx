@@ -1,6 +1,6 @@
 import { OVERVIEW } from '@rayza/content';
 import { KpiStrip } from '@rayza/ui';
-import type { Room } from './model';
+import { inTab, type Room } from './model';
 
 export function OverviewTotals({ rooms }: { rooms: Room[] }) {
   const views = rooms.reduce((sum, room) => sum + room.views, 0);
@@ -21,7 +21,11 @@ export function OverviewTotals({ rooms }: { rooms: Room[] }) {
           value: count('active'),
           note: OVERVIEW.visibleToTenants,
         },
-        { label: OVERVIEW.inReview, value: count('pending_review'), note: OVERVIEW.workingDay },
+        {
+          label: OVERVIEW.inReview,
+          value: rooms.filter((room) => inTab(room, 'pending_review')).length,
+          note: OVERVIEW.workingDay,
+        },
       ]}
     />
   );

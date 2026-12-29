@@ -22,6 +22,11 @@ export function Decisions({ listing }: { listing: AdminListing }) {
         seenUpdatedAt: listing.updatedAt,
       }),
     ({ decision }) => {
+      if (listing.changesPending) {
+        return decision === 'approve'
+          ? ADMIN_LISTINGS.changesApproved
+          : ADMIN_LISTINGS.changesRefused;
+      }
       if (decision === 'reject') return ADMIN_LISTINGS.rejected;
       if (decision === 'request_changes') return ADMIN_LISTINGS.sentBack;
       return `${ADMIN_LISTINGS.approved} ${emailReady ? ADMIN_LISTINGS.queued : ADMIN_LISTINGS.held}`;
@@ -45,7 +50,13 @@ export function Decisions({ listing }: { listing: AdminListing }) {
       {asking ? (
         <ConfirmDialog
           title={asking === 'reject' ? ADMIN_LISTINGS.rejectTitle : ADMIN_LISTINGS.changes}
-          body={asking === 'reject' ? ADMIN_LISTINGS.rejectBody : ADMIN_LISTINGS.changesBody}
+          body={
+            listing.changesPending
+              ? ADMIN_LISTINGS.keepBody
+              : asking === 'reject'
+                ? ADMIN_LISTINGS.rejectBody
+                : ADMIN_LISTINGS.changesBody
+          }
           reasonLabel={asking === 'reject' ? ADMIN_DIALOG.reason : ADMIN_LISTINGS.changesLabel}
           ok={asking === 'reject' ? ADMIN_LISTINGS.reject : ADMIN_LISTINGS.changesOk}
           onClose={close}

@@ -68,6 +68,7 @@ function publicRoutes(method, path, response, body) {
   if (path === '/api/listings') return json(response, 200, { ...f.searchPage, items: [card] });
   if (path === '/api/sitemap') return json(response, 200, f.sitemap);
   if (path === `/api/listings/${room.slug}`) return json(response, 200, room);
+  if (path === '/api/saved-listings') return items(response, [room]);
   if (path === `/api/listings/${room.slug}/contact`) {
     const url =
       body.channel === 'call' ? 'tel:+27820000105' : 'https://wa.me/27820000105?text=Hello';

@@ -39,6 +39,7 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
       sort: 'rent_asc',
       cursor: 'next',
     }),
+  'GET /api/saved-listings': (a) => a.pub.saved(['example-room']),
   'GET /api/listings/{slug}': (a) => a.pub.listing('example-room'),
   'GET /api/sitemap': (a) => a.pub.sitemap(),
   'POST /api/listings/{slug}/view': (a) => a.pub.recordView('example-room', { source: 'link' }),
@@ -164,6 +165,8 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
   'GET /api/admin/listings/queue': (a) => a.admin.listingQueue(),
   'POST /api/admin/listings/{id}/decision': (a) =>
     a.admin.decideListing(ID, { decision: 'approve', seenUpdatedAt: '2026-01-15T08:00:00.000Z' }),
+  'POST /api/admin/listings/{id}/number-confirmed': (a) =>
+    a.admin.confirmNumber(ID, { channel: 'mobile', number: '+27825550000' }),
   'POST /api/admin/listings/{id}/visit': (a) => a.admin.recordVisit(ID),
   'GET /api/admin/landlords/search': (a) => a.admin.searchLandlords('example'),
   'GET /api/admin/landlords/{id}': (a) => a.admin.landlord(ID),

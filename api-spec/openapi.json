@@ -190,6 +190,56 @@
         }
       }
     },
+    "/api/saved-listings": {
+      "get": {
+        "summary": "Saved rooms in one request. Unknown slugs are left out",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slugs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma separated, at most 50"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PublicListing"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/sitemap": {
       "get": {
         "summary": "Public rooms and areas",
@@ -4258,6 +4308,72 @@
         }
       }
     },
+    "/api/admin/listings/{id}/number-confirmed": {
+      "post": {
+        "summary": "Record that a number was reached",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "mobile",
+                      "whatsapp"
+                    ]
+                  },
+                  "number": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  }
+                },
+                "required": [
+                  "channel",
+                  "number"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/admin/listings/{id}/visit": {
       "post": {
         "summary": "Record a visit",
@@ -6508,6 +6624,9 @@
               ]
             }
           },
+          "changesPending": {
+            "type": "boolean"
+          },
           "expiresAt": {
             "anyOf": [
               {
@@ -6575,6 +6694,7 @@
           "terms",
           "availableFrom",
           "photos",
+          "changesPending",
           "expiresAt",
           "reviewNote",
           "freeFrom",
@@ -6622,6 +6742,36 @@
               },
               "landlordChecked": {
                 "type": "boolean"
+              },
+              "mobileCheck": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NumberCheck"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "whatsappCheck": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NumberCheck"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "previous": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ApprovedVersion"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -6630,9 +6780,109 @@
               "mobile",
               "whatsappNumber",
               "exactAddress",
-              "landlordChecked"
+              "landlordChecked",
+              "mobileCheck",
+              "whatsappCheck",
+              "previous"
             ]
           }
+        ]
+      },
+      "NumberCheck": {
+        "type": "object",
+        "properties": {
+          "confirmedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "otherAccount": {
+            "type": "boolean"
+          },
+          "blocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmedAt",
+          "otherAccount",
+          "blocked"
+        ]
+      },
+      "ApprovedVersion": {
+        "type": "object",
+        "properties": {
+          "rentCents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "areaName": {
+            "type": "string"
+          },
+          "exactAddress": {
+            "type": "string"
+          },
+          "mobile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "whatsappNumber": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/PhotoSize"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "rentCents",
+          "areaName",
+          "exactAddress",
+          "mobile",
+          "whatsappNumber",
+          "photos"
         ]
       },
       "WaitingCounts": {

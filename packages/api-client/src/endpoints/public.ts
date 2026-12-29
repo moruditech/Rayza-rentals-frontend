@@ -49,6 +49,14 @@ export function createPublicApi(options: ClientOptions) {
       }),
     listing: (slug: string, call?: CallOptions) =>
       http.json(publicListingSchema, { ...call, method: 'GET', path: room(slug) }),
+    /** Several saved rooms at once, at most 50. Rooms that no longer exist are left out. */
+    saved: (slugs: string[], call?: CallOptions) =>
+      http.json(itemsOf(publicListingSchema), {
+        ...call,
+        method: 'GET',
+        path: '/api/saved-listings',
+        query: { slugs: slugs.join(',') },
+      }),
     sitemap: (call?: CallOptions) =>
       http.json(sitemapSchema, { ...call, method: 'GET', path: '/api/sitemap' }),
     recordView: (slug: string, body: { source?: 'search' | 'link' } = {}) =>

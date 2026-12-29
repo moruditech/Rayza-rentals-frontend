@@ -144,7 +144,7 @@ export const PRIVACY: DocPageContent = {
     },
     {
       heading: 'How long',
-      text: 'Verification documents are deleted within 30 days of a decision. Visit statistics and waiting list emails are deleted after 90 days. Other account information is kept while you have an account, unless the law requires longer.',
+      text: 'Verification documents are deleted within 30 days of a decision. Visit statistics and waiting list emails are deleted after 90 days. Photos of a removed room are deleted after 30 days; a fingerprint of each is kept to detect reuse. Other account information is kept while you have an account, unless the law requires longer.',
     },
     {
       heading: 'Cookies and storage',
