@@ -1,5 +1,5 @@
 import type { AdminLandlord } from '@rayza/api-client';
-import { ADMIN_DIALOG, ADMIN_LANDLORDS, ADMIN_REPORTS } from '@rayza/content';
+import { ADD_LANDLORD, ADMIN_DIALOG, ADMIN_LANDLORDS, ADMIN_REPORTS } from '@rayza/content';
 import { Button, Stamp, State } from '@rayza/ui';
 import { useState } from 'react';
 import { adminApi } from '../../lib/api';
@@ -8,6 +8,8 @@ import { GridTable } from '../../lib/grid-table';
 import { STAMPS } from '../../lib/stamps';
 import { ConfirmDialog } from '../review/confirm-dialog';
 import { useAction } from '../review/use-action';
+import { useRole } from '../session/use-role';
+import { canAddLandlords } from '../../lib/roles';
 
 const COLUMNS = 'minmax(0,1.2fr) minmax(0,1.5fr) 140px 170px 110px 120px';
 
@@ -35,6 +37,12 @@ export function LandlordTable({
     () => ADMIN_LANDLORDS.reinstated,
   );
 
+  const role = useRole();
+  const resend = useAction(
+    (id: string) => adminApi.resendLandlordInvite(id),
+    () => ADD_LANDLORD.resent,
+  );
+
   if (items.length === 0) {
     return (
       <div className="pn">
@@ -50,8 +58,18 @@ export function LandlordTable({
       landlord.email,
       localMobile(landlord.mobile),
       <Stamp tier={STAMPS[landlord.tier]} />,
-      <State status={landlord.suspended ? 'suspended' : 'active'} />,
-      landlord.suspended ? (
+      landlord.invited ? (
+        <span className="state st-draft">{ADD_LANDLORD.invited}</span>
+      ) : (
+        <State status={landlord.suspended ? 'suspended' : 'active'} />
+      ),
+      landlord.invited ? (
+        canAddLandlords(role) ? (
+          <Button size="xs" onClick={() => resend.mutate(landlord.userId)}>
+            {ADD_LANDLORD.resend}
+          </Button>
+        ) : null
+      ) : role !== 'super_admin' ? null : landlord.suspended ? (
         <Button size="xs" onClick={() => reinstate.mutate(landlord.userId)}>
           {ADMIN_LANDLORDS.reinstate}
         </Button>

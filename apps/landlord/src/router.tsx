@@ -14,6 +14,7 @@ export const router = createBrowserRouter([
       { path: '/register', lazy: () => import('./routes/auth/register') },
       { path: '/verify-email', lazy: () => import('./routes/auth/verify-email') },
       { path: '/forgot-password', lazy: () => import('./routes/auth/forgot') },
+      { path: '/accept-invite', lazy: () => import('./routes/auth/accept-invite') },
       { path: '/reset-password', lazy: () => import('./routes/auth/reset') },
       { path: '/confirm-availability', lazy: () => import('./routes/availability/availability') },
       { path: '/contact-admin', lazy: () => import('./routes/contact-admin/contact-admin') },

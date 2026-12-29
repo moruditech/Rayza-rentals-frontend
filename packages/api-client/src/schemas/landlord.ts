@@ -6,6 +6,7 @@ import {
   listingStatusSchema,
   photoSizeSchema,
   roomTypeSchema,
+  staffRoleSchema,
   sharingSchema,
   termFlagsSchema,
   tierSchema,
@@ -14,6 +15,7 @@ import {
 export const accountSchema = z.object({
   id: z.string(),
   role: z.enum(['landlord', 'admin']),
+  staffRole: staffRoleSchema.nullable(),
   fullName: z.string(),
   email: z.string(),
   mobile: z.string().nullable(),

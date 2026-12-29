@@ -137,12 +137,24 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
     a.me.requestVisit({ listingId: ID, preferredDay: '2026-02-01' }),
   'POST /api/admin/auth/login': (a) =>
     a.admin.login({ email: 'admin@example.com', password: 'example-password' }),
+  'POST /api/auth/accept-invite': (a) =>
+    a.auth.acceptInvite({ token: TOKEN, password: 'example-password', acceptTerms: true }),
+  'POST /api/admin/auth/accept-invite': (a) =>
+    a.admin.acceptInvite({ token: TOKEN, password: 'example-password' }),
+  'GET /api/admin/team': (a) => a.admin.team(),
+  'POST /api/admin/team': (a) =>
+    a.admin.inviteStaff({ fullName: 'Ann Agent', email: 'ann@example.com', role: 'reviewer' }),
+  'PATCH /api/admin/team/{id}': (a) => a.admin.updateStaff('s1', { disabled: true }),
+  'POST /api/admin/team/{id}/invite': (a) => a.admin.resendStaffInvite('s1'),
+  'POST /api/admin/landlords': (a) =>
+    a.admin.createLandlord({
+      fullName: 'Lee Land',
+      email: 'lee@example.com',
+      mobile: '0821234567',
+    }),
+  'POST /api/admin/landlords/{id}/invite': (a) => a.admin.resendLandlordInvite('u1'),
   'POST /api/admin/auth/login/code': (a) => a.admin.loginCode(TOKEN, '000000'),
   'POST /api/admin/auth/login/resend': (a) => a.admin.loginResend(TOKEN),
-  'POST /api/admin/security/two-step/start': (a) => a.admin.twoStep.start('example-password'),
-  'POST /api/admin/security/two-step/confirm': (a) => a.admin.twoStep.confirm(TOKEN, '000000'),
-  'POST /api/admin/security/two-step/resend': (a) => a.admin.twoStep.resend(TOKEN),
-  'POST /api/admin/security/two-step/disable': (a) => a.admin.twoStep.disable('example-password'),
   'POST /api/auth/login/code': (a) => a.auth.loginCode(TOKEN, '000000'),
   'POST /api/auth/login/resend': (a) => a.auth.loginResend(TOKEN),
   'POST /api/me/two-step/start': (a) => a.me.twoStep.start('example-password'),

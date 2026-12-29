@@ -1,4 +1,4 @@
-import { ADMIN_NAV, TWO_STEP } from '@rayza/content';
+import { ADMIN_NAV, STAFF_ROLE_LABELS } from '@rayza/content';
 import { Callout, DashboardShell, useToast, type NavGroup } from '@rayza/ui';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
@@ -9,7 +9,9 @@ import { useVerifications } from '../features/documents/queries';
 import { useListingQueue } from '../features/review/queries';
 import { useSession, useSignOut } from '../features/session/queries';
 import { useReports } from '../features/sla/queries';
+import { useRole } from '../features/session/use-role';
 import { problemText } from '../lib/problem';
+import { canOpen } from '../lib/roles';
 
 /** The dashboard frame for staff, with how much is waiting in each queue. */
 export function AppShell({ title, children }: { title: string; children: ReactNode }) {
@@ -17,10 +19,11 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
   const account = useSession().data;
   const signOut = useSignOut();
   const toast = useToast();
-  const listings = useListingQueue().data?.items.length;
+  const role = useRole();
+  const listings = useListingQueue(canOpen(role, '/listings')).data?.items.length;
   const verifications = useVerifications().data?.items.length;
-  const reports = useReports().data?.items.length;
-  const contacts = useContactRequests().data?.items.length;
+  const reports = useReports(canOpen(role, '/reports')).data?.items.length;
+  const contacts = useContactRequests(canOpen(role, '/contact-requests')).data?.items.length;
   const system = useSystemStatus().data;
 
   const nav: NavGroup[] = [
@@ -64,6 +67,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
         { href: '/landlords', label: ADMIN_NAV.landlords, icon: 'user' },
         { href: '/locations', label: ADMIN_NAV.locations, icon: 'home' },
         { href: '/blocklist', label: ADMIN_NAV.blocklist, icon: 'lock' },
+        { href: '/team', label: ADMIN_NAV.team, icon: 'user' },
       ],
     },
     {
@@ -77,10 +81,12 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
           badge: system ? notReady(system) : undefined,
           badgeTone: 'bad',
         },
-        { href: '/security', label: TWO_STEP.security, icon: 'lock' },
       ],
     },
   ];
+  const allowed = nav
+    .map((group) => ({ ...group, items: group.items.filter((item) => canOpen(role, item.href)) }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <DashboardShell
@@ -89,9 +95,9 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
       title={title}
       currentHref={pathname}
       mobileNav="chips"
-      nav={nav}
+      nav={allowed}
       user={{
-        name: ADMIN_NAV.name,
+        name: STAFF_ROLE_LABELS[role],
         detail: account?.email ?? '',
         badge: ADMIN_NAV.badge,
         onSignOut: () =>

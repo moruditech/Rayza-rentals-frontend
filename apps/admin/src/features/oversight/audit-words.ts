@@ -16,7 +16,13 @@ export function itemText({ entity }: Entry): string {
   return entity.id ? `${type} …${entity.id.slice(-6)}` : type;
 }
 
-export function whoText(entry: Entry, accountId: string | undefined): string {
+export function whoText(
+  entry: Entry,
+  accountId: string | undefined,
+  names?: ReadonlyMap<string, string>,
+): string {
   if (entry.actorId && entry.actorId === accountId) return ADMIN_AUDIT.you;
-  return ADMIN_AUDIT.who[entry.actorRole];
+  return (
+    (entry.actorId ? names?.get(entry.actorId) : undefined) ?? ADMIN_AUDIT.who[entry.actorRole]
+  );
 }

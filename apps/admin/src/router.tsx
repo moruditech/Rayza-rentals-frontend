@@ -11,6 +11,7 @@ export const router = createBrowserRouter([
     hydrateFallbackElement: <></>,
     children: [
       { path: '/login', lazy: () => import('./routes/login') },
+      { path: '/accept-invite', lazy: () => import('./routes/accept-invite') },
       {
         element: <RequireSession />,
         children: [
@@ -24,7 +25,7 @@ export const router = createBrowserRouter([
           { path: '/blocklist', lazy: () => import('./routes/blocklist') },
           { path: '/audit-log', lazy: () => import('./routes/audit-log') },
           { path: '/system', lazy: () => import('./routes/system') },
-          { path: '/security', lazy: () => import('./routes/security') },
+          { path: '/team', lazy: () => import('./routes/team') },
           { path: '*', lazy: () => import('./routes/not-found') },
         ],
       },

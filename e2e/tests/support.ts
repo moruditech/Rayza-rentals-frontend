@@ -39,6 +39,8 @@ export async function signInAdmin(page: Page) {
   await page.getByLabel('Email').fill('admin@example.com');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.getByLabel('6-digit code from your email').fill('123456');
+  await page.getByRole('button', { name: 'Verify' }).click();
   await expect(page).toHaveURL(`${URLS.admin}/`);
 }
 

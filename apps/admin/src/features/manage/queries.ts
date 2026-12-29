@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { adminApi } from '../../lib/api';
 
-export function useContactRequests() {
+export function useContactRequests(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['contact-requests'],
     queryFn: ({ signal }) => adminApi.contactRequests({ signal }),
   });

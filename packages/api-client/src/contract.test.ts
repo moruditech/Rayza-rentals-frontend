@@ -29,6 +29,7 @@ const schemas: Record<string, z.ZodType> = {
   ContactRequest: admin.contactRequestSchema,
   AdminLandlord: admin.adminLandlordSchema,
   AdminRoom: admin.adminRoomSchema,
+  Staff: admin.staffSchema,
   AdminReport: admin.adminReportSchema,
   ReportSummary: admin.reportSummarySchema,
   BlocklistEntry: admin.blocklistEntrySchema,

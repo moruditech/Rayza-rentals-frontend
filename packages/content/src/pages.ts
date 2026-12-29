@@ -120,7 +120,7 @@ export const PRIVACY: DocPageContent = {
     },
     {
       heading: 'Landlords',
-      text: 'We collect your name, mobile and WhatsApp numbers, email address, password, room addresses, listings, photos and verification documents (ID and proof of ownership or control). If you contact us for help, we keep your message.',
+      text: 'We collect your name, mobile and WhatsApp numbers, email address, password, room addresses, listings, photos and verification documents (ID and proof of ownership or control). If you contact us for help, we keep your message. Our team can create an account for you at your request, using your name, email and numbers. It stays closed until you set a password, and is deleted after 30 days if you do not.',
     },
     {
       heading: 'Why we use it',

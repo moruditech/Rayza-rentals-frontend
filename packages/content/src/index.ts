@@ -1,3 +1,4 @@
+export * from './staff';
 export * from './actions';
 export * from './labels';
 export * from './landlord';

@@ -1,5 +1,5 @@
 import { createHttp, segment, type CallOptions, type ClientOptions } from '../http';
-import { itemsOf, statusReplySchema, urlReplySchema } from '../schemas/common';
+import { itemsOf, statusReplySchema, urlReplySchema, type StaffRole } from '../schemas/common';
 import {
   adminLandlordSchema,
   adminListingSchema,
@@ -10,12 +10,13 @@ import {
   auditPageSchema,
   blocklistEntrySchema,
   contactRequestSchema,
+  createdLandlordSchema,
+  staffSchema,
   adminLoginReplySchema,
   reportSummarySchema,
   systemStatusSchema,
 } from '../schemas/admin';
 import { accountSchema } from '../schemas/landlord';
-import { twoStepApi } from './two-step';
 import { locationSchema, type Location } from '../schemas/public';
 
 export interface AuditQuery {
@@ -41,7 +42,26 @@ export function createAdminApi(options: ClientOptions) {
       http.json(statusReplySchema, post('/api/admin/auth/login/code', { challenge, code })),
     loginResend: (challenge: string) =>
       http.json(statusReplySchema, post('/api/admin/auth/login/resend', { challenge })),
-    twoStep: twoStepApi(http, '/api/admin/security/two-step'),
+    acceptInvite: (body: { token: string; password: string }) =>
+      http.send(post('/api/admin/auth/accept-invite', body)),
+    team: (call?: CallOptions) => http.json(itemsOf(staffSchema), get('/api/admin/team', call)),
+    inviteStaff: (body: { fullName: string; email: string; role: StaffRole }) =>
+      http.json(staffSchema, post('/api/admin/team', body)),
+    updateStaff: (staffId: string, body: { role?: StaffRole; disabled?: boolean }) =>
+      http.json(staffSchema, {
+        method: 'PATCH',
+        path: `/api/admin/team/${id(staffId)}`,
+        json: body,
+      }),
+    resendStaffInvite: (staffId: string) =>
+      http.send(post(`/api/admin/team/${id(staffId)}/invite`)),
+    createLandlord: (body: {
+      fullName: string;
+      email: string;
+      mobile: string;
+      whatsappNumber?: string;
+    }) => http.json(createdLandlordSchema, post('/api/admin/landlords', body)),
+    resendLandlordInvite: (userId: string) => http.send(post(`${landlord(userId)}/invite`)),
     logout: () => http.send(post('/api/admin/auth/logout')),
     account: (call?: CallOptions) => http.json(accountSchema, get('/api/admin/me', call)),
 

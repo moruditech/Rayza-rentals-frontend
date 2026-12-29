@@ -88,6 +88,7 @@ export const account = {
   mobile: null,
   whatsappNumber: null,
   twoStep: false,
+  staffRole: null,
 };
 
 export const property = {
@@ -214,6 +215,7 @@ export const adminLandlord = {
   whatsappNumber: null,
   tier: 'registered',
   suspended: false,
+  invited: false,
 };
 
 export const adminRoom = {
@@ -292,4 +294,12 @@ export const auditPage = {
     },
   ],
   nextCursor: null,
+};
+
+export const staff = {
+  id: '65f0c0a1b2c3d4e5f6a7b8c9',
+  fullName: 'Ann Agent',
+  email: 'ann@example.com',
+  role: 'field_agent',
+  status: 'active',
 };

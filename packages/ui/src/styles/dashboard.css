@@ -10,6 +10,26 @@
 @import '../components/listing-row.css';
 @import '../components/console.css';
 @layer components {
+  /* Password rules, on both dashboards. */
+  .pw {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
+  .pw li {
+    padding: 2px 0;
+    color: var(--muted);
+  }
+  .pw li::before {
+    content: '○ ';
+  }
+  .pw li.ok {
+    color: var(--veld);
+  }
+  .pw li.ok::before {
+    content: '✓ ';
+  }
   body {
     background: var(--wash);
   }

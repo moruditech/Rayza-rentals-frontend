@@ -4,6 +4,8 @@ import { Loaded } from '../../lib/loaded';
 import { useVerifications } from '../documents/queries';
 import { useContactRequests } from '../manage/queries';
 import { useListingQueue } from '../review/queries';
+import { useRole } from '../session/use-role';
+import { canOpen } from '../../lib/roles';
 import { byDeadline, due } from '../sla/due';
 import { useReports } from '../sla/queries';
 import { useRecentActivity, useStats, useSystemStatus } from './queries';
@@ -14,28 +16,44 @@ import { workWaiting } from './work';
 import { WorkPanel } from './work-panel';
 
 export function Overview() {
-  const listings = useListingQueue();
+  const role = useRole();
+  const canList = canOpen(role, '/listings');
+  const canReport = canOpen(role, '/reports');
+  const canContact = canOpen(role, '/contact-requests');
+  const canAudit = canOpen(role, '/audit-log');
+  const listings = useListingQueue(canList);
   const verifications = useVerifications();
-  const reports = useReports();
-  const contacts = useContactRequests();
+  const reports = useReports(canReport);
+  const contacts = useContactRequests(canContact);
   const stats = useStats();
   const system = useSystemStatus();
-  const recent = useRecentActivity();
+  const recent = useRecentActivity(canAudit);
 
   // A queue that failed must not read as an empty one, so all four are needed first.
   const queues = {
+    // A queue this role cannot open is left empty, and its card is not shown.
     data:
-      listings.data && verifications.data && reports.data && contacts.data
+      (!canList || listings.data) &&
+      verifications.data &&
+      (!canReport || reports.data) &&
+      (!canContact || contacts.data)
         ? {
-            listings: listings.data.items,
+            listings: listings.data?.items ?? [],
             verifications: verifications.data.items,
-            reports: reports.data.items,
-            contacts: contacts.data.items,
+            reports: reports.data?.items ?? [],
+            contacts: contacts.data?.items ?? [],
           }
         : undefined,
     error: listings.error ?? verifications.error ?? reports.error ?? contacts.error,
     refetch: () =>
-      Promise.all([listings, verifications, reports, contacts].map((query) => query.refetch())),
+      Promise.all(
+        [
+          verifications,
+          ...(canList ? [listings] : []),
+          ...(canReport ? [reports] : []),
+          ...(canContact ? [contacts] : []),
+        ].map((query) => query.refetch()),
+      ),
   };
 
   return (
@@ -75,7 +93,7 @@ export function Overview() {
                     note: ADMIN_OVERVIEW.contactNote,
                     href: '/contact-requests',
                   },
-                ]}
+                ].filter((item) => canOpen(role, item.href))}
               />
               <WorkPanel
                 work={workWaiting(data.listings, data.verifications, data.reports, data.contacts)}
@@ -85,7 +103,9 @@ export function Overview() {
             <div className="ov-r">
               <Loaded query={stats}>{(value) => <StatusPanel listings={value.listings} />}</Loaded>
               <Loaded query={system}>{(value) => <SystemPanel status={value} />}</Loaded>
-              <Loaded query={recent}>{(value) => <RecentPanel items={value.items} />}</Loaded>
+              {canAudit ? (
+                <Loaded query={recent}>{(value) => <RecentPanel items={value.items} />}</Loaded>
+              ) : null}
             </div>
           </div>
         );

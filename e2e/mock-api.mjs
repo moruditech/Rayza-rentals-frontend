@@ -62,7 +62,13 @@ function publicRoutes(method, path, response, body) {
   const room = { ...f.publicListing, thumbUrl: card.thumbUrl, photos: [state.photo] };
   if (path === '/api/locations') {
     const townId = 'b'.repeat(24);
-    const town = { ...f.location, id: townId, type: 'town', name: 'Example Town', slug: 'example-town' };
+    const town = {
+      ...f.location,
+      id: townId,
+      type: 'town',
+      name: 'Example Town',
+      slug: 'example-town',
+    };
     return items(response, [town, { ...f.location, parentId: townId }]);
   }
   if (path === '/api/listings') return json(response, 200, { ...f.searchPage, items: [card] });
@@ -139,15 +145,19 @@ function landlordRoutes(request, method, path, response, body) {
 function adminRoutes(request, method, path, response, body) {
   if (path === '/api/admin/auth/login') {
     if (body.password !== PASSWORD) return fail(response, 401, 'INVALID_CREDENTIALS');
+    return json(response, 200, { twoStep: true, challenge: 'c'.repeat(43) });
+  }
+  if (path === '/api/admin/auth/login/code') {
     signIn(response, 'admin');
-    return json(response, 200, { twoStep: false });
+    return json(response, 200, { status: 'ok' });
   }
   if (!signedIn(request, 'admin')) return fail(response, 401, 'UNAUTHENTICATED');
   if (path === '/api/admin/auth/logout') {
     state.sessions.delete('admin');
     return nothing(response);
   }
-  if (path === '/api/admin/me') return json(response, 200, { ...f.account, role: 'admin' });
+  if (path === '/api/admin/me')
+    return json(response, 200, { ...f.account, role: 'admin', staffRole: 'super_admin' });
   if (path === '/api/admin/stats') return json(response, 200, f.adminStats);
   if (path === '/api/admin/system/status') return json(response, 200, f.systemStatus);
   if (path === '/api/admin/audit-logs') {

@@ -17,8 +17,9 @@ export function useSystemStatus() {
   });
 }
 
-export function useRecentActivity() {
+export function useRecentActivity(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['audit', 'recent'],
     queryFn: ({ signal }) => adminApi.auditLogs({ limit: 5 }, { signal }),
   });
@@ -31,5 +32,13 @@ export function useAuditLog() {
       adminApi.auditLogs({ limit: AUDIT_PAGE, cursor: pageParam }, { signal }),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
+  });
+}
+
+export function useTeam(enabled = true) {
+  return useQuery({
+    enabled,
+    queryKey: ['team'],
+    queryFn: ({ signal }) => adminApi.team({ signal }),
   });
 }

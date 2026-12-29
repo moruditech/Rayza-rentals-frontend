@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
+import { canOpen, isPage } from '../../lib/roles';
 import { Problem } from '../../layouts/problem';
 import { IdleWarning } from './idle-warning';
 import { useSession } from './queries';
@@ -14,6 +15,11 @@ export function RequireSession() {
   }
   if (!session.data) {
     return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+  const path = location.pathname.replace(/\/$/, '') || '/';
+  // Only pages that exist are redirected; anything else still says it does not exist.
+  if (isPage(path) && !canOpen(session.data.staffRole ?? 'field_agent', path)) {
+    return <Navigate to="/" replace />;
   }
   return (
     <>

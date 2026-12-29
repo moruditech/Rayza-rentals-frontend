@@ -1,5 +1,15 @@
 # API specification changes
 
+## 2026-12-30: staff roles and accounts made by staff
+
+- `Account` has `staffRole`. `AdminLandlord` has `invited`. New schema `Staff`.
+- New: `GET|POST /api/admin/team`, `PATCH /api/admin/team/{id}`, `POST /api/admin/team/{id}/invite`,
+  `POST /api/admin/landlords`, `POST /api/admin/landlords/{id}/invite`,
+  `POST /api/auth/accept-invite`, `POST /api/admin/auth/accept-invite`.
+- Administrator sign-in always needs the emailed code.
+  Removed: `/api/admin/security/two-step/*`.
+- A route under `/api/admin` answers 403 when the role does not allow it.
+
 ## 2026-12-29: review changes while the room stays live
 
 - A published room with changes to rent, photos, area, property, address or numbers keeps its status.

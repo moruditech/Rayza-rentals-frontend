@@ -3,6 +3,7 @@ import { ADMIN_DIALOG, ADMIN_LANDLORDS, ADMIN_REPORTS } from '@rayza/content';
 import { Button, Menu, MenuItem, State } from '@rayza/ui';
 import { useState } from 'react';
 import { adminApi } from '../../lib/api';
+import { useRole } from '../session/use-role';
 import { GridTable } from '../../lib/grid-table';
 import { ConfirmDialog } from '../review/confirm-dialog';
 import { useAction } from '../review/use-action';
@@ -45,6 +46,7 @@ export function ReportTable({ items }: { items: AdminReport[] }) {
     kind: keyof typeof DIALOGS;
     report: AdminReport;
   } | null>(null);
+  const role = useRole();
 
   const act = useAction(
     ({ action, report, reason }: { action: Action; report: AdminReport; reason?: string }) =>
@@ -88,9 +90,11 @@ export function ReportTable({ items }: { items: AdminReport[] }) {
                 {ADMIN_REPORTS.remove}
               </MenuItem>
             ) : null}
-            <MenuItem danger onClick={() => setAsking({ kind: 'landlord', report })}>
-              {ADMIN_REPORTS.suspendLandlord}
-            </MenuItem>
+            {role === 'super_admin' ? (
+              <MenuItem danger onClick={() => setAsking({ kind: 'landlord', report })}>
+                {ADMIN_REPORTS.suspendLandlord}
+              </MenuItem>
+            ) : null}
           </Menu>
         </div>,
       ],

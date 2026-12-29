@@ -42,6 +42,9 @@ export const termFlagsSchema = z.object({
   noPayslipRequired: z.boolean(),
   shortStayAccepted: z.boolean(),
 });
+export const staffRoleSchema = z.enum(['super_admin', 'reviewer', 'field_agent']);
+export type StaffRole = z.infer<typeof staffRoleSchema>;
+
 export const tierSchema = z.enum(['registered', 'documents_checked', 'visited']);
 export const listingStatusSchema = z.enum([
   'draft',

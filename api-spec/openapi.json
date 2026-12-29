@@ -3343,7 +3343,8 @@
                     }
                   },
                   "required": [
-                    "twoStep"
+                    "twoStep",
+                    "challenge"
                   ]
                 }
               }
@@ -3739,9 +3740,149 @@
         }
       }
     },
-    "/api/admin/security/two-step/start": {
+    "/api/auth/accept-invite": {
       "post": {
-        "summary": "Turn on two-step (administrator): check the password, email a code",
+        "summary": "A landlord confirms an account made by staff",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{20,128}$"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "acceptTerms": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "token",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/auth/accept-invite": {
+      "post": {
+        "summary": "A new member of staff sets a password",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{20,128}$"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "acceptTerms": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "token",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ]
+      }
+    },
+    "/api/admin/team": {
+      "get": {
+        "summary": "Staff accounts. Super admin",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Staff"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Invite a member of staff. Super admin",
         "security": [
           {
             "adminSession": []
@@ -3759,15 +3900,97 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "password": {
+                  "fullName": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 1024
+                    "minLength": 2,
+                    "maxLength": 100
+                  },
+                  "email": {
+                    "type": "string",
+                    "maxLength": 254
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "super_admin",
+                      "reviewer",
+                      "field_agent"
+                    ]
                   }
                 },
                 "required": [
-                  "password"
+                  "fullName",
+                  "email",
+                  "role"
                 ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Staff"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/team/{id}": {
+      "patch": {
+        "summary": "Change a role, disable or enable. Super admin",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "super_admin",
+                      "reviewer",
+                      "field_agent"
+                    ]
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           }
@@ -3778,14 +4001,121 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/Staff"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/team/{id}/invite": {
+      "post": {
+        "summary": "Send the invitation again. Super admin",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/landlords": {
+      "post": {
+        "summary": "Make a landlord account. Super admin or field agent",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RayzaRequest"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100
+                  },
+                  "email": {
+                    "type": "string",
+                    "maxLength": 254
+                  },
+                  "mobile": {
+                    "type": "string"
+                  },
+                  "whatsappNumber": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "fullName",
+                  "email",
+                  "mobile"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
                   "type": "object",
                   "properties": {
-                    "challenge": {
+                    "userId": {
                       "type": "string"
                     }
                   },
                   "required": [
-                    "challenge"
+                    "userId"
                   ]
                 }
               }
@@ -3804,9 +4134,9 @@
         }
       }
     },
-    "/api/admin/security/two-step/confirm": {
+    "/api/admin/landlords/{id}/invite": {
       "post": {
-        "summary": "Turn on two-step (administrator): enter the code. Limit: 5 wrong codes",
+        "summary": "Send the landlord invitation again",
         "security": [
           {
             "adminSession": []
@@ -3814,164 +4144,20 @@
         ],
         "parameters": [
           {
-            "$ref": "#/components/parameters/RayzaRequest"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "challenge": {
-                    "type": "string",
-                    "pattern": "^[A-Za-z0-9_-]{20,128}$"
-                  },
-                  "code": {
-                    "type": "string",
-                    "pattern": "^\\d{6}$"
-                  }
-                },
-                "required": [
-                  "challenge",
-                  "code"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Account"
-                }
-              }
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           },
-          "default": {
-            "description": "Error. A 429 carries Retry-After.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/admin/security/two-step/resend": {
-      "post": {
-        "summary": "Turn on two-step (administrator): email a new code. Limit: once a minute",
-        "security": [
-          {
-            "adminSession": []
-          }
-        ],
-        "parameters": [
           {
             "$ref": "#/components/parameters/RayzaRequest"
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "challenge": {
-                    "type": "string",
-                    "pattern": "^[A-Za-z0-9_-]{20,128}$"
-                  }
-                },
-                "required": [
-                  "challenge"
-                ]
-              }
-            }
-          }
-        },
         "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "status"
-                  ]
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error. A 429 carries Retry-After.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/admin/security/two-step/disable": {
-      "post": {
-        "summary": "Turn off two-step (administrator)",
-        "security": [
-          {
-            "adminSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/RayzaRequest"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "password": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 1024
-                  }
-                },
-                "required": [
-                  "password"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Account"
-                }
-              }
-            }
+          "204": {
+            "description": "Success"
           },
           "default": {
             "description": "Error. A 429 carries Retry-After.",
@@ -6320,6 +6506,21 @@
               "admin"
             ]
           },
+          "staffRole": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "super_admin",
+                  "reviewer",
+                  "field_agent"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "fullName": {
             "type": "string"
           },
@@ -6353,6 +6554,7 @@
         "required": [
           "id",
           "role",
+          "staffRole",
           "fullName",
           "email",
           "mobile",
@@ -7408,6 +7610,9 @@
           },
           "suspended": {
             "type": "boolean"
+          },
+          "invited": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -7417,7 +7622,45 @@
           "mobile",
           "whatsappNumber",
           "tier",
-          "suspended"
+          "suspended",
+          "invited"
+        ]
+      },
+      "Staff": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "super_admin",
+              "reviewer",
+              "field_agent"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "invited",
+              "active",
+              "disabled"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "email",
+          "role",
+          "status"
         ]
       },
       "AdminRoom": {

@@ -6,6 +6,7 @@ import {
   photoSizeSchema,
   reportReasonSchema,
   roomTypeSchema,
+  staffRoleSchema,
   tierSchema,
 } from './common';
 import { listingSchema, verificationSchema } from './landlord';
@@ -60,7 +61,18 @@ export const adminLandlordSchema = z.object({
   whatsappNumber: z.string().nullable(),
   tier: tierSchema,
   suspended: z.boolean(),
+  invited: z.boolean(),
 });
+
+export const staffSchema = z.object({
+  id: z.string(),
+  fullName: z.string(),
+  email: z.string(),
+  role: staffRoleSchema,
+  status: z.enum(['invited', 'active', 'disabled']),
+});
+
+export const createdLandlordSchema = z.object({ userId: z.string() });
 
 export const adminRoomSchema = z.object({
   id: z.string(),
@@ -146,7 +158,7 @@ export const auditPageSchema = z.object({
 
 export const adminLoginReplySchema = z.object({
   twoStep: z.boolean(),
-  challenge: z.string().optional(),
+  challenge: z.string(),
 });
 
 export type AdminListing = z.infer<typeof adminListingSchema>;
@@ -160,3 +172,4 @@ export type BlocklistEntry = z.infer<typeof blocklistEntrySchema>;
 export type AdminStats = z.infer<typeof adminStatsSchema>;
 export type SystemStatus = z.infer<typeof systemStatusSchema>;
 export type AuditPage = z.infer<typeof auditPageSchema>;
+export type Staff = z.infer<typeof staffSchema>;
