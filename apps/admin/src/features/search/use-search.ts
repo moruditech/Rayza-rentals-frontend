@@ -24,5 +24,8 @@ export function useLandlordSearch() {
         current?.map((item) => (item.userId === userId ? { ...item, suspended } : item)) ?? null,
     );
 
-  return { items, search, changed };
+  const removed = (userId: string) =>
+    setItems((current) => current?.filter((item) => item.userId !== userId) ?? null);
+
+  return { items, search, changed, removed };
 }

@@ -8,7 +8,7 @@ import { ConfirmDialog } from '../review/confirm-dialog';
 import { useAction } from '../review/use-action';
 import { useSession } from '../session/queries';
 
-const COLUMNS = 'minmax(0,1.2fr) minmax(0,1.5fr) 170px 110px minmax(0,1.3fr)';
+const COLUMNS = 'minmax(0,1.2fr) minmax(0,1.5fr) 170px 110px 250px';
 
 const STATE = { invited: 'st-draft', active: 'st-active', disabled: 'st-suspended' } as const;
 

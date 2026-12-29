@@ -48,6 +48,11 @@ export const ADD_LANDLORD = {
   badMobile: 'Enter a South African mobile number.',
   emailTaken: 'That email address already has an account.',
   mobileTaken: 'That mobile number already has an account.',
+  remove: 'Delete',
+  removeTitle: 'Delete this account?',
+  removeBody: 'It was never confirmed. The email address and numbers can then be used again.',
+  removed: 'Account deleted.',
+  alreadyConfirmed: 'This account is now confirmed, so it was not deleted.',
 } as const;
 
 export const ACCEPT_INVITE = {
