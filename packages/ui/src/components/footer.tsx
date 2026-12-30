@@ -9,6 +9,7 @@ export function SiteFooter({ landlordUrl }: { landlordUrl?: string }) {
           <Wordmark href="/" />
           <p>{FOOTER.about}</p>
           <p>{FOOTER.operator}</p>
+          <p>{FOOTER.notAdvice}</p>
         </div>
         {FOOTER.columns.map((column, index) => (
           <div key={column.title}>

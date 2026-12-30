@@ -22,6 +22,8 @@ export const FOOTER = {
   about:
     'Verified rooms to rent in Witbank (eMalahleni). We advertise and check landlords. We are not a party to any lease and never handle rent or deposits.',
   operator: 'Rayza Rentals Platform is operated by LekkerQ (Pty) Ltd.',
+  /** New. */
+  notAdvice: 'Content on this website is general information, not legal advice.',
   columns: [
     {
       title: 'Rooms',

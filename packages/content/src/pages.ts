@@ -12,7 +12,7 @@ export const COMPANY = {
   address: '46 Langkloof, Witbank, 1046',
   email: 'nelsonmohlala617@gmail.com',
   informationOfficer: 'Kgotatso Nelson Mohlala',
-  updated: '28 December 2026',
+  updated: '30 December 2026',
 } as const;
 
 const identity = `Rayza Rentals is operated by ${COMPANY.name}, registration number ${COMPANY.registration}, ${COMPANY.address}. Email: ${COMPANY.email}.`;
@@ -85,6 +85,10 @@ export const TERMS: DocPageContent = {
     {
       heading: 'Content',
       text: 'Landlords keep ownership of their photos and text, and allow us to show them on the platform and in shared links while the listing is live.',
+    },
+    {
+      heading: 'Not legal advice',
+      text: 'Nothing on this website, including the safety guide, is legal advice. It is general information only. If you need legal advice, speak to a qualified legal practitioner.',
     },
     {
       heading: 'Availability and liability',
