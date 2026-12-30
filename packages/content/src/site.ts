@@ -4,6 +4,9 @@ export const SITE_NAV = [
   { href: '/about', label: 'About' },
 ] as const;
 
+/** New. Goes to the landlord website, where landlords sign in or register. */
+export const LANDLORD_LINK = 'Landlords';
+
 export const MASTHEAD = {
   titleLines: ['Rooms to rent', 'in Witbank'],
   dekAfterCount:

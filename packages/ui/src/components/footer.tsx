@@ -1,7 +1,7 @@
-import { FOOTER } from '@rayza/content';
+import { FOOTER, LANDLORD_LINK } from '@rayza/content';
 import { Wordmark } from './wordmark';
 
-export function SiteFooter() {
+export function SiteFooter({ landlordUrl }: { landlordUrl?: string }) {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
@@ -10,7 +10,7 @@ export function SiteFooter() {
           <p>{FOOTER.about}</p>
           <p>{FOOTER.operator}</p>
         </div>
-        {FOOTER.columns.map((column) => (
+        {FOOTER.columns.map((column, index) => (
           <div key={column.title}>
             <h2>{column.title}</h2>
             <ul>
@@ -19,6 +19,11 @@ export function SiteFooter() {
                   <a href={link.href}>{link.label}</a>
                 </li>
               ))}
+              {landlordUrl && index === FOOTER.columns.length - 1 ? (
+                <li>
+                  <a href={landlordUrl}>{LANDLORD_LINK}</a>
+                </li>
+              ) : null}
             </ul>
           </div>
         ))}

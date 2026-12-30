@@ -18,7 +18,7 @@
     order: 3;
     width: 100%;
     overflow-x: auto;
-    gap: 22px;
+    gap: 18px;
   }
   .nav a,
   .saved-l {
@@ -43,6 +43,7 @@
       order: 0;
       width: auto;
       overflow: visible;
+      gap: 22px;
     }
     .nav a,
     .saved-l {

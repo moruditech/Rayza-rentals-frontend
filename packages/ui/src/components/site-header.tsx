@@ -1,4 +1,4 @@
-import { SITE_NAV } from '@rayza/content';
+import { LANDLORD_LINK, SITE_NAV } from '@rayza/content';
 import { plural } from '@rayza/utils';
 import { Icon } from '../icons/icon';
 import { Wordmark } from './wordmark';
@@ -6,9 +6,11 @@ import { Wordmark } from './wordmark';
 export function SiteHeader({
   currentPath,
   savedCount = 0,
+  landlordUrl,
 }: {
   currentPath?: string;
   savedCount?: number;
+  landlordUrl?: string;
 }) {
   const current = (href: string) => (href === currentPath ? 'page' : undefined);
   return (
@@ -21,6 +23,7 @@ export function SiteHeader({
               {item.label}
             </a>
           ))}
+          {landlordUrl ? <a href={landlordUrl}>{LANDLORD_LINK}</a> : null}
         </nav>
         <a className="saved-l" href="/saved" aria-current={current('/saved')}>
           <Icon name="bookmark" size={18} /> Saved
