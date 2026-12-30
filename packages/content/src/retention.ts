@@ -1,3 +1,5 @@
+import { COMPANY } from './pages';
+
 /** Coming soon, waiting list, rent tracker and receipts. New: none of this is in the prototypes. */
 export const SOON = {
   label: (date: string) => `Coming soon: ${date}`,
@@ -105,6 +107,7 @@ export const RECEIPT = {
   codeLabel: 'VERIFICATION CODE',
   checkMatch: 'The details online must match this page.',
   footer: 'Recorded by the landlord on Rayza Rentals.',
+  operator: `Rayza Rentals is operated by ${COMPANY.name}, registration number ${COMPANY.registration}.`,
 } as const;
 
 /** The page on the public website where anyone can check a receipt. */

@@ -281,7 +281,8 @@ export function receiptPdf(receipt: ReceiptContent): Uint8Array<ArrayBuffer> {
     text('F2', 7.5, 154, 483, RECEIPT.codeLabel, MUTED, 1),
     text('F3', 15, 154, 501, codeGroups(receipt.code)),
     text('F1', 8.5, 154, 518, RECEIPT.checkMatch),
-    text('F1', 9, 28, 552, RECEIPT.footer, MUTED),
+    text('F1', 9, 28, 547, RECEIPT.footer, MUTED),
+    text('F1', 8, 28, 559, RECEIPT.operator, MUTED),
     tiny(568),
   );
   const stream = content.join('\n');

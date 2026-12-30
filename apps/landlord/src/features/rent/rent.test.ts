@@ -31,6 +31,7 @@ describe('rent tracker', () => {
     expect(pdf.startsWith('%PDF-1.4')).toBe(true);
     expect(pdf).toContain('(Zo\xeb \\(back\\) ?)');
     expect(pdf).toContain('(K7QM-4XRD-92TF)');
+    expect(pdf).toContain('LekkerQ \\(Pty\\) Ltd');
     expect(pdf).toContain('(rooms.example/receipt)');
     const start = Number(/startxref\n(\d+)/.exec(pdf)?.[1]);
     expect(pdf.slice(start, start + 4)).toBe('xref');
