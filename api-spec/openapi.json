@@ -2560,6 +2560,44 @@
         }
       }
     },
+    "/api/receipts/{code}": {
+      "get": {
+        "summary": "Check a rent receipt",
+        "security": [],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceiptCheck"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/me/waiting-list": {
       "get": {
         "summary": "How many are waiting for each room",
@@ -7404,6 +7442,70 @@
           "items"
         ]
       },
+      "ReceiptCheck": {
+        "type": "object",
+        "properties": {
+          "receiptNumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "recorded",
+              "cancelled"
+            ]
+          },
+          "month": {
+            "type": "string"
+          },
+          "amountCents": {
+            "type": "integer"
+          },
+          "paidOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "eft"
+            ]
+          },
+          "landlord": {
+            "type": "string"
+          },
+          "tenantInitials": {
+            "type": "string"
+          },
+          "room": {
+            "type": "string"
+          },
+          "changedOn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "receiptNumber",
+          "status",
+          "month",
+          "amountCents",
+          "paidOn",
+          "method",
+          "landlord",
+          "tenantInitials",
+          "room",
+          "changedOn"
+        ]
+      },
       "TenancyReply": {
         "type": "object",
         "properties": {
@@ -7474,6 +7576,26 @@
                 "receiptNumber": {
                   "type": "string"
                 },
+                "code": {
+                  "type": "string"
+                },
+                "landlord": {
+                  "type": "string"
+                },
+                "room": {
+                  "type": "string"
+                },
+                "changedOn": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "month": {
                   "type": "string"
                 },
@@ -7495,6 +7617,10 @@
               "required": [
                 "id",
                 "receiptNumber",
+                "code",
+                "landlord",
+                "room",
+                "changedOn",
                 "month",
                 "amountCents",
                 "paidOn",

@@ -40,6 +40,7 @@ const schemas: Record<string, z.ZodType> = {
   RentSummaries: landlord.rentSummariesSchema,
   Tenancy: landlord.tenancySchema,
   TenancyReply: landlord.tenancyReplySchema,
+  ReceiptCheck: pub.receiptCheckSchema,
 };
 
 /** Flattens "nullable" however it is written: a type list, or anyOf with null. */

@@ -1,4 +1,4 @@
-import { createPublicApi } from '@rayza/api-client';
+import { createPublicApi, tenantServerHeaders } from '@rayza/api-client';
 import { cache } from 'react';
 import { getServerEnv } from './env';
 
@@ -15,3 +15,13 @@ export const searchRooms = (params: Parameters<ReturnType<typeof api>['search']>
   api().search(params, SEARCH);
 export const getRoom = cache((slug: string) => api().listing(slug, ROOM));
 export const getSitemap = () => api().sitemap(ROOM);
+
+/** Never cached. The visitor's address goes with it, so the API's limit applies per visitor. */
+export function checkReceipt(code: string, visitorIp: string | null) {
+  const env = getServerEnv();
+  return createPublicApi({
+    baseUrl: env.API_INTERNAL_URL,
+    timeoutMs: 5_000,
+    headers: visitorIp ? tenantServerHeaders(env.TENANT_SERVER_SECRET, visitorIp) : {},
+  }).receipt(code, { cache: 'no-store' });
+}

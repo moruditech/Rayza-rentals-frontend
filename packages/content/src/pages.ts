@@ -111,6 +111,10 @@ export const PRIVACY: DocPageContent = {
       text: 'You do not register. We count listing views and Call or WhatsApp taps using a pseudonymised visitor code, not your name. These records are deleted after 90 days; totals that identify no one may be kept. Saved rooms stay on your device.',
     },
     {
+      heading: 'Rent receipts',
+      text: 'Each receipt has a code. Anyone who has the code can check the amount, month, date paid, method, room, landlord’s name and the tenant’s initials. After the tenant moves out or the room is deleted, this record is kept for 12 months and then deleted. Deleting the landlord’s account deletes it.',
+    },
+    {
       heading: 'Waiting list',
       text: 'If you ask to be emailed when a room is listed again, we keep your email address for that room and delete it after 90 days. Every email has a link to unsubscribe. The landlord sees only how many people are waiting.',
     },

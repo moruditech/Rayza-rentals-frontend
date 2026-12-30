@@ -132,6 +132,10 @@ export const rentSummariesSchema = z.object({ items: z.array(rentSummarySchema) 
 export const paymentSchema = z.object({
   id: z.string(),
   receiptNumber: z.string(),
+  code: z.string(),
+  landlord: z.string(),
+  room: z.string(),
+  changedOn: date.nullable(),
   month: z.string(),
   amountCents: z.int(),
   paidOn: date,

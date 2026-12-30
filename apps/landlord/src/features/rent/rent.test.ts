@@ -1,6 +1,6 @@
 import type { Tenancy } from '@rayza/api-client';
 import { describe, expect, it } from 'vitest';
-import { receiptPdf, wrap } from './receipt-pdf';
+import { amountInWords, receiptMoney, receiptPdf, wrap } from './receipt-pdf';
 import { reminderUrl } from './reminder';
 import { toCents } from './schemas';
 
@@ -12,16 +12,36 @@ describe('rent tracker', () => {
     expect(toCents('2e3')).toBeNull();
   });
 
-  it('writes a PDF whose cross-reference table points at its objects', () => {
-    const pdf = String.fromCharCode(
-      ...receiptPdf({ title: 'Rent receipt', rows: [['Tenant', 'Zoë (back) 🙂']], footer: 'x' }),
-    );
+  it('writes a receipt whose cross-reference table points at its objects', () => {
+    const pdf = Array.from(
+      receiptPdf({
+        number: 'ABC123-001',
+        amountCents: 180_000,
+        tenant: 'Zoë (back) 🙂',
+        landlord: 'Sipho Dlamini',
+        room: 'Single room in Klarinet',
+        month: 'December 2026',
+        date: '1 December 2026',
+        method: 'Cash',
+        code: 'K7QM4XRD92TF',
+        siteUrl: 'https://rooms.example',
+      }),
+      (byte) => String.fromCharCode(byte),
+    ).join('');
     expect(pdf.startsWith('%PDF-1.4')).toBe(true);
     expect(pdf).toContain('(Zo\xeb \\(back\\) ?)');
+    expect(pdf).toContain('(K7QM-4XRD-92TF)');
+    expect(pdf).toContain('(rooms.example/receipt)');
     const start = Number(/startxref\n(\d+)/.exec(pdf)?.[1]);
     expect(pdf.slice(start, start + 4)).toBe('xref');
     const first = Number(/65535 f \n(\d{10})/.exec(pdf)?.[1]);
     expect(pdf.slice(first, first + 7)).toBe('1 0 obj');
+  });
+
+  it('writes the amount in words', () => {
+    expect(amountInWords(180_000)).toBe('One thousand eight hundred rand');
+    expect(amountInWords(250_550)).toBe('Two thousand five hundred and five rand and fifty cents');
+    expect(receiptMoney(100_000_005)).toBe('R1 000 000.05');
   });
 
   it('wraps long values', () => {

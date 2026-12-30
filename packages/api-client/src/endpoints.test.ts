@@ -94,6 +94,7 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
   'GET /api/me/stats': (a) => a.me.stats(30),
   'POST /api/listings/{slug}/waiting-list': (a) =>
     a.pub.joinWaitingList('example-room', 'tenant@example.com'),
+  'GET /api/receipts/{code}': (a) => a.pub.receipt('K7QM4XRD92TF'),
   'POST /api/waiting-list/unsubscribe': (a) => a.pub.leaveWaitingList(TOKEN),
   'POST /api/me/listings/{id}/coming-soon': (a) => a.me.comingSoon(ID, '2026-02-01'),
   'GET /api/me/waiting-list': (a) => a.me.waitingCounts(),

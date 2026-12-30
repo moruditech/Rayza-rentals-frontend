@@ -59,7 +59,8 @@ export const RENT = {
     `Hi ${p.tenant}, a reminder that ${p.amount} rent ${p.late ? 'was' : 'is'} due on ${p.date}. ${p.from}`,
   movedOut: 'Moved out',
   movedOutTitle: 'Tenant moved out?',
-  movedOutBody: 'This deletes the tenant’s details and all payments, including receipts.',
+  movedOutBody:
+    'This deletes the tenant’s details and payments. Receipts can still be checked for 12 months.',
   movedOutOk: 'Delete',
   cancel: 'Cancel',
   edit: 'Edit',
@@ -90,13 +91,34 @@ export const RENT = {
 
 export const RECEIPT = {
   title: 'Rent receipt',
-  number: 'Receipt number',
-  landlord: 'Landlord',
+  number: (number: string) => `No. ${number}`,
+  amount: 'AMOUNT RECEIVED',
+  stamp: 'RECEIVED',
   tenant: 'Tenant',
+  landlord: 'Landlord',
   room: 'Room',
   month: 'Rent for',
-  amount: 'Amount paid',
   date: 'Date paid',
   method: 'Method',
+  checkTitle: 'Check this receipt is real',
+  checkScan: 'Scan the code, or go to',
+  codeLabel: 'VERIFICATION CODE',
+  checkMatch: 'The details online must match this page.',
   footer: 'Recorded by the landlord on Rayza Rentals.',
+} as const;
+
+/** The page on the public website where anyone can check a receipt. */
+export const RECEIPT_CHECK = {
+  title: 'Check a rent receipt',
+  codeLabel: 'Verification code',
+  submit: 'Check',
+  real: 'This receipt is on record.',
+  cancelled: 'Cancelled. The landlord removed this payment.',
+  changed: (date: string) => `Details changed on ${date}.`,
+  match: 'The details here must match the receipt.',
+  notFound: 'No receipt has this code.',
+  limited: 'Too many tries. Try again later.',
+  failed: 'The receipt cannot be checked right now. Try again.',
+  number: 'Receipt number',
+  amount: 'Amount paid',
 } as const;

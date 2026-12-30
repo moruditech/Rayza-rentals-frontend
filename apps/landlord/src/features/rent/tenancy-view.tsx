@@ -1,10 +1,11 @@
 import type { Payment, Tenancy } from '@rayza/api-client';
-import { RECEIPT, RENT } from '@rayza/content';
+import { RENT } from '@rayza/content';
 import { Button, buttonClass, Icon, Modal, Panel, useToast } from '@rayza/ui';
 import { dayText, formatRand, monthText } from '@rayza/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { landlordApi } from '../../lib/api';
+import { env } from '../../lib/env';
 import { problemText } from '../../lib/problem';
 import { PaymentDialog } from './payment-dialog';
 import { downloadPdf, receiptPdf } from './receipt-pdf';
@@ -17,15 +18,7 @@ const money = (cents: number) =>
     ? formatRand(cents)
     : `${formatRand(Math.floor(cents / 100) * 100)}.${String(cents % 100).padStart(2, '0')}`;
 
-export function TenancyView({
-  tenancy,
-  room,
-  landlord,
-}: {
-  tenancy: Tenancy;
-  room: string;
-  landlord: string;
-}) {
+export function TenancyView({ tenancy, landlord }: { tenancy: Tenancy; landlord: string }) {
   const client = useQueryClient();
   const toast = useToast();
   const [dialog, setDialog] = useState<'payment' | 'tenant' | 'movedOut' | null>(null);
@@ -47,18 +40,17 @@ export function TenancyView({
   const receipt = (payment: Payment) =>
     downloadPdf(
       receiptPdf({
-        title: RECEIPT.title,
-        rows: [
-          [RECEIPT.number, payment.receiptNumber],
-          [RECEIPT.landlord, landlord],
-          [RECEIPT.tenant, tenancy.name],
-          [RECEIPT.room, room],
-          [RECEIPT.month, monthText(payment.month)],
-          [RECEIPT.amount, money(payment.amountCents)],
-          [RECEIPT.date, dayText(payment.paidOn)],
-          [RECEIPT.method, RENT.methods[payment.method]],
-        ],
-        footer: RECEIPT.footer,
+        number: payment.receiptNumber,
+        amountCents: payment.amountCents,
+        tenant: tenancy.name,
+        // The names the check page shows.
+        landlord: payment.landlord,
+        room: payment.room,
+        month: monthText(payment.month),
+        date: dayText(payment.paidOn),
+        method: RENT.methods[payment.method],
+        code: payment.code,
+        siteUrl: env.VITE_SITE_URL,
       }),
       `receipt-${payment.receiptNumber}.pdf`,
     );
@@ -150,7 +142,11 @@ export function TenancyView({
           <p>{RENT.movedOutBody}</p>
           <div className="acts">
             <Button onClick={() => setDialog(null)}>{RENT.cancel}</Button>
-            <Button variant="danger" disabled={movedOut.isPending} onClick={() => movedOut.mutate()}>
+            <Button
+              variant="danger"
+              disabled={movedOut.isPending}
+              onClick={() => movedOut.mutate()}
+            >
               {RENT.movedOutOk}
             </Button>
           </div>

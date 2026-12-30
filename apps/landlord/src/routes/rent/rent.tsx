@@ -23,7 +23,8 @@ function Rent({ listingId }: { listingId: string }) {
   if (error) return <Problem error={error} onRetry={retry} />;
   if (!ready || !account) return null;
   if (!room) return <p>{RENT.notFound}</p>;
-  if (tenancy.error) return <Problem error={tenancy.error} onRetry={() => void tenancy.refetch()} />;
+  if (tenancy.error)
+    return <Problem error={tenancy.error} onRetry={() => void tenancy.refetch()} />;
   if (!tenancy.data) return null;
 
   return (
@@ -33,7 +34,7 @@ function Rent({ listingId }: { listingId: string }) {
       </Link>
       <p className="rent-room">{room.title}</p>
       {tenancy.data.tenancy ? (
-        <TenancyView tenancy={tenancy.data.tenancy} room={room.title} landlord={account.fullName} />
+        <TenancyView tenancy={tenancy.data.tenancy} landlord={account.fullName} />
       ) : room.listing.status === 'rented' ? (
         <Panel title={RENT.addTenant}>
           <div className="rent-b">

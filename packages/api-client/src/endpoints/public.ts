@@ -10,6 +10,7 @@ import {
   availabilitySchema,
   locationSchema,
   publicListingSchema,
+  receiptCheckSchema,
   receivedSchema,
   searchPageSchema,
   sitemapSchema,
@@ -73,6 +74,13 @@ export function createPublicApi(options: ClientOptions) {
       http.send({ method: 'POST', path: `${room(slug)}/unavailable` }),
     joinWaitingList: (slug: string, email: string) =>
       http.send({ method: 'POST', path: `${room(slug)}/waiting-list`, json: { email } }),
+    /** Checks the code printed on a rent receipt. */
+    receipt: (code: string, call?: CallOptions) =>
+      http.json(receiptCheckSchema, {
+        ...call,
+        method: 'GET',
+        path: `/api/receipts/${segment(code)}`,
+      }),
     leaveWaitingList: (token: string) =>
       http.send({ method: 'POST', path: '/api/waiting-list/unsubscribe', json: { token } }),
     availability: (token: string) =>

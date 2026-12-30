@@ -80,6 +80,20 @@ export const availabilitySchema = z.object({
 });
 export const receivedSchema = z.object({ received: z.boolean() });
 
+export const receiptCheckSchema = z.object({
+  receiptNumber: z.string(),
+  status: z.enum(['recorded', 'cancelled']),
+  month: z.string(),
+  amountCents: z.int(),
+  paidOn: z.iso.date(),
+  method: z.enum(['cash', 'eft']),
+  landlord: z.string(),
+  tenantInitials: z.string(),
+  room: z.string(),
+  changedOn: z.iso.date().nullable(),
+});
+export type ReceiptCheck = z.infer<typeof receiptCheckSchema>;
+
 export type Location = z.infer<typeof locationSchema>;
 export type ListingCard = z.infer<typeof listingCardSchema>;
 export type SearchPage = z.infer<typeof searchPageSchema>;

@@ -149,6 +149,10 @@ export const tenancy = {
     {
       id: '1',
       receiptNumber: 'ABC123-001',
+      code: 'K7QM4XRD92TF',
+      landlord: 'Example Landlord',
+      room: 'Single room in Klarinet',
+      changedOn: null,
       month: '2026-01',
       amountCents: 180000,
       paidOn: '2026-01-01',
@@ -303,4 +307,17 @@ export const staff = {
   email: 'ann@example.com',
   role: 'field_agent',
   status: 'active',
+};
+
+export const receiptCheck = {
+  receiptNumber: 'ABC123-001',
+  status: 'recorded',
+  month: '2026-01',
+  amountCents: 180000,
+  paidOn: '2026-01-01',
+  method: 'cash',
+  landlord: 'Example Landlord',
+  tenantInitials: 'E. T.',
+  room: 'Single room in Klarinet',
+  changedOn: null,
 };

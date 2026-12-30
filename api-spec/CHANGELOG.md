@@ -1,5 +1,11 @@
 # API specification changes
 
+## 2026-12-30: rent receipt check
+
+- New: `GET /api/receipts/{code}` (public, limited to 30 an hour per visitor).
+- Each payment adds `code`, `landlord`, `room` and `changedOn`.
+- Receipt records stay for 12 months after move-out or room deletion.
+
 ## 2026-12-30: system status
 
 - `GET /api/admin/system/status` is for super admins only, and adds `storageProvider`
