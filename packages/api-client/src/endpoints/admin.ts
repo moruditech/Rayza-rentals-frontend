@@ -17,6 +17,7 @@ import {
   systemStatusSchema,
 } from '../schemas/admin';
 import { accountSchema } from '../schemas/landlord';
+import { twoStepApi } from './two-step';
 import { locationSchema, type Location } from '../schemas/public';
 
 export interface AuditQuery {
@@ -42,6 +43,7 @@ export function createAdminApi(options: ClientOptions) {
       http.json(statusReplySchema, post('/api/admin/auth/login/code', { challenge, code })),
     loginResend: (challenge: string) =>
       http.json(statusReplySchema, post('/api/admin/auth/login/resend', { challenge })),
+    twoStep: twoStepApi(http, '/api/admin/security/two-step'),
     acceptInvite: (body: { token: string; password: string }) =>
       http.send(post('/api/admin/auth/accept-invite', body)),
     team: (call?: CallOptions) => http.json(itemsOf(staffSchema), get('/api/admin/team', call)),

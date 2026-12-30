@@ -25,6 +25,7 @@ export const router = createBrowserRouter([
           { path: '/blocklist', lazy: () => import('./routes/blocklist') },
           { path: '/audit-log', lazy: () => import('./routes/audit-log') },
           { path: '/system', lazy: () => import('./routes/system') },
+          { path: '/security', lazy: () => import('./routes/security') },
           { path: '/team', lazy: () => import('./routes/team') },
           { path: '*', lazy: () => import('./routes/not-found') },
         ],

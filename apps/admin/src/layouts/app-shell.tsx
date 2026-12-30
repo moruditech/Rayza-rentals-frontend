@@ -1,4 +1,4 @@
-import { ADMIN_NAV, STAFF_ROLE_LABELS } from '@rayza/content';
+import { ADMIN_NAV, STAFF_ROLE_LABELS, TWO_STEP } from '@rayza/content';
 import { Callout, DashboardShell, useToast, type NavGroup } from '@rayza/ui';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
@@ -81,6 +81,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
           badge: system ? notReady(system) : undefined,
           badgeTone: 'bad',
         },
+        { href: '/security', label: TWO_STEP.security, icon: 'lock' },
       ],
     },
   ];

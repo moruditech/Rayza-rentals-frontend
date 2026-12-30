@@ -25,7 +25,7 @@ export const ADMIN_SIGN_IN = {
   title: 'Staff console',
   lede: 'Review listings, check landlords and keep Witbank rentals trustworthy.',
   benefits: [
-    { term: 'Two steps', text: 'Every sign-in needs a code sent by email.' },
+    { term: 'Two steps', text: 'A code by email, if you turn it on.' },
     { term: 'Audited', text: 'Every decision is written to an append-only log.' },
   ],
   email: 'Email',

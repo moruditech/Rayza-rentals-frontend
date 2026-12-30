@@ -6,8 +6,8 @@
 - New: `GET|POST /api/admin/team`, `PATCH /api/admin/team/{id}`, `POST /api/admin/team/{id}/invite`,
   `POST /api/admin/landlords`, `POST /api/admin/landlords/{id}/invite`,
   `POST /api/auth/accept-invite`, `POST /api/admin/auth/accept-invite`.
-- Administrator sign-in always needs the emailed code.
-  Removed: `/api/admin/security/two-step/*`.
+- Administrator sign-in needs the emailed code, except for a super admin who has not turned
+  two-step on. `/api/admin/security/two-step/*` is for super admins.
 - A route under `/api/admin` answers 403 when the role does not allow it.
 
 ## 2026-12-29: review changes while the room stays live

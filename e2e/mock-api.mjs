@@ -145,11 +145,8 @@ function landlordRoutes(request, method, path, response, body) {
 function adminRoutes(request, method, path, response, body) {
   if (path === '/api/admin/auth/login') {
     if (body.password !== PASSWORD) return fail(response, 401, 'INVALID_CREDENTIALS');
-    return json(response, 200, { twoStep: true, challenge: 'c'.repeat(43) });
-  }
-  if (path === '/api/admin/auth/login/code') {
     signIn(response, 'admin');
-    return json(response, 200, { status: 'ok' });
+    return json(response, 200, { twoStep: false });
   }
   if (!signedIn(request, 'admin')) return fail(response, 401, 'UNAUTHENTICATED');
   if (path === '/api/admin/auth/logout') {

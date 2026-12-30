@@ -109,12 +109,7 @@ export const routes = [
     status: 201,
     body: f.verification,
   },
-  {
-    method: 'POST',
-    path: '/api/admin/auth/login',
-    status: 200,
-    body: { twoStep: true, challenge: 'c'.repeat(43) },
-  },
+  { method: 'POST', path: '/api/admin/auth/login', status: 200, body: { twoStep: false } },
   { method: 'POST', path: '/api/auth/accept-invite', status: 204, body: null },
   { method: 'POST', path: '/api/admin/auth/accept-invite', status: 204, body: null },
   { method: 'GET', path: '/api/admin/team', status: 200, body: { items: [f.staff] } },
@@ -127,7 +122,7 @@ export const routes = [
   { method: 'POST', path: '/api/admin/auth/login/resend', status: 200, body: { status: 'sent' } },
   { method: 'POST', path: '/api/auth/login/code', status: 200, body: f.account },
   { method: 'POST', path: '/api/auth/login/resend', status: 200, body: { status: 'sent' } },
-  ...['/api/me/two-step'].flatMap(
+  ...['/api/me/two-step', '/api/admin/security/two-step'].flatMap(
     (base) =>
       [
         { method: 'POST', path: `${base}/start`, status: 200, body: { challenge: 'c'.repeat(43) } },

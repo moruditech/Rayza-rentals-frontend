@@ -37,7 +37,10 @@ export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
 
   const signIn = useMutation({
     mutationFn: (values: SignInValues) => adminApi.login(values),
-    onSuccess: (reply) => setChallenge(reply.challenge),
+    onSuccess: async (reply) => {
+      if (reply.challenge) setChallenge(reply.challenge);
+      else await enter();
+    },
   });
   const verify = useMutation({
     mutationFn: ({ held, code }: { held: string; code: string }) => adminApi.loginCode(held, code),

@@ -158,7 +158,7 @@ export const auditPageSchema = z.object({
 
 export const adminLoginReplySchema = z.object({
   twoStep: z.boolean(),
-  challenge: z.string(),
+  challenge: z.string().optional(),
 });
 
 export type AdminListing = z.infer<typeof adminListingSchema>;

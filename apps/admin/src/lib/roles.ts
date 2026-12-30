@@ -11,6 +11,7 @@ export type Page =
   | '/blocklist'
   | '/team'
   | '/audit-log'
+  | '/security'
   | '/system';
 
 /** What each role can open. The API enforces the same rules; this only hides what it would refuse. */
@@ -37,5 +38,6 @@ export function isPage(path: string): path is Page {
     '/blocklist',
     '/team',
     '/audit-log',
+    '/security',
   ].includes(path);
 }
