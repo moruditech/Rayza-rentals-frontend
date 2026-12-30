@@ -20,13 +20,7 @@ export function ConfirmEmail({ token }: { token: string }) {
 
   return (
     <>
-      {failed ? (
-        <Callout tone="bad">{failed}</Callout>
-      ) : (
-        <Callout tone="info">
-          <b>{VERIFY.confirmNoteStrong}</b> {VERIFY.confirmNote}
-        </Callout>
-      )}
+      {failed ? <Callout tone="bad">{failed}</Callout> : null}
       <Button variant="primary" block disabled={confirm.isPending} onClick={() => confirm.mutate()}>
         {VERIFY.confirm}
       </Button>

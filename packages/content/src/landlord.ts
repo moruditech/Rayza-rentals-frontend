@@ -87,8 +87,6 @@ export const REGISTER = {
 export const VERIFY = {
   confirmTitle: 'Confirm your email',
   confirmLede: 'One more tap to activate your account.',
-  confirmNoteStrong: 'Nothing has changed yet.',
-  confirmNote: 'Email scanners can open links, so only the button below finishes the job.',
   confirm: 'Confirm my email',
   checkTitle: 'Check your email',
   checkLedeStart: 'We sent a confirmation link to',
