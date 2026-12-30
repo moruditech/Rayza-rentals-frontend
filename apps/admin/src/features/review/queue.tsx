@@ -50,9 +50,9 @@ export function Queue({
                 ) : hasPhotoMatch(listing.id, reports) ? (
                   <span className="warn-text">{ADMIN_LISTINGS.match}</span>
                 ) : (
-                  (listing.changesPending
-                    ? ADMIN_LISTINGS.changesWaiting
-                    : ADMIN_LISTINGS.waiting)(waited(listing.updatedAt))
+                  (listing.changesPending ? ADMIN_LISTINGS.changesWaiting : ADMIN_LISTINGS.waiting)(
+                    waited(listing.updatedAt),
+                  )
                 )}
               </span>
             </span>

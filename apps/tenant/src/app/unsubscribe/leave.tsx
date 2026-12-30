@@ -27,7 +27,12 @@ export function Leave({ token }: { token: string }) {
   }
   return (
     <>
-      <button type="button" className="btn pri" disabled={state === 'busy'} onClick={() => void leave()}>
+      <button
+        type="button"
+        className="btn pri"
+        disabled={state === 'busy'}
+        onClick={() => void leave()}
+      >
         {WAITING.leave}
       </button>
       {state === 'failed' ? <p role="alert">{WAITING.failed}</p> : null}

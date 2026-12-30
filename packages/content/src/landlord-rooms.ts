@@ -202,8 +202,7 @@ export const EDITOR = {
   whenYouSubmit: 'when you submit',
   savedToast: 'Draft saved',
   submitted: 'Submitted. We will review it soon.',
-  sentBack:
-    'Saved. Tenants see the current version until we approve the changes.',
+  sentBack: 'Saved. Tenants see the current version until we approve the changes.',
   liveSaved: 'Saved. Changes are live.',
   /** New. */
   saved: 'Saved.',

@@ -4,8 +4,25 @@ import { URLS } from '../env';
 import { expect, signInAdmin, signInLandlord, test } from './support';
 
 const PAGES = {
-  tenant: ['/', '/rooms/example-room', '/saved', '/safety', '/about', '/terms', '/privacy', '/popia'],
-  signedOut: ['/login', '/register', '/forgot-password', '/contact-admin', '/terms', '/privacy', '/popia'],
+  tenant: [
+    '/',
+    '/rooms/example-room',
+    '/saved',
+    '/safety',
+    '/about',
+    '/terms',
+    '/privacy',
+    '/popia',
+  ],
+  signedOut: [
+    '/login',
+    '/register',
+    '/forgot-password',
+    '/contact-admin',
+    '/terms',
+    '/privacy',
+    '/popia',
+  ],
   landlord: ['/', '/listings', '/listings/new', '/verification', '/account'],
   admin: [
     '/',

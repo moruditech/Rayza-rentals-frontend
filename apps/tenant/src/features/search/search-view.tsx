@@ -11,13 +11,7 @@ import { FilterLink } from './filter-link';
 import { FilterRail } from './filter-rail';
 import { ListingTile } from './listing-tile';
 import { areaKey, findArea } from './places';
-import {
-  activeTags,
-  clearHref,
-  searchHref,
-  toApiParams,
-  type SearchState,
-} from './search-params';
+import { activeTags, clearHref, searchHref, toApiParams, type SearchState } from './search-params';
 import { SortBar } from './sort-bar';
 
 async function load(state: SearchState) {

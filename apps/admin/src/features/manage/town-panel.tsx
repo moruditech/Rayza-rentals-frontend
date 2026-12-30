@@ -72,7 +72,10 @@ export function TownPanel({ town, locations }: { town: Town; locations: Location
         </div>
       </div>
       {confirming ? (
-        <Modal title={ADMIN_LOCATIONS.switchOnTitle(town.name)} onClose={() => setConfirming(false)}>
+        <Modal
+          title={ADMIN_LOCATIONS.switchOnTitle(town.name)}
+          onClose={() => setConfirming(false)}
+        >
           <p>{ADMIN_LOCATIONS.switchOnBody}</p>
           <div className="acts">
             <Button onClick={() => setConfirming(false)}>{ADMIN_LOCATIONS.cancel}</Button>

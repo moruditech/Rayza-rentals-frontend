@@ -12,8 +12,7 @@ export interface Draft {
 }
 
 export type SaveResult =
-  | { saved: false }
-  | { saved: true; listing: Listing; roomsReturned: number };
+  { saved: false } | { saved: true; listing: Listing; roomsReturned: number };
 
 /**
  * Saves the property, then the room. `draft` is updated as each call succeeds, so trying again

@@ -139,8 +139,7 @@ export function createLandlordApi(options: ClientOptions) {
 
     rentSummaries: (call?: CallOptions) =>
       http.json(itemsOf(rentSummarySchema), get('/api/me/rent', call)),
-    tenancy: (id: string, call?: CallOptions) =>
-      http.json(tenancyReplySchema, get(rent(id), call)),
+    tenancy: (id: string, call?: CallOptions) => http.json(tenancyReplySchema, get(rent(id), call)),
     addTenant: (id: string, body: TenantInput) =>
       http.json(tenancyReplySchema, { method: 'POST', path: rent(id), json: body }),
     addPayment: (id: string, body: PaymentInput) =>

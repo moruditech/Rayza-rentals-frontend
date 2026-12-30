@@ -28,36 +28,32 @@ export function workWaiting(
   now = new Date(),
 ): Work[] {
   return [
-    ...listings.map(
-      (listing): Work => ({
-        id: listing.id,
-        tone: listing.landlordChecked ? '' : 'bad',
-        type: ADMIN_OVERVIEW.listing,
-        heading: roomTitle({ roomType: listing.roomType, areaName: listing.area?.name ?? null }),
-        detail:
-          ADMIN_OVERVIEW.listingDetail(listing.landlordName, waited(listing.updatedAt, now)) +
-          (listing.landlordChecked ? '' : ADMIN_OVERVIEW.notVerified),
-        href: `/listings?id=${encodeURIComponent(listing.id)}`,
-      }),
-    ),
-    ...verifications.map(
-      (item): Work => ({
-        id: item.id,
-        tone: 'info',
-        type: item.kind === 'documents' ? ADMIN_OVERVIEW.documents : ADMIN_OVERVIEW.visit,
-        heading: item.landlordName,
-        detail:
-          item.kind === 'documents'
-            ? ADMIN_OVERVIEW.filesSent(
-                `${item.documents.length} file${item.documents.length === 1 ? '' : 's'}`,
-                `${waited(item.createdAt, now)} ago`,
-              )
-            : item.preferredDay
-              ? ADMIN_OVERVIEW.preferred(longDay(item.preferredDay))
-              : ADMIN_OVERVIEW.noDay,
-        href: '/verifications',
-      }),
-    ),
+    ...listings.map((listing): Work => ({
+      id: listing.id,
+      tone: listing.landlordChecked ? '' : 'bad',
+      type: ADMIN_OVERVIEW.listing,
+      heading: roomTitle({ roomType: listing.roomType, areaName: listing.area?.name ?? null }),
+      detail:
+        ADMIN_OVERVIEW.listingDetail(listing.landlordName, waited(listing.updatedAt, now)) +
+        (listing.landlordChecked ? '' : ADMIN_OVERVIEW.notVerified),
+      href: `/listings?id=${encodeURIComponent(listing.id)}`,
+    })),
+    ...verifications.map((item): Work => ({
+      id: item.id,
+      tone: 'info',
+      type: item.kind === 'documents' ? ADMIN_OVERVIEW.documents : ADMIN_OVERVIEW.visit,
+      heading: item.landlordName,
+      detail:
+        item.kind === 'documents'
+          ? ADMIN_OVERVIEW.filesSent(
+              `${item.documents.length} file${item.documents.length === 1 ? '' : 's'}`,
+              `${waited(item.createdAt, now)} ago`,
+            )
+          : item.preferredDay
+            ? ADMIN_OVERVIEW.preferred(longDay(item.preferredDay))
+            : ADMIN_OVERVIEW.noDay,
+      href: '/verifications',
+    })),
     ...byDeadline(reports).map((report): Work => {
       const left = due(report.createdAt, now);
       return {
@@ -72,15 +68,13 @@ export function workWaiting(
         href: '/reports',
       };
     }),
-    ...contacts.map(
-      (contact): Work => ({
-        id: contact.id,
-        tone: 'info',
-        type: ADMIN_OVERVIEW.contactRequest,
-        heading: contact.name,
-        detail: contact.message,
-        href: '/contact-requests',
-      }),
-    ),
+    ...contacts.map((contact): Work => ({
+      id: contact.id,
+      tone: 'info',
+      type: ADMIN_OVERVIEW.contactRequest,
+      heading: contact.name,
+      detail: contact.message,
+      href: '/contact-requests',
+    })),
   ];
 }

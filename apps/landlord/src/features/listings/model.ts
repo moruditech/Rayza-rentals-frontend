@@ -120,7 +120,8 @@ export function nextSort(current: Sort, key: SortKey): Sort {
   return { key, direction: key === 'room' || key === 'status' ? 1 : -1 };
 }
 
-export type RoomAction = 'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist' | 'comingSoon' | 'rent';
+export type RoomAction =
+  'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist' | 'comingSoon' | 'rent';
 export interface ActionButton {
   action: RoomAction;
   label: string;

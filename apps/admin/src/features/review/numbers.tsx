@@ -36,7 +36,10 @@ export function Numbers({ listing }: { listing: AdminListing }) {
                 {ADMIN_LISTINGS.confirmedOn(formatStamp(check.confirmedAt))}
               </span>
             ) : (
-              <Button disabled={confirm.isPending} onClick={() => confirm.mutate({ channel, number })}>
+              <Button
+                disabled={confirm.isPending}
+                onClick={() => confirm.mutate({ channel, number })}
+              >
                 {ADMIN_LISTINGS.confirm}
               </Button>
             )}
