@@ -7,6 +7,7 @@ const app = (name: 'tenant' | 'landlord' | 'admin', serve: 'start' | 'preview') 
   url: URLS[name],
   env: APP_ENV,
   timeout: 240_000,
+  stdout: 'pipe' as const,
   reuseExistingServer: false,
 });
 
