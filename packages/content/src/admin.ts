@@ -369,7 +369,7 @@ export const ADMIN_SYSTEM = {
       without: 'Emails wait in the outbox and are sent later. Registration and listing still work.',
     },
     storage: {
-      name: 'File storage (R2)',
+      name: 'File storage',
       overview: 'File storage',
       without: 'Photo and document uploads are switched off. Search and listings still work.',
     },
@@ -380,6 +380,8 @@ export const ADMIN_SYSTEM = {
         'Landlord names show as “Landlord”, contact reveal and landlord sign-in are unavailable. Public search still works.',
     },
   },
+  /** New. Added to the file storage name. */
+  storageProviders: { cloudinary: 'Cloudinary', r2: 'R2' },
   /** New. Shown only when one of these is not ready. */
   others: {
     emailLookup: 'Email lookup key',

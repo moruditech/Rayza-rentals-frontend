@@ -23,7 +23,14 @@ export function services(status: SystemStatus): Service[] {
   const main = (Object.keys(ADMIN_SYSTEM.services) as (keyof typeof ADMIN_SYSTEM.services)[]).map(
     (key) => {
       const { name, overview, without } = ADMIN_SYSTEM.services[key];
-      return { key, name, short: overview, without, health: status[key] };
+      const provider = key === 'storage' ? status.storageProvider : null;
+      return {
+        key,
+        name: provider ? `${name} (${ADMIN_SYSTEM.storageProviders[provider]})` : name,
+        short: overview,
+        without,
+        health: status[key],
+      };
     },
   );
   const others = (Object.keys(ADMIN_SYSTEM.others) as (keyof typeof ADMIN_SYSTEM.others)[])

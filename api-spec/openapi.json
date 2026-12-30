@@ -8290,6 +8290,17 @@
               "failing"
             ]
           },
+          "storageProvider": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cloudinary",
+              "r2",
+              null
+            ]
+          },
           "heldEmails": {
             "type": "integer"
           }
@@ -8305,6 +8316,7 @@
           "landlordAppUrl",
           "adminAppUrl",
           "assetsUrl",
+          "storageProvider",
           "heldEmails"
         ]
       },

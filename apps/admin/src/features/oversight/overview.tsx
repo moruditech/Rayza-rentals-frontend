@@ -26,7 +26,8 @@ export function Overview() {
   const reports = useReports(canReport);
   const contacts = useContactRequests(canContact);
   const stats = useStats();
-  const system = useSystemStatus();
+  const canSystem = canOpen(role, '/system');
+  const system = useSystemStatus(canSystem);
   const recent = useRecentActivity(canAudit);
 
   // A queue that failed must not read as an empty one, so all four are needed first.
@@ -102,7 +103,9 @@ export function Overview() {
             </div>
             <div className="ov-r">
               <Loaded query={stats}>{(value) => <StatusPanel listings={value.listings} />}</Loaded>
-              <Loaded query={system}>{(value) => <SystemPanel status={value} />}</Loaded>
+              {canSystem ? (
+                <Loaded query={system}>{(value) => <SystemPanel status={value} />}</Loaded>
+              ) : null}
               {canAudit ? (
                 <Loaded query={recent}>{(value) => <RecentPanel items={value.items} />}</Loaded>
               ) : null}

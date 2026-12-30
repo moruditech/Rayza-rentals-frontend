@@ -24,7 +24,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
   const verifications = useVerifications().data?.items.length;
   const reports = useReports(canOpen(role, '/reports')).data?.items.length;
   const contacts = useContactRequests(canOpen(role, '/contact-requests')).data?.items.length;
-  const system = useSystemStatus().data;
+  const system = useSystemStatus(canOpen(role, '/system')).data;
 
   const nav: NavGroup[] = [
     { items: [{ href: '/', label: ADMIN_NAV.overview, icon: 'grid' }] },

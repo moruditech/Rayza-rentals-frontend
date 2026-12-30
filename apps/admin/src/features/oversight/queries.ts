@@ -10,8 +10,9 @@ export function useStats() {
   });
 }
 
-export function useSystemStatus() {
+export function useSystemStatus(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['system'],
     queryFn: ({ signal }) => adminApi.systemStatus({ signal }),
   });

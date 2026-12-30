@@ -277,6 +277,7 @@ export const systemStatus = {
   landlordAppUrl: 'ready',
   adminAppUrl: 'ready',
   assetsUrl: 'not_configured',
+  storageProvider: 'r2',
   heldEmails: 0,
 };
 

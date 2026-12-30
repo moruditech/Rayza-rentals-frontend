@@ -137,6 +137,7 @@ export const systemStatusSchema = z.object({
   landlordAppUrl: health,
   adminAppUrl: health,
   assetsUrl: health,
+  storageProvider: z.enum(['cloudinary', 'r2']).nullable(),
   heldEmails: z.int(),
 });
 

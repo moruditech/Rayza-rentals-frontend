@@ -1,5 +1,11 @@
 # API specification changes
 
+## 2026-12-30: system status
+
+- `GET /api/admin/system/status` is for super admins only, and adds `storageProvider`
+  (`cloudinary`, `r2` or null).
+- `assetsUrl` is `ready` when Cloudinary is used.
+
 ## 2026-12-30: staff roles and accounts made by staff
 
 - `Account` has `staffRole`. `AdminLandlord` has `invited`. New schema `Staff`.
