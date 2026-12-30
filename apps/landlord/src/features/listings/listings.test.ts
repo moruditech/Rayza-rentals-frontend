@@ -16,6 +16,7 @@ const listing = (id: string, changes: Partial<Listing>): Listing => ({
   depositCents: 0,
   inclusions: [],
   otherInclusions: [],
+  freeFrom: null,
   sharing: 'private_room',
   occupants: null,
   rules: [],

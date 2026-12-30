@@ -1,8 +1,5 @@
 /* From the admin prototype. Styles shared with the landlord dashboard are in packages/ui. */
 @layer pages {
-  .ph2 .btn {
-    white-space: nowrap;
-  }
   .shell-note {
     margin-bottom: 16px;
   }

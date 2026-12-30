@@ -10,7 +10,7 @@ export const mock = {
 };
 
 /** Every journey starts with fresh data and fails on an uncaught error or a blocked resource. */
-export const test = base.extend<{ clean: void }>({
+export const test = base.extend<{ clean: undefined }>({
   clean: [
     async ({ page }, use) => {
       const problems: string[] = [];
@@ -19,7 +19,7 @@ export const test = base.extend<{ clean: void }>({
         if (message.text().includes('Content Security Policy')) problems.push(message.text());
       });
       await mock.reset();
-      await use();
+      await use(undefined);
       expect(problems).toEqual([]);
     },
     { auto: true },

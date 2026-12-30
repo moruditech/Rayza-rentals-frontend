@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- every index is inside the fixed size of the symbol */
 /**
  * A small QR code encoder for the receipt check link: byte mode, error correction level M,
  * versions 1 to 12 (up to 287 bytes). Written here so the code never goes to a QR service

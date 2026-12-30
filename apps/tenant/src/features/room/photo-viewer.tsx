@@ -147,7 +147,7 @@ export function PhotoViewer({
   return (
     <dialog
       ref={dialog}
-      className="pv"
+      className="pview"
       aria-label={`Photo ${index + 1} of ${count}`}
       onClose={onClose}
       onKeyDown={key}

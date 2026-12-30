@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- fixed test data */
 import { describe, expect, it } from 'vitest';
 import { areaKey, areaOfRoom, areaPath, findArea } from './places';
 

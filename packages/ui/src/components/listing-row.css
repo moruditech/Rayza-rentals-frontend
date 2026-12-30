@@ -115,8 +115,7 @@
       bottom: 14px;
     }
   }
-  .row-a .meta .soon,
-  .tile .soon {
+  .row-a .meta .soon {
     font-weight: 700;
     color: var(--ink);
   }
