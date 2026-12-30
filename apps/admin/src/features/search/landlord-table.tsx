@@ -75,7 +75,7 @@ export function LandlordTable({
     cells: [
       <b>{landlord.fullName}</b>,
       landlord.email,
-      localMobile(landlord.mobile),
+      landlord.mobile === null ? '' : localMobile(landlord.mobile),
       <Stamp tier={STAMPS[landlord.tier]} />,
       landlord.invited ? (
         <span className="state st-draft">{ADD_LANDLORD.invited}</span>

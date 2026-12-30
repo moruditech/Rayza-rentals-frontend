@@ -12,6 +12,7 @@ const place = (
   id,
   type,
   name,
+  slug: id,
   parentId,
   active: true,
 });
