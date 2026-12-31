@@ -24,7 +24,11 @@ export function RentHistogram({ state, bins }: { state: SearchState; bins: numbe
               aria-label={`${formatRand(min * 100)} ${to}: ${plural(count, 'room')}`}
             >
               {/* An attribute, not a style: the security policy blocks inline styles. */}
-              <svg width="100%" height={`${Math.round((count / most) * 100)}%`} aria-hidden="true" />
+              <svg
+                width="100%"
+                height={`${Math.round((count / most) * 100)}%`}
+                aria-hidden="true"
+              />
             </FilterLink>
           );
         })}
