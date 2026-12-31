@@ -37,7 +37,7 @@ export function tenantPolicy({ apiUrl, imageOrigins, dev = false }) {
   return policy({
     'default-src': ["'none'"],
     'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
-    // Not both: a hash 'unsafe-inline', which developing needs.
+    // Not both: a hash would cancel 'unsafe-inline', which developing needs.
     'style-src': ["'self'", dev ? "'unsafe-inline'" : NOSCRIPT_STYLE_HASH],
     'style-src-attr': ["'unsafe-inline'"],
     'font-src': ["'self'"],

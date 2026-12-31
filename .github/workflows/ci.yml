@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, ci-fix]
+    branches: [main]
 
 permissions:
   contents: read
@@ -38,21 +38,12 @@ jobs:
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run typecheck
-      - if: ${{ !cancelled() }}
-        run: npm run lint
-      - if: ${{ !cancelled() }}
-        run: npm run format:check
-      - if: ${{ !cancelled() }}
-        run: npm run deps:check
-      - if: ${{ !cancelled() }}
-        run: npm run classes:check
-      - if: ${{ !cancelled() }}
-        run: npm test
-      - if: ${{ !cancelled() }}
-        run: npm run build
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run deps:check
+      - run: npm run classes:check
+      - run: npm test
+      - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - env:
-          DEBUG: pw:webserver
-        run: npm test -w @rayza/e2e -- --project=android --project=desktop-chrome
-      - if: ${{ !cancelled() }}
-        run: npm run lighthouse -w @rayza/e2e
+      - run: npm test -w @rayza/e2e -- --project=android --project=desktop-chrome
+      - run: npm run lighthouse -w @rayza/e2e
