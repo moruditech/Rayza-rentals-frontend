@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DASHBOARD_HEADERS, dashboardPolicy, tenantPolicy } from './security.mjs';
@@ -26,6 +27,16 @@ describe('tenantPolicy', () => {
     const options = { apiUrl: 'https://api.example.test', imageOrigins: 'https://i.example.test' };
     expect(tenantPolicy(options)).not.toContain('unsafe-eval');
     expect(tenantPolicy({ ...options, dev: true })).toContain('unsafe-eval');
+  });
+});
+
+describe('the no-JavaScript style', () => {
+  it('is allowed by its hash, so the two change together', () => {
+    const layout = read('apps/tenant/src/app/layout.tsx');
+    const style = /<style>\{'([^']+)'\}<\/style>/.exec(layout)?.[1] ?? '';
+    const hash = createHash('sha256').update(style).digest('base64');
+    const options = { apiUrl: 'https://api.example.test', imageOrigins: 'https://i.example.test' };
+    expect(tenantPolicy(options)).toContain(`'sha256-${hash}'`);
   });
 });
 

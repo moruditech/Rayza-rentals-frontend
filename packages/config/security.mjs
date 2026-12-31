@@ -25,6 +25,9 @@ export function dashboardPolicy({ VITE_API_URL, VITE_IMAGE_ORIGINS }) {
   });
 }
 
+/** The one style element: it hides buttons that need JavaScript (tenant layout). */
+const NOSCRIPT_STYLE_HASH = "'sha256-C9JbZGvSUFb35gLlKSLgveRCvZdu04KjlVpSjOrodac='";
+
 /**
  * For the tenant site. Next.js writes its own inline scripts into each page. Without a nonce,
  * which would stop pages being cached, the policy has to allow inline scripts.
@@ -34,7 +37,8 @@ export function tenantPolicy({ apiUrl, imageOrigins, dev = false }) {
   return policy({
     'default-src': ["'none'"],
     'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
-    'style-src': ["'self'", ...(dev ? ["'unsafe-inline'"] : [])],
+    // Not both: a hash 'unsafe-inline', which developing needs.
+    'style-src': ["'self'", dev ? "'unsafe-inline'" : NOSCRIPT_STYLE_HASH],
     'style-src-attr': ["'unsafe-inline'"],
     'font-src': ["'self'"],
     'img-src': ["'self'", ...list(imageOrigins)],
