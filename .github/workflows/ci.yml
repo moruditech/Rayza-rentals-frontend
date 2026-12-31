@@ -54,4 +54,5 @@ jobs:
       - env:
           DEBUG: pw:webserver
         run: npm test -w @rayza/e2e -- --project=android --project=desktop-chrome
-      - run: npm run lighthouse -w @rayza/e2e
+      - if: ${{ !cancelled() }}
+        run: npm run lighthouse -w @rayza/e2e

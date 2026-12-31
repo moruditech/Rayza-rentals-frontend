@@ -17,4 +17,4 @@ const npm = (...args) => ['npm', args, { cwd: '..', env, stdio: 'inherit' }];
 
 spawn('node', ['mock-api.mjs'], { env, stdio: 'inherit' });
 if (spawnSync(...npm('run', 'build', '-w', '@rayza/tenant')).status !== 0) process.exit(1);
-spawn(...npm('run', 'start', '-w', '@rayza/tenant'));
+spawn(...npm('run', 'start', '-w', '@rayza/tenant', '--', '--port', '3001'));

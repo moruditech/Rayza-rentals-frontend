@@ -82,7 +82,7 @@
       justify-content: flex-end;
     }
     .th-r button:hover,
-    .th-r button[aria-sort] {
+    .th-r button[data-sort] {
       color: var(--ink);
     }
     .c-meta {

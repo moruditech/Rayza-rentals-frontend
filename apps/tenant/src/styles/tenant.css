@@ -123,17 +123,17 @@
     background: none;
     cursor: pointer;
   }
-  .bar i {
+  .bar svg {
     display: block;
     width: 100%;
     min-height: 3px;
     background: var(--rule2);
     border-radius: 2px 2px 0 0;
   }
-  .bar.on i {
+  .bar.on svg {
     background: var(--ink);
   }
-  .bar:hover i {
+  .bar:hover svg {
     background: var(--veld);
   }
   .axis {

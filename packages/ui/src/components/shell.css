@@ -84,6 +84,8 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      /* A short screen scrolls the menu inside the dark rail. */
+      overflow-y: auto;
       background: var(--foot);
       color: #dfe5e9;
       padding: 22px 14px 14px;

@@ -55,7 +55,8 @@ export function ListingsTable({
               key={key}
               type="button"
               className={NUMERIC.includes(key) ? 'num' : undefined}
-              aria-sort={
+              aria-pressed={sort.key === key}
+              data-sort={
                 sort.key === key ? (sort.direction > 0 ? 'ascending' : 'descending') : undefined
               }
               onClick={() => setSort(nextSort(sort, key))}
