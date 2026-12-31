@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 import { APP_ENV, PORTS, URLS } from './env';
 
 const app = (name: 'tenant' | 'landlord' | 'admin', serve: 'start' | 'preview') => ({
-  command: `npm run build -w @rayza/${name} && npm run ${serve} -w @rayza/${name}`,
+  command: `npm run build -w @rayza/${name} && npm run ${serve} -w @rayza/${name} -- --port ${String(PORTS[name])}`,
   cwd: '..',
   url: URLS[name],
   env: APP_ENV,
