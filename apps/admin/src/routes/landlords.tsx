@@ -10,7 +10,7 @@ import { problemText } from '../lib/problem';
 import { canAddLandlords } from '../lib/roles';
 
 export function Component() {
-  const { items, search, changed, removed } = useLandlordSearch();
+  const { items, search, changed, edited, removed } = useLandlordSearch();
   const role = useRole();
   return (
     <AppShell title={ADMIN_NAV.landlords}>
@@ -27,7 +27,7 @@ export function Component() {
       ) : null}
       {items && !search.error ? (
         <div className="stack">
-          <LandlordTable items={items} onChanged={changed} onRemoved={removed} />
+          <LandlordTable items={items} onChanged={changed} onEdited={edited} onRemoved={removed} />
         </div>
       ) : null}
     </AppShell>

@@ -49,7 +49,10 @@ export function createAdminApi(options: ClientOptions) {
     team: (call?: CallOptions) => http.json(itemsOf(staffSchema), get('/api/admin/team', call)),
     inviteStaff: (body: { fullName: string; email: string; role: StaffRole }) =>
       http.json(staffSchema, post('/api/admin/team', body)),
-    updateStaff: (staffId: string, body: { role?: StaffRole; disabled?: boolean }) =>
+    updateStaff: (
+      staffId: string,
+      body: { role?: StaffRole; disabled?: boolean; fullName?: string; email?: string },
+    ) =>
       http.json(staffSchema, {
         method: 'PATCH',
         path: `/api/admin/team/${id(staffId)}`,
@@ -64,8 +67,20 @@ export function createAdminApi(options: ClientOptions) {
       whatsappNumber?: string;
     }) => http.json(createdLandlordSchema, post('/api/admin/landlords', body)),
     resendLandlordInvite: (userId: string) => http.send(post(`${landlord(userId)}/invite`)),
+    confirmEmail: (token: string) =>
+      http.json(statusReplySchema, post('/api/admin/auth/confirm-email', { token })),
+    forgotPassword: (identifier: string) =>
+      http.json(statusReplySchema, post('/api/admin/auth/forgot-password', { identifier })),
+    resetPassword: (body: { token: string; password: string }) =>
+      http.json(statusReplySchema, post('/api/admin/auth/reset-password', body)),
     logout: () => http.send(post('/api/admin/auth/logout')),
     account: (call?: CallOptions) => http.json(accountSchema, get('/api/admin/me', call)),
+    updateProfile: (body: { fullName: string }) =>
+      http.json(accountSchema, { method: 'PATCH', path: '/api/admin/me', json: body }),
+    changePassword: (body: { currentPassword: string; password: string }) =>
+      http.json(statusReplySchema, post('/api/admin/me/password', body)),
+    changeOwnEmail: (body: { email: string; password: string }) =>
+      http.json(statusReplySchema, post('/api/admin/me/email', body)),
 
     stats: (call?: CallOptions) => http.json(adminStatsSchema, get('/api/admin/stats', call)),
     systemStatus: (call?: CallOptions) =>
@@ -105,6 +120,16 @@ export function createAdminApi(options: ClientOptions) {
         identityCheck: 'video_call' | 'known_account_details' | 'in_person';
       },
     ) => http.send(post(`${landlord(userId)}/change-email`, body)),
+    sendLandlordReset: (userId: string) => http.send(post(`${landlord(userId)}/send-reset`)),
+    editLandlord: (
+      userId: string,
+      body: {
+        fullName?: string;
+        mobile?: string;
+        whatsappNumber?: string | null;
+        reason: string;
+      },
+    ) => http.send({ method: 'PATCH', path: landlord(userId), json: body }),
     suspendLandlord: (userId: string, reason: string) =>
       http.send(post(`${landlord(userId)}/suspend`, { reason })),
     reinstateLandlord: (userId: string) => http.send(post(`${landlord(userId)}/reinstate`)),

@@ -68,7 +68,22 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
     a.auth.resetPassword({ token: TOKEN, password: 'example-password' }),
   'GET /api/me': (a) => a.me.account(),
   'PATCH /api/me': (a) => a.me.updateAccount({ whatsappNumber: null }),
-  'DELETE /api/me': (a) => a.me.deleteAccount(),
+  'DELETE /api/me': (a) => a.me.deleteAccount('example-password'),
+  'POST /api/me/email': (a) =>
+    a.me.changeEmail({ email: 'new@example.com', password: 'example-password' }),
+  'POST /api/auth/confirm-email': (a) => a.auth.confirmEmail(TOKEN),
+  'POST /api/admin/auth/confirm-email': (a) => a.admin.confirmEmail(TOKEN),
+  'POST /api/admin/auth/forgot-password': (a) => a.admin.forgotPassword('admin@example.com'),
+  'POST /api/admin/auth/reset-password': (a) =>
+    a.admin.resetPassword({ token: TOKEN, password: 'example-password' }),
+  'PATCH /api/admin/me': (a) => a.admin.updateProfile({ fullName: 'Ann Admin' }),
+  'POST /api/admin/me/password': (a) =>
+    a.admin.changePassword({ currentPassword: 'old-password', password: 'new-password' }),
+  'POST /api/admin/me/email': (a) =>
+    a.admin.changeOwnEmail({ email: 'new@example.com', password: 'example-password' }),
+  'POST /api/admin/landlords/{id}/send-reset': (a) => a.admin.sendLandlordReset(ID),
+  'PATCH /api/admin/landlords/{id}': (a) =>
+    a.admin.editLandlord(ID, { fullName: 'Lee Land', reason: 'Example reason' }),
   'POST /api/me/password': (a) =>
     a.me.changePassword({ currentPassword: 'old-password', password: 'new-password' }),
   'GET /api/me/properties': (a) => a.me.properties(),

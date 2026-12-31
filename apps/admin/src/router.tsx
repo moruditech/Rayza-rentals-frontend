@@ -12,6 +12,9 @@ export const router = createBrowserRouter([
     children: [
       { path: '/login', lazy: () => import('./routes/login') },
       { path: '/accept-invite', lazy: () => import('./routes/accept-invite') },
+      { path: '/forgot-password', lazy: () => import('./routes/forgot-password') },
+      { path: '/reset-password', lazy: () => import('./routes/reset-password') },
+      { path: '/confirm-email', lazy: () => import('./routes/confirm-email') },
       {
         element: <RequireSession />,
         children: [

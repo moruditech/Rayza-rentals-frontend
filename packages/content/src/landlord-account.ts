@@ -79,7 +79,6 @@ export const ACCOUNT = {
   save: 'Save changes',
   saved: 'Saved.',
   email: 'Email',
-  emailHint: 'To change your email, contact an administrator.',
   data: 'Your data',
   dataText:
     'You can ask us to delete your personal data. We destroy your encryption key, so your data can no longer be read, even in backups. Your listings are removed.',

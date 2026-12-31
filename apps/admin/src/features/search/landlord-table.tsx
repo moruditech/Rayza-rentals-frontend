@@ -1,27 +1,42 @@
 import type { AdminLandlord } from '@rayza/api-client';
-import { ADD_LANDLORD, ADMIN_DIALOG, ADMIN_LANDLORDS, ADMIN_REPORTS } from '@rayza/content';
+import {
+  ADD_LANDLORD,
+  ADMIN_CONTACT,
+  ADMIN_DIALOG,
+  ADMIN_LANDLORDS,
+  ADMIN_REPORTS,
+  LANDLORD_SUPPORT,
+} from '@rayza/content';
 import { Button, Stamp, State } from '@rayza/ui';
 import { useState } from 'react';
 import { adminApi } from '../../lib/api';
 import { localMobile } from '../../lib/mobile';
 import { GridTable } from '../../lib/grid-table';
 import { STAMPS } from '../../lib/stamps';
+import { EmailDialog, type EmailChange } from '../manage/email-dialog';
 import { ConfirmDialog } from '../review/confirm-dialog';
 import { actionProblem, useAction } from '../review/use-action';
 import { useRole } from '../session/use-role';
 import { canAddLandlords } from '../../lib/roles';
+import { hasCode } from '../../lib/problem';
+import { EditLandlordDialog, type LandlordEdit } from './edit-landlord';
 
-const COLUMNS = 'minmax(0,1.2fr) minmax(0,1.5fr) 140px 170px 110px 250px';
+const COLUMNS = 'minmax(0,1.2fr) minmax(0,1.5fr) 140px 170px 110px 330px';
 
 export function LandlordTable({
   items,
   onChanged,
+  onEdited,
   onRemoved,
 }: {
   items: AdminLandlord[];
   onChanged: (userId: string, suspended: boolean) => void;
+  onEdited: (userId: string, patch: Partial<AdminLandlord>) => void;
   onRemoved: (userId: string) => void;
 }) {
+  const [resetting, setResetting] = useState<string | null>(null);
+  const [emailing, setEmailing] = useState<string | null>(null);
+  const [editing, setEditing] = useState<AdminLandlord | null>(null);
   const [suspending, setSuspending] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
 
@@ -54,6 +69,31 @@ export function LandlordTable({
       onChanged(id, false);
     },
     () => ADMIN_LANDLORDS.reinstated,
+  );
+
+  const sendReset = useAction(
+    (id: string) => adminApi.sendLandlordReset(id),
+    () => LANDLORD_SUPPORT.resetSent,
+  );
+  const changeEmail = useAction(
+    async ({ id, change }: { id: string; change: EmailChange }) => {
+      await adminApi.changeEmail(id, change);
+      onEdited(id, { email: change.email });
+    },
+    () => ADMIN_CONTACT.changed,
+    (error) => (hasCode(error, 'CONFLICT') ? ADMIN_CONTACT.taken : actionProblem(error)),
+  );
+  const edit = useAction(
+    async ({ id, body }: { id: string; body: LandlordEdit }) => {
+      await adminApi.editLandlord(id, body);
+      onEdited(id, {
+        ...(body.fullName === undefined ? {} : { fullName: body.fullName }),
+        ...(body.mobile === undefined ? {} : { mobile: body.mobile }),
+        ...(body.whatsappNumber === undefined ? {} : { whatsappNumber: body.whatsappNumber }),
+      });
+    },
+    () => LANDLORD_SUPPORT.saved,
+    (error) => (hasCode(error, 'CONFLICT') ? LANDLORD_SUPPORT.numberTaken : actionProblem(error)),
   );
 
   const role = useRole();
@@ -97,6 +137,15 @@ export function LandlordTable({
         ) : null
       ) : role !== 'super_admin' ? null : (
         <div className="acts">
+          <Button size="xs" onClick={() => setEditing(landlord)}>
+            {LANDLORD_SUPPORT.edit}
+          </Button>
+          <Button size="xs" onClick={() => setEmailing(landlord.userId)}>
+            {LANDLORD_SUPPORT.changeEmail}
+          </Button>
+          <Button size="xs" onClick={() => setResetting(landlord.userId)}>
+            {LANDLORD_SUPPORT.sendReset}
+          </Button>
           {landlord.suspended ? (
             <Button size="xs" onClick={() => reinstate.mutate(landlord.userId)}>
               {ADMIN_LANDLORDS.reinstate}
@@ -114,6 +163,37 @@ export function LandlordTable({
   return (
     <div className="pn">
       <GridTable columns={COLUMNS} heads={ADMIN_LANDLORDS.heads} rows={rows} />
+      {resetting ? (
+        <ConfirmDialog
+          title={LANDLORD_SUPPORT.sendReset}
+          body={LANDLORD_SUPPORT.sendResetBody}
+          ok={LANDLORD_SUPPORT.sendReset}
+          onClose={() => setResetting(null)}
+          onConfirm={() => {
+            sendReset.mutate(resetting);
+            setResetting(null);
+          }}
+        />
+      ) : null}
+      {emailing ? (
+        <EmailDialog
+          onClose={() => setEmailing(null)}
+          onConfirm={(change) => {
+            changeEmail.mutate({ id: emailing, change });
+            setEmailing(null);
+          }}
+        />
+      ) : null}
+      {editing ? (
+        <EditLandlordDialog
+          landlord={editing}
+          onClose={() => setEditing(null)}
+          onConfirm={(body) => {
+            edit.mutate({ id: editing.userId, body });
+            setEditing(null);
+          }}
+        />
+      ) : null}
       {deleting ? (
         <ConfirmDialog
           title={ADD_LANDLORD.removeTitle}

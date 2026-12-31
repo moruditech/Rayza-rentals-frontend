@@ -81,8 +81,10 @@ export function createLandlordApi(options: ClientOptions) {
     account: (call?: CallOptions) => http.json(accountSchema, get('/api/me', call)),
     updateAccount: (body: { fullName?: string; mobile?: string; whatsappNumber?: string | null }) =>
       http.json(accountSchema, { method: 'PATCH', path: '/api/me', json: body }),
-    deleteAccount: () =>
-      http.send({ method: 'DELETE', path: '/api/me', json: { confirm: 'DELETE' } }),
+    deleteAccount: (password: string) =>
+      http.send({ method: 'DELETE', path: '/api/me', json: { confirm: 'DELETE', password } }),
+    changeEmail: (body: { email: string; password: string }) =>
+      http.json(statusReplySchema, { method: 'POST', path: '/api/me/email', json: body }),
     changePassword: (body: { currentPassword: string; password: string }) =>
       http.json(statusReplySchema, { method: 'POST', path: '/api/me/password', json: body }),
 

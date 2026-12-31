@@ -3,6 +3,7 @@ import { Button, TwoStepPanel, useToast } from '@rayza/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DeleteData } from '../../features/account/delete-data';
 import { DetailsForm } from '../../features/account/details-form';
+import { EmailForm } from '../../features/account/email-form';
 import { PasswordForm } from '../../features/account/password-form';
 import { useListings } from '../../features/listings/queries';
 import { useSession, useSignOut } from '../../features/session/queries';
@@ -34,7 +35,7 @@ export function Component() {
               <h2>{ACCOUNT.email}</h2>
               <div>
                 <p>{account.email}</p>
-                <p className="hint">{ACCOUNT.emailHint}</p>
+                <EmailForm />
               </div>
             </section>
             <section className="set">

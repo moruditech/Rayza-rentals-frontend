@@ -16,8 +16,8 @@ export type Page =
 
 /** What each role can open. The API enforces the same rules; this only hides what it would refuse. */
 const PAGES: Record<Exclude<StaffRole, 'super_admin'>, readonly Page[]> = {
-  reviewer: ['/', '/listings', '/verifications', '/reports', '/landlords'],
-  field_agent: ['/', '/verifications', '/landlords'],
+  reviewer: ['/', '/listings', '/verifications', '/reports', '/landlords', '/security'],
+  field_agent: ['/', '/verifications', '/landlords', '/security'],
 };
 
 export function canOpen(role: StaffRole, path: string): boolean {

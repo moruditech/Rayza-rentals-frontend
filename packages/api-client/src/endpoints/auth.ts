@@ -31,6 +31,8 @@ export function createAuthApi(options: ClientOptions) {
       http.json(statusReplySchema, post('/api/auth/login/resend', { challenge })),
     acceptInvite: (body: { token: string; password: string; acceptTerms: true }) =>
       http.send(post('/api/auth/accept-invite', body)),
+    confirmEmail: (token: string) =>
+      http.json(statusReplySchema, post('/api/auth/confirm-email', { token })),
     logout: (call?: CallOptions) => http.send({ ...call, ...post('/api/auth/logout') }),
     forgotPassword: (identifier: string) =>
       http.json(statusReplySchema, post('/api/auth/forgot-password', { identifier })),

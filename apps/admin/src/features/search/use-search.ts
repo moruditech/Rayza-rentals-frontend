@@ -24,8 +24,14 @@ export function useLandlordSearch() {
         current?.map((item) => (item.userId === userId ? { ...item, suspended } : item)) ?? null,
     );
 
+  const edited = (userId: string, patch: Partial<AdminLandlord>) =>
+    setItems(
+      (current) =>
+        current?.map((item) => (item.userId === userId ? { ...item, ...patch } : item)) ?? null,
+    );
+
   const removed = (userId: string) =>
     setItems((current) => current?.filter((item) => item.userId !== userId) ?? null);
 
-  return { items, search, changed, removed };
+  return { items, search, changed, edited, removed };
 }

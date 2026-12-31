@@ -1,5 +1,14 @@
 # API specification changes
 
+## 2026-12-31: accounts
+
+- `DELETE /api/me` now needs `password`.
+- `PATCH /api/admin/team/{id}` also takes `fullName` and `email`.
+- New: `POST /api/me/email`, `POST /api/auth/confirm-email`,
+  `POST /api/admin/auth/{confirm-email,forgot-password,reset-password}`, `PATCH /api/admin/me`,
+  `POST /api/admin/me/{password,email}`, `POST /api/admin/landlords/{id}/send-reset`,
+  `PATCH /api/admin/landlords/{id}`.
+
 ## 2026-12-30: rent receipt check
 
 - New: `GET /api/receipts/{code}` (public, limited to 30 an hour per visitor).

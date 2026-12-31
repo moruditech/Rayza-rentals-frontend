@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ADMIN_SIGN_IN, TWO_STEP } from '@rayza/content';
+import { ADMIN_SIGN_IN, MY_ACCOUNT, TWO_STEP } from '@rayza/content';
 import { Button, Callout, CodeForm, TextField, useToast } from '@rayza/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -107,6 +107,9 @@ export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
       <Button type="submit" variant="primary" block disabled={signIn.isPending}>
         {ADMIN_SIGN_IN.submit}
       </Button>
+      <div className="lk">
+        <a href="/forgot-password">{MY_ACCOUNT.forgot}</a>
+      </div>
     </form>
   );
 }
