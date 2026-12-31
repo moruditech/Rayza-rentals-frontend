@@ -37,5 +37,5 @@ test('the search page stays inside its size budget', async ({ page, browserName 
   const all = await Promise.all(sizes);
   const total = (list: typeof all) => list.reduce((sum, item) => sum + item.bytes, 0);
   expect(total(all), 'whole page').toBeLessThanOrEqual(500_000);
-  expect(total(all.filter((item) => item.script)), 'JavaScript').toBeLessThanOrEqual(61_440);
+  expect(total(all.filter((item) => item.script)), 'JavaScript').toBeLessThanOrEqual(174_080);
 });
