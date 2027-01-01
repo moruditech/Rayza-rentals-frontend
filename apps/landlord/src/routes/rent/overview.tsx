@@ -47,7 +47,9 @@ function Overview() {
               <li key={item.tenantId}>
                 <div>
                   <b>
-                    <Link className="rent-link" to={`/listings/${item.listingId}/rent`}>{item.name}</Link>
+                    <Link className="rent-link" to={`/listings/${item.listingId}/rent`}>
+                      {item.name}
+                    </Link>
                   </b>
                   <span>
                     {item.room} · {RENT.states[item.state]}
