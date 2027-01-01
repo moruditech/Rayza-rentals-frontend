@@ -41,7 +41,7 @@ export function Component() {
             </Button>
           </>
         )}
-        <div className="lk">
+        <div className="lk lk-tap">
           <a href="/login">{EMAIL_CHANGE.signIn}</a>
         </div>
       </form>

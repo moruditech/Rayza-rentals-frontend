@@ -9,12 +9,7 @@
   .stack {
     margin-top: 20px;
   }
-  .lk {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-  }
-  .lk a {
+  .lk-tap a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

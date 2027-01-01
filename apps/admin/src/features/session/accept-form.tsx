@@ -27,7 +27,7 @@ export function AcceptForm({ token }: { token: string }) {
     return (
       <>
         <Callout>{ACCEPT_INVITE.done}</Callout>
-        <div className="lk">
+        <div className="lk lk-tap">
           <a href="/login">{ADMIN_SIGN_IN.submit}</a>
         </div>
       </>

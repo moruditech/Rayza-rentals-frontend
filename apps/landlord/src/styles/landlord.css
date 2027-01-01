@@ -66,12 +66,6 @@
     color: var(--muted);
     font-size: 14px;
   }
-  .lk {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    margin-top: 18px;
-  }
   .pn-ask {
     max-width: 640px;
     padding: 28px 24px;

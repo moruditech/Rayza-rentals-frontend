@@ -61,7 +61,7 @@ export function Component() {
             </Button>
           </>
         )}
-        <div className="lk">
+        <div className="lk lk-tap">
           {hasCode(save.error, 'LINK_INVALID') ? (
             <a href="/forgot-password">{MY_ACCOUNT.forgotTitle}</a>
           ) : (

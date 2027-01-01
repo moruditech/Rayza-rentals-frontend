@@ -107,7 +107,7 @@ export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
       <Button type="submit" variant="primary" block disabled={signIn.isPending}>
         {ADMIN_SIGN_IN.submit}
       </Button>
-      <div className="lk">
+      <div className="lk lk-tap">
         <a href="/forgot-password">{MY_ACCOUNT.forgot}</a>
       </div>
     </form>

@@ -43,7 +43,7 @@ export function Component() {
           {EMAIL_CHANGE.confirm}
         </Button>
       )}
-      <div className="lk">
+      <div className="lk lk-tap">
         <a href="/login">{EMAIL_CHANGE.signIn}</a>
       </div>
     </AuthLayout>
