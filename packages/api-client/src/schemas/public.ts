@@ -91,6 +91,8 @@ export const receiptCheckSchema = z.object({
   tenantInitials: z.string(),
   room: z.string(),
   changedOn: z.iso.date().nullable(),
+  kind: z.enum(['rent', 'deposit']),
+  balanceCents: z.int().nullable(),
 });
 export type ReceiptCheck = z.infer<typeof receiptCheckSchema>;
 

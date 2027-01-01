@@ -114,39 +114,60 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
   'POST /api/me/listings/{id}/coming-soon': (a) => a.me.comingSoon(ID, '2026-02-01'),
   'GET /api/me/waiting-list': (a) => a.me.waitingCounts(),
   'GET /api/me/rent': (a) => a.me.rentSummaries(),
-  'GET /api/me/rent/{listingId}': (a) => a.me.tenancy(ID),
+  'GET /api/me/rent-overview': (a) => a.me.rentOverview(),
+  'GET /api/me/rent/{listingId}': (a) => a.me.tenancies(ID),
   'POST /api/me/rent/{listingId}': (a) =>
     a.me.addTenant(ID, {
-      name: 'Example',
-      mobile: '0000000000',
-      rentCents: 180000,
-      dueDay: 1,
-      moveInDate: '2026-01-01',
-    }),
-  'POST /api/me/rent/{listingId}/payments': (a) =>
-    a.me.addPayment(ID, {
-      month: '2026-01',
-      amountCents: 180000,
-      paidOn: '2026-01-01',
-      method: 'cash',
-    }),
-  'DELETE /api/me/rent/{listingId}': (a) => a.me.movedOut(ID),
-  'PATCH /api/me/rent/{listingId}': (a) =>
-    a.me.editTenant(ID, {
       name: 'Example Tenant',
       mobile: '+27821234567',
       rentCents: 180000,
       dueDay: 1,
       moveInDate: '2026-01-01',
+      openingCents: 0,
+      depositCents: 0,
     }),
-  'PATCH /api/me/rent/{listingId}/payments/{paymentId}': (a) =>
-    a.me.editPayment(ID, ID, {
+  'PATCH /api/me/rent/{listingId}/tenants/{tenantId}': (a) =>
+    a.me.editTenant(ID, ID, {
+      name: 'Example Tenant',
+      mobile: '+27821234567',
+      rentCents: 180000,
+      dueDay: 1,
+      moveInDate: '2026-01-01',
+      openingCents: 0,
+      depositCents: 0,
+    }),
+  'DELETE /api/me/rent/{listingId}/tenants/{tenantId}': (a) => a.me.movedOut(ID, ID),
+  'POST /api/me/rent/{listingId}/tenants/{tenantId}/payments': (a) =>
+    a.me.addPayment(ID, ID, {
+      kind: 'rent',
       month: '2026-01',
       amountCents: 180000,
       paidOn: '2026-01-01',
       method: 'cash',
     }),
-  'DELETE /api/me/rent/{listingId}/payments/{paymentId}': (a) => a.me.deletePayment(ID, ID),
+  'PATCH /api/me/rent/{listingId}/tenants/{tenantId}/payments/{paymentId}': (a) =>
+    a.me.editPayment(ID, ID, ID, {
+      kind: 'rent',
+      month: '2026-01',
+      amountCents: 180000,
+      paidOn: '2026-01-01',
+      method: 'cash',
+    }),
+  'DELETE /api/me/rent/{listingId}/tenants/{tenantId}/payments/{paymentId}': (a) =>
+    a.me.deletePayment(ID, ID, ID),
+  'POST /api/me/rent/{listingId}/tenants/{tenantId}/charges': (a) =>
+    a.me.addCharge(ID, ID, { month: '2026-01', amountCents: 5000, label: 'Water' }),
+  'DELETE /api/me/rent/{listingId}/tenants/{tenantId}/charges/{chargeId}': (a) =>
+    a.me.deleteCharge(ID, ID, ID),
+  'POST /api/me/rent/{listingId}/tenants/{tenantId}/deposit': (a) =>
+    a.me.addDepositOut(ID, ID, {
+      kind: 'refund',
+      amountCents: 5000,
+      date: '2026-01-01',
+      note: '',
+    }),
+  'DELETE /api/me/rent/{listingId}/tenants/{tenantId}/deposit/{entryId}': (a) =>
+    a.me.deleteDepositOut(ID, ID, ID),
   'GET /api/me/verifications': (a) => a.me.verifications(),
   'POST /api/me/verifications': (a) => a.me.submitDocuments([file]),
   'POST /api/me/verifications/visit-request': (a) =>

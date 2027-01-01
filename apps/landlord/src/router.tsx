@@ -32,6 +32,7 @@ export const router = createBrowserRouter([
           { path: '/listings/new', lazy: () => import('./routes/editor/editor') },
           { path: '/listings/:listingId/edit', lazy: () => import('./routes/editor/editor') },
           { path: '/listings/:listingId/rent', lazy: () => import('./routes/rent/rent') },
+          { path: '/rent', lazy: () => import('./routes/rent/overview') },
           { path: '/verification', lazy: () => import('./routes/verification/verification') },
           { path: '/account', lazy: () => import('./routes/account/account') },
         ],

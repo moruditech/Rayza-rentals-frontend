@@ -21,6 +21,10 @@ export interface ReceiptContent {
   code: string;
   /** The public website, without a path. */
   siteUrl: string;
+  /** A deposit receipt shows what it is for instead of a month. */
+  deposit?: boolean;
+  /** Still owed after this payment. Left out for older payments. */
+  balanceCents?: number | null;
 }
 
 const WINANSI: Record<string, number> = {
@@ -252,13 +256,17 @@ export function receiptPdf(receipt: ReceiptContent): Uint8Array<ArrayBuffer> {
     [RECEIPT.tenant, receipt.tenant],
     [RECEIPT.landlord, receipt.landlord],
     [RECEIPT.room, receipt.room],
-    [RECEIPT.month, receipt.month],
+    receipt.deposit ? [RECEIPT.for, RECEIPT.deposit] : [RECEIPT.month, receipt.month],
     [RECEIPT.date, receipt.date],
     [RECEIPT.method, receipt.method],
-  ] as const;
+    ...(typeof receipt.balanceCents === 'number'
+      ? [[RECEIPT.balance, receiptMoney(receipt.balanceCents)]]
+      : []),
+  ] as Array<[string, string]>;
   const wrapped = rows.map(([label, value]) => [label, wrap(value, 36).slice(0, 2)] as const);
   // Tighter when a value needs a second line, so the rows stay above the check box.
-  const gap = wrapped.some(([, lines]) => lines.length > 1) ? 13 : 18;
+  const twoLines = wrapped.some(([, lines]) => lines.length > 1);
+  const gap = rows.length > 6 ? (twoLines ? 10 : 13) : twoLines ? 13 : 18;
   let y = 196;
   for (const [label, lines] of wrapped) {
     content.push(text('F1', 9.5, 28, y, label, MUTED));
@@ -287,16 +295,33 @@ export function receiptPdf(receipt: ReceiptContent): Uint8Array<ArrayBuffer> {
   );
   const stream = content.join('\n');
 
+  return pdfDocument([stream], WIDTH, HEIGHT);
+}
+
+/** One line of text for a page, measured from the bottom left. */
+export const pdfText = (font: 'F1' | 'F2', size: number, x: number, y: number, value: string) =>
+  `BT ${INK} rg /${font} ${size} Tf 0 Tc ${x} ${y} Td (${literal(value)}) Tj ET`;
+
+/** A PDF of one or more drawn pages, using the built-in fonts. */
+export function pdfDocument(
+  pages: string[],
+  width: number,
+  height: number,
+): Uint8Array<ArrayBuffer> {
   const font = (name: string) =>
     `<< /Type /Font /Subtype /Type1 /BaseFont /${name} /Encoding /WinAnsiEncoding >>`;
+  // Objects 1 and 2 are the catalogue and page list, 3 to 5 the fonts, then a pair per page.
+  const kids = pages.map((_page, index) => `${6 + index * 2} 0 R`);
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${WIDTH} ${HEIGHT}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> >>`,
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${pages.length} >>`,
     font('Helvetica'),
     font('Helvetica-Bold'),
     font('Courier-Bold'),
+    ...pages.flatMap((stream, index) => [
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Contents ${7 + index * 2} 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>`,
+      `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    ]),
   ];
 
   let pdf = '%PDF-1.4\n';

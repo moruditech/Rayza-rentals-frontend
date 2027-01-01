@@ -125,7 +125,31 @@ const rentSummary = {
   dueDate: date,
   balanceCents: z.int(),
 };
-export const rentSummarySchema = z.object(rentSummary);
+export const paymentKindSchema = z.enum(['rent', 'deposit']);
+export const depositOutKindSchema = z.enum(['deduction', 'refund']);
+export const rentSummarySchema = z.object({
+  ...rentSummary,
+  tenantId: z.string(),
+  name: z.string(),
+});
+export const rentOverviewSchema = z.object({
+  month: z.string(),
+  expectedCents: z.int(),
+  receivedCents: z.int(),
+  owedCents: z.int(),
+  items: z.array(
+    z.object({
+      listingId: z.string(),
+      tenantId: z.string(),
+      name: z.string(),
+      room: z.string(),
+      state: rentStateSchema,
+      expectedCents: z.int(),
+      receivedCents: z.int(),
+      owedCents: z.int(),
+    }),
+  ),
+});
 export const waitingCountsSchema = z.object({ items: z.array(waitingCountSchema) });
 export const rentSummariesSchema = z.object({ items: z.array(rentSummarySchema) });
 
@@ -140,6 +164,8 @@ export const paymentSchema = z.object({
   amountCents: z.int(),
   paidOn: date,
   method: paymentMethodSchema,
+  kind: paymentKindSchema,
+  balanceCents: z.int().nullable(),
 });
 
 export const tenancySchema = z.object({
@@ -149,9 +175,37 @@ export const tenancySchema = z.object({
   rentCents: z.int(),
   dueDay: z.int(),
   moveInDate: date,
+  tenantId: z.string(),
+  openingCents: z.int(),
+  depositCents: z.int(),
+  depositPaidCents: z.int(),
+  depositHeldCents: z.int(),
+  creditCents: z.int(),
+  owedCents: z.int(),
+  statement: z.array(
+    z.object({
+      month: z.string().nullable(),
+      rentCents: z.int(),
+      chargesCents: z.int(),
+      paidCents: z.int(),
+      owingCents: z.int(),
+    }),
+  ),
+  charges: z.array(
+    z.object({ id: z.string(), month: z.string(), amountCents: z.int(), label: z.string() }),
+  ),
+  depositOut: z.array(
+    z.object({
+      id: z.string(),
+      kind: depositOutKindSchema,
+      amountCents: z.int(),
+      date,
+      note: z.string(),
+    }),
+  ),
   payments: z.array(paymentSchema),
 });
-export const tenancyReplySchema = z.object({ tenancy: tenancySchema.nullable() });
+export const tenancyReplySchema = z.object({ tenancies: z.array(tenancySchema) });
 
 export type WaitingCount = z.infer<typeof waitingCountSchema>;
 export type RentState = z.infer<typeof rentStateSchema>;
@@ -159,6 +213,9 @@ export type PaymentMethod = z.infer<typeof paymentMethodSchema>;
 export type RentSummary = z.infer<typeof rentSummarySchema>;
 export type Payment = z.infer<typeof paymentSchema>;
 export type Tenancy = z.infer<typeof tenancySchema>;
+export type RentOverview = z.infer<typeof rentOverviewSchema>;
+export type PaymentKind = z.infer<typeof paymentKindSchema>;
+export type DepositOutKind = z.infer<typeof depositOutKindSchema>;
 export type Account = z.infer<typeof accountSchema>;
 export type LoginReply = z.infer<typeof loginReplySchema>;
 export type Property = z.infer<typeof propertySchema>;

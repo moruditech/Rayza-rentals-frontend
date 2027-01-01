@@ -132,6 +132,8 @@ export const listing = {
 
 export const rentSummary = {
   listingId: ID,
+  tenantId: ID,
+  name: 'Example Tenant',
   state: 'due',
   month: '2026-02',
   dueDate: '2026-02-01',
@@ -145,6 +147,19 @@ export const tenancy = {
   rentCents: 180000,
   dueDay: 1,
   moveInDate: '2026-01-01',
+  openingCents: 0,
+  depositCents: 180000,
+  depositPaidCents: 180000,
+  depositHeldCents: 130000,
+  creditCents: 0,
+  owedCents: 180000,
+  statement: [
+    { month: '2026-02', rentCents: 180000, chargesCents: 5000, paidCents: 0, owingCents: 185000 },
+  ],
+  charges: [{ id: '1', month: '2026-02', amountCents: 5000, label: 'Water' }],
+  depositOut: [
+    { id: '2', kind: 'deduction', amountCents: 50000, date: '2026-01-15', note: 'Window' },
+  ],
   payments: [
     {
       id: '1',
@@ -157,6 +172,27 @@ export const tenancy = {
       amountCents: 180000,
       paidOn: '2026-01-01',
       method: 'cash',
+      kind: 'rent',
+      balanceCents: 0,
+    },
+  ],
+};
+
+export const rentOverview = {
+  month: '2026-02',
+  expectedCents: 180000,
+  receivedCents: 0,
+  owedCents: 180000,
+  items: [
+    {
+      listingId: ID,
+      tenantId: ID,
+      name: 'Example Tenant',
+      room: 'Single room in Klarinet',
+      state: 'due',
+      expectedCents: 180000,
+      receivedCents: 0,
+      owedCents: 180000,
     },
   ],
 };
@@ -320,4 +356,6 @@ export const receiptCheck = {
   tenantInitials: 'E. T.',
   room: 'Single room in Klarinet',
   changedOn: null,
+  kind: 'rent',
+  balanceCents: 0,
 };

@@ -12,6 +12,10 @@ export function toCents(value: string): number | null {
 }
 
 const amount = z.string().refine((v) => toCents(v) !== null, RENT.errors.amount);
+/** Empty means none. */
+const optionalAmount = z
+  .string()
+  .refine((v) => v.trim() === '' || v.trim() === '0' || toCents(v) !== null, RENT.errors.amount);
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, RENT.errors.date);
 
 export const tenantSchema = z.object({
@@ -20,6 +24,8 @@ export const tenantSchema = z.object({
   rent: amount,
   dueDay: z.string().refine((v) => /^\d{1,2}$/.test(v) && +v >= 1 && +v <= 31, RENT.errors.dueDay),
   moveInDate: date,
+  opening: optionalAmount,
+  deposit: optionalAmount,
 });
 export type TenantValues = z.infer<typeof tenantSchema>;
 

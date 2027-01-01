@@ -1,6 +1,7 @@
 import { RENT } from '@rayza/content';
-import { Icon, Panel } from '@rayza/ui';
+import { Button, Icon, Panel } from '@rayza/ui';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useRooms } from '../../features/listings/queries';
 import { TenancyView } from '../../features/rent/tenancy-view';
@@ -14,18 +15,22 @@ function Rent({ listingId }: { listingId: string }) {
   const { data: account } = useSession();
   const { rooms, ready, error, retry } = useRooms();
   const room = rooms.find((item) => item.listing.id === listingId);
-  const tenancy = useQuery({
+  const [adding, setAdding] = useState(false);
+  const records = useQuery({
     queryKey: ['tenancy', listingId],
-    queryFn: ({ signal }) => landlordApi.tenancy(listingId, { signal }),
+    queryFn: ({ signal }) => landlordApi.tenancies(listingId, { signal }),
     enabled: room !== undefined,
   });
 
   if (error) return <Problem error={error} onRetry={retry} />;
   if (!ready || !account) return null;
   if (!room) return <p>{RENT.notFound}</p>;
-  if (tenancy.error)
-    return <Problem error={tenancy.error} onRetry={() => void tenancy.refetch()} />;
-  if (!tenancy.data) return null;
+  if (records.error)
+    return <Problem error={records.error} onRetry={() => void records.refetch()} />;
+  if (!records.data) return null;
+
+  const { tenancies } = records.data;
+  const rented = room.listing.status === 'rented';
 
   return (
     <div className="rent-page">
@@ -33,16 +38,31 @@ function Rent({ listingId }: { listingId: string }) {
         <Icon name="back" size={18} /> {RENT.back}
       </Link>
       <p className="rent-room">{room.title}</p>
-      {tenancy.data.tenancy ? (
-        <TenancyView tenancy={tenancy.data.tenancy} landlord={account.fullName} />
-      ) : room.listing.status === 'rented' ? (
+      {tenancies.map((tenancy) => (
+        <TenancyView
+          key={tenancy.tenantId}
+          tenancy={tenancy}
+          landlord={account.fullName}
+          room={room.title}
+        />
+      ))}
+      {!rented ? (
+        tenancies.length === 0 ? (
+          <p>{RENT.notRented}</p>
+        ) : null
+      ) : tenancies.length === 0 || adding ? (
         <Panel title={RENT.addTenant}>
           <div className="rent-b">
-            <TenantForm listingId={listingId} rentCents={room.listing.rentCents} />
+            <TenantForm
+              key={tenancies.length}
+              listingId={listingId}
+              rentCents={room.listing.rentCents}
+              onDone={() => setAdding(false)}
+            />
           </div>
         </Panel>
       ) : (
-        <p>{RENT.notRented}</p>
+        <Button onClick={() => setAdding(true)}>{RENT.addAnother}</Button>
       )}
     </div>
   );

@@ -1,28 +1,32 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import type { Payment, Tenancy } from '@rayza/api-client';
+import type { Payment, PaymentKind, Tenancy } from '@rayza/api-client';
 import { RENT } from '@rayza/content';
-import { Button, Modal, MoneyField, SelectField, TextField, useToast } from '@rayza/ui';
+import { Button, Modal, MoneyField, SelectField, TextField } from '@rayza/ui';
 import { sastDate } from '@rayza/utils';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { landlordApi } from '../../lib/api';
-import { problemText } from '../../lib/problem';
 import { paymentSchema, toCents, type PaymentValues } from './schemas';
+import { useRentChange } from './use-rent-change';
 
 export function PaymentDialog({
   tenancy,
   payment,
+  kind: wanted = 'rent',
   onClose,
 }: {
   tenancy: Tenancy;
   /** Set when correcting a recorded payment. */
   payment?: Payment;
+  /** For a new payment. */
+  kind?: PaymentKind;
   onClose: () => void;
 }) {
-  const client = useQueryClient();
-  const toast = useToast();
-  const owedThisMonth = tenancy.state === 'late' ? tenancy.rentCents : tenancy.balanceCents;
+  const kind = payment?.kind ?? wanted;
+  const owed =
+    kind === 'deposit'
+      ? Math.max(0, tenancy.depositCents - tenancy.depositPaidCents)
+      : tenancy.balanceCents;
   const [deleting, setDeleting] = useState(false);
   const {
     register,
@@ -31,41 +35,38 @@ export function PaymentDialog({
   } = useForm({
     resolver: zodResolver(paymentSchema),
     defaultValues: {
-      month: payment?.month ?? tenancy.month,
-      amount: String((payment?.amountCents ?? (owedThisMonth || tenancy.rentCents)) / 100),
+      month: payment?.month ?? (kind === 'deposit' ? sastDate().slice(0, 7) : tenancy.month),
+      amount: String((payment?.amountCents ?? (owed || tenancy.rentCents)) / 100),
       paidOn: payment?.paidOn ?? sastDate(),
       method: payment?.method ?? ('cash' as const),
     },
   });
 
-  const done = (reply: { tenancy: Tenancy | null }, message: string) => {
-    client.setQueryData(['tenancy', tenancy.listingId], reply);
-    client.invalidateQueries({ queryKey: ['rent'] });
-    toast(message);
-    onClose();
-  };
-
-  const save = useMutation({
-    mutationFn: (values: PaymentValues) => {
+  const save = useRentChange(
+    tenancy.listingId,
+    (values: PaymentValues) => {
       const body = {
-        month: values.month,
+        kind,
+        // A deposit is not for a month. The day it was paid stands in for one.
+        month: kind === 'deposit' ? values.paidOn.slice(0, 7) : values.month,
         amountCents: toCents(values.amount) ?? 0,
         paidOn: values.paidOn,
         method: values.method,
       };
       return payment
-        ? landlordApi.editPayment(tenancy.listingId, payment.id, body)
-        : landlordApi.addPayment(tenancy.listingId, body);
+        ? landlordApi.editPayment(tenancy.listingId, tenancy.tenantId, payment.id, body)
+        : landlordApi.addPayment(tenancy.listingId, tenancy.tenantId, body);
     },
-    onSuccess: (reply) => done(reply, payment ? RENT.paymentUpdated : RENT.paymentSaved),
-    onError: (error) => toast(problemText(error), 'bad'),
-  });
+    payment ? RENT.paymentUpdated : RENT.paymentSaved,
+    onClose,
+  );
 
-  const remove = useMutation({
-    mutationFn: (id: string) => landlordApi.deletePayment(tenancy.listingId, id),
-    onSuccess: (reply) => done(reply, RENT.paymentDeleted),
-    onError: (error) => toast(problemText(error), 'bad'),
-  });
+  const remove = useRentChange(
+    tenancy.listingId,
+    (id: string) => landlordApi.deletePayment(tenancy.listingId, tenancy.tenantId, id),
+    RENT.paymentDeleted,
+    onClose,
+  );
 
   if (payment && deleting) {
     return (
@@ -85,14 +86,19 @@ export function PaymentDialog({
   }
 
   return (
-    <Modal title={payment ? RENT.editPayment : RENT.record} onClose={onClose}>
+    <Modal
+      title={payment ? RENT.editPayment : kind === 'deposit' ? RENT.depositPayment : RENT.record}
+      onClose={onClose}
+    >
       <form noValidate onSubmit={handleSubmit((values) => save.mutate(values))}>
-        <TextField
-          label={RENT.month}
-          type="month"
-          error={errors.month?.message}
-          {...register('month')}
-        />
+        {kind === 'rent' ? (
+          <TextField
+            label={RENT.month}
+            type="month"
+            error={errors.month?.message}
+            {...register('month')}
+          />
+        ) : null}
         <MoneyField label={RENT.amount} error={errors.amount?.message} {...register('amount')} />
         <TextField
           label={RENT.paidOn}

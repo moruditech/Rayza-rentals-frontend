@@ -1,6 +1,7 @@
 import type { Tenancy } from '@rayza/api-client';
 import { describe, expect, it } from 'vitest';
 import { amountInWords, receiptMoney, receiptPdf, wrap } from './receipt-pdf';
+import { statementPdf } from './statement-pdf';
 import { reminderUrl } from './reminder';
 import { toCents } from './schemas';
 
@@ -37,6 +38,30 @@ describe('rent tracker', () => {
     expect(pdf.slice(start, start + 4)).toBe('xref');
     const first = Number(/65535 f \n(\d{10})/.exec(pdf)?.[1]);
     expect(pdf.slice(first, first + 7)).toBe('1 0 obj');
+  });
+
+  it('continues a long statement on another page', () => {
+    const tenancy = {
+      name: 'Sipho',
+      statement: Array.from({ length: 60 }, () => ({
+        month: '2026-01',
+        rentCents: 180_000,
+        chargesCents: 0,
+        paidCents: 0,
+        owingCents: 180_000,
+      })),
+      charges: [],
+      payments: [],
+      depositOut: [],
+      depositCents: 0,
+      owedCents: 10_800_000,
+    } as unknown as Tenancy;
+    const pdf = Array.from(statementPdf(tenancy, 'Room', 'Thandi', '2027-01-01'), (byte) =>
+      String.fromCharCode(byte),
+    ).join('');
+    expect(pdf).toContain('/Count 2');
+    const start = Number(/startxref\n(\d+)/.exec(pdf)?.[1]);
+    expect(pdf.slice(start, start + 4)).toBe('xref');
   });
 
   it('writes the amount in words', () => {

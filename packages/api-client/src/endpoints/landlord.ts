@@ -21,6 +21,7 @@ import {
   propertySchema,
   propertyUpdateSchema,
   rentSummarySchema,
+  rentOverviewSchema,
   tenancyReplySchema,
   waitingCountSchema,
   type PaymentMethod,
@@ -60,6 +61,8 @@ export interface TenantInput {
   rentCents: number;
   dueDay: number;
   moveInDate: string;
+  openingCents?: number;
+  depositCents?: number;
 }
 
 export interface PaymentInput {
@@ -67,6 +70,20 @@ export interface PaymentInput {
   amountCents: number;
   paidOn: string;
   method: PaymentMethod;
+  kind?: 'rent' | 'deposit';
+}
+
+export interface ChargeInput {
+  month: string;
+  amountCents: number;
+  label: string;
+}
+
+export interface DepositOutInput {
+  kind: 'deduction' | 'refund';
+  amountCents: number;
+  date: string;
+  note: string;
 }
 
 export function createLandlordApi(options: ClientOptions) {
@@ -74,6 +91,7 @@ export function createLandlordApi(options: ClientOptions) {
   const property = (id: string) => `/api/me/properties/${segment(id)}`;
   const listing = (id: string) => `/api/me/listings/${segment(id)}`;
   const rent = (id: string) => `/api/me/rent/${segment(id)}`;
+  const tenant = (id: string, tenantId: string) => `${rent(id)}/tenants/${segment(tenantId)}`;
   const get = (path: string, call?: CallOptions) => ({ ...call, method: 'GET' as const, path });
 
   return {
@@ -141,25 +159,55 @@ export function createLandlordApi(options: ClientOptions) {
 
     rentSummaries: (call?: CallOptions) =>
       http.json(itemsOf(rentSummarySchema), get('/api/me/rent', call)),
-    tenancy: (id: string, call?: CallOptions) => http.json(tenancyReplySchema, get(rent(id), call)),
+    rentOverview: (call?: CallOptions) =>
+      http.json(rentOverviewSchema, get('/api/me/rent-overview', call)),
+    tenancies: (id: string, call?: CallOptions) =>
+      http.json(tenancyReplySchema, get(rent(id), call)),
     addTenant: (id: string, body: TenantInput) =>
       http.json(tenancyReplySchema, { method: 'POST', path: rent(id), json: body }),
-    addPayment: (id: string, body: PaymentInput) =>
-      http.json(tenancyReplySchema, { method: 'POST', path: `${rent(id)}/payments`, json: body }),
-    editTenant: (id: string, body: TenantInput) =>
-      http.json(tenancyReplySchema, { method: 'PATCH', path: rent(id), json: body }),
-    editPayment: (id: string, paymentId: string, body: PaymentInput) =>
+    editTenant: (id: string, tenantId: string, body: TenantInput) =>
+      http.json(tenancyReplySchema, { method: 'PATCH', path: tenant(id, tenantId), json: body }),
+    movedOut: (id: string, tenantId: string) =>
+      http.send({ method: 'DELETE', path: tenant(id, tenantId) }),
+    addPayment: (id: string, tenantId: string, body: PaymentInput) =>
       http.json(tenancyReplySchema, {
-        method: 'PATCH',
-        path: `${rent(id)}/payments/${encodeURIComponent(paymentId)}`,
+        method: 'POST',
+        path: `${tenant(id, tenantId)}/payments`,
         json: body,
       }),
-    deletePayment: (id: string, paymentId: string) =>
+    editPayment: (id: string, tenantId: string, paymentId: string, body: PaymentInput) =>
+      http.json(tenancyReplySchema, {
+        method: 'PATCH',
+        path: `${tenant(id, tenantId)}/payments/${segment(paymentId)}`,
+        json: body,
+      }),
+    deletePayment: (id: string, tenantId: string, paymentId: string) =>
       http.json(tenancyReplySchema, {
         method: 'DELETE',
-        path: `${rent(id)}/payments/${encodeURIComponent(paymentId)}`,
+        path: `${tenant(id, tenantId)}/payments/${segment(paymentId)}`,
       }),
-    movedOut: (id: string) => http.send({ method: 'DELETE', path: rent(id) }),
+    addCharge: (id: string, tenantId: string, body: ChargeInput) =>
+      http.json(tenancyReplySchema, {
+        method: 'POST',
+        path: `${tenant(id, tenantId)}/charges`,
+        json: body,
+      }),
+    deleteCharge: (id: string, tenantId: string, chargeId: string) =>
+      http.json(tenancyReplySchema, {
+        method: 'DELETE',
+        path: `${tenant(id, tenantId)}/charges/${segment(chargeId)}`,
+      }),
+    addDepositOut: (id: string, tenantId: string, body: DepositOutInput) =>
+      http.json(tenancyReplySchema, {
+        method: 'POST',
+        path: `${tenant(id, tenantId)}/deposit`,
+        json: body,
+      }),
+    deleteDepositOut: (id: string, tenantId: string, entryId: string) =>
+      http.json(tenancyReplySchema, {
+        method: 'DELETE',
+        path: `${tenant(id, tenantId)}/deposit/${segment(entryId)}`,
+      }),
 
     stats: (days?: number, call?: CallOptions) =>
       http.json(listingStatsSchema, { ...get('/api/me/stats', call), query: { days } }),

@@ -1,5 +1,12 @@
 # API specification changes
 
+## 2026-12-31: rent
+
+- A room can have several tenants. `GET /api/me/rent/{listingId}` returns `tenancies`.
+- Tenant routes moved to `/api/me/rent/{listingId}/tenants/{tenantId}`.
+- New: opening balance, deposit, charges, statement, `GET /api/me/rent-overview`.
+- Payments and receipt checks add `kind` and `balanceCents`.
+
 ## 2026-12-31: accounts
 
 - `DELETE /api/me` now needs `password`.

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ROOMS } from '@rayza/content';
+import type { RentSummary } from '@rayza/api-client';
+import { RENT, ROOMS } from '@rayza/content';
 import { useToast } from '@rayza/ui';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router';
@@ -125,6 +126,16 @@ export function useRoomAction() {
     run: (id: string, action: RoomAction) => {
       if (action === 'edit') void navigate(`/listings/${id}/edit`);
       else if (action === 'rent') void navigate(`/listings/${id}/rent`);
+      // A room with a tenant can only be relisted after they have moved out.
+      else if (
+        action === 'relist' &&
+        client
+          .getQueryData<{ items: RentSummary[] }>(['rent'])
+          ?.items.some((item) => item.listingId === id)
+      ) {
+        toast(RENT.moveOutFirst, 'bad');
+        void navigate(`/listings/${id}/rent`);
+      }
       // Coming soon has its own dialog.
       else if (action !== 'comingSoon') mutation.mutate({ id, action });
     },

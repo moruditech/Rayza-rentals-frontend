@@ -31,6 +31,11 @@ export interface Room {
   rent: RentState | null;
 }
 
+/** With several tenants, the room shows the one most in need of attention. */
+const RENT_ORDER: RentState[] = ['late', 'part_paid', 'due', 'paid'];
+const worstRent = (items: RentSummary[]): RentState | null =>
+  RENT_ORDER.find((state) => items.some((item) => item.state === state)) ?? null;
+
 /** "Coming soon: 1 February 2027 · 3 waiting · Rent: Late", or nothing. */
 export function roomNote({ listing, waiting, rent }: Room, today = sastDate()): string {
   const soon = listing.freeFrom && listing.freeFrom >= today ? listing.freeFrom : null;
@@ -73,7 +78,7 @@ export function buildRooms(
       contacts: counted?.totalContacts ?? 0,
       daysLeft: listing.status === 'active' ? daysLeft(listing.expiresAt, now) : null,
       waiting: waiting.find((item) => item.listingId === listing.id)?.count ?? 0,
-      rent: rent.find((item) => item.listingId === listing.id)?.state ?? null,
+      rent: worstRent(rent.filter((item) => item.listingId === listing.id)),
     };
   });
 }
@@ -121,7 +126,15 @@ export function nextSort(current: Sort, key: SortKey): Sort {
 }
 
 export type RoomAction =
-  'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist' | 'comingSoon' | 'rent';
+  | 'edit'
+  | 'delete'
+  | 'pause'
+  | 'resume'
+  | 'rented'
+  | 'renew'
+  | 'relist'
+  | 'comingSoon'
+  | 'rent';
 export interface ActionButton {
   action: RoomAction;
   label: string;

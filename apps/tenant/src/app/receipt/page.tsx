@@ -44,9 +44,12 @@ function Result({ receipt }: { receipt: ReceiptCheck }) {
     [RECEIPT.tenant, receipt.tenantInitials],
     [RECEIPT.landlord, receipt.landlord],
     [RECEIPT.room, receipt.room],
-    [RECEIPT.month, monthText(receipt.month)],
+    receipt.kind === 'deposit'
+      ? [RECEIPT.for, RECEIPT.deposit]
+      : [RECEIPT.month, monthText(receipt.month)],
     [RECEIPT.date, dayText(receipt.paidOn)],
     [RECEIPT.method, RENT.methods[receipt.method]],
+    ...(receipt.balanceCents === null ? [] : [[RECEIPT.balance, money(receipt.balanceCents)]]),
   ];
   const cancelled = receipt.status === 'cancelled';
   return (
