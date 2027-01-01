@@ -7,7 +7,7 @@ import {
   ADMIN_REPORTS,
   LANDLORD_SUPPORT,
 } from '@rayza/content';
-import { Button, Stamp, State } from '@rayza/ui';
+import { Button, Stamp, State, TextField } from '@rayza/ui';
 import { useState } from 'react';
 import { adminApi } from '../../lib/api';
 import { localMobile } from '../../lib/mobile';
@@ -20,6 +20,7 @@ import { useRole } from '../session/use-role';
 import { canAddLandlords } from '../../lib/roles';
 import { hasCode } from '../../lib/problem';
 import { EditLandlordDialog, type LandlordEdit } from './edit-landlord';
+import { RoomsDialog } from './rooms-dialog';
 
 const COLUMNS = 'minmax(0,1.2fr) minmax(0,1.5fr) 140px 170px 110px 330px';
 
@@ -39,6 +40,9 @@ export function LandlordTable({
   const [editing, setEditing] = useState<AdminLandlord | null>(null);
   const [suspending, setSuspending] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [closing, setClosing] = useState<string | null>(null);
+  const [typed, setTyped] = useState('');
+  const [roomsOf, setRoomsOf] = useState<string | null>(null);
 
   const remove = useAction(
     async (id: string) => {
@@ -54,6 +58,14 @@ export function LandlordTable({
       error instanceof Error && error.message === ADD_LANDLORD.alreadyConfirmed
         ? error.message
         : actionProblem(error),
+  );
+
+  const destroy = useAction(
+    async (id: string) => {
+      await adminApi.deleteLandlord(id);
+      onRemoved(id);
+    },
+    () => ADMIN_LANDLORDS.removed,
   );
 
   const suspend = useAction(
@@ -135,8 +147,17 @@ export function LandlordTable({
             ) : null}
           </div>
         ) : null
+      ) : role === 'reviewer' ? (
+        <div className="acts">
+          <Button size="xs" onClick={() => setRoomsOf(landlord.userId)}>
+            {ADMIN_LANDLORDS.rooms}
+          </Button>
+        </div>
       ) : role !== 'super_admin' ? null : (
         <div className="acts">
+          <Button size="xs" onClick={() => setRoomsOf(landlord.userId)}>
+            {ADMIN_LANDLORDS.rooms}
+          </Button>
           <Button size="xs" onClick={() => setEditing(landlord)}>
             {LANDLORD_SUPPORT.edit}
           </Button>
@@ -155,6 +176,16 @@ export function LandlordTable({
               {ADMIN_LANDLORDS.suspend}
             </Button>
           )}
+          <Button
+            size="xs"
+            variant="danger"
+            onClick={() => {
+              setTyped('');
+              setClosing(landlord.userId);
+            }}
+          >
+            {ADMIN_LANDLORDS.remove}
+          </Button>
         </div>
       ),
     ],
@@ -205,6 +236,28 @@ export function LandlordTable({
             setDeleting(null);
           }}
         />
+      ) : null}
+      {roomsOf ? <RoomsDialog userId={roomsOf} onClose={() => setRoomsOf(null)} /> : null}
+      {closing ? (
+        <ConfirmDialog
+          title={ADMIN_LANDLORDS.remove}
+          body={ADMIN_LANDLORDS.removeBody}
+          ok={ADMIN_LANDLORDS.remove}
+          check={() => typed.trim() === ADMIN_LANDLORDS.removeWord}
+          onClose={() => setClosing(null)}
+          onConfirm={() => {
+            destroy.mutate(closing);
+            setClosing(null);
+          }}
+        >
+          <TextField
+            label={ADMIN_LANDLORDS.removeType}
+            autoComplete="off"
+            autoCapitalize="characters"
+            value={typed}
+            onChange={(event) => setTyped(event.target.value)}
+          />
+        </ConfirmDialog>
       ) : null}
       {suspending ? (
         <ConfirmDialog

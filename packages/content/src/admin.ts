@@ -236,6 +236,24 @@ export const ADMIN_LANDLORDS = {
   suspended: 'Suspended. Their listings are hidden.',
   reinstated: 'Reinstated. Their listings are restored.',
   suspendBody: 'All of their live listings are hidden.',
+  rooms: 'Rooms',
+  noRooms: 'No rooms.',
+  close: 'Close',
+  lift: 'Lift suspension',
+  lifted: 'Sent back to review.',
+  remove: 'Delete account',
+  removeBody:
+    'This deletes their rooms, photos, documents and rent records for good. It cannot be undone.',
+  removeType: 'Type DELETE to confirm',
+  removeWord: 'DELETE',
+  removed: 'Account deleted.',
+  exportTitle: 'Export a person’s data',
+  exportEmail: 'Email',
+  exportMobile: 'Mobile (optional)',
+  exportAction: 'Download',
+  exportBadEmail: 'Enter a full email address.',
+  exportBadMobile: 'Enter a full mobile number.',
+  exported: 'Downloaded.',
 } as const;
 
 export const ADMIN_LOCATIONS = {

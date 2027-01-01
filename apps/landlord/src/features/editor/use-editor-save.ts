@@ -114,6 +114,8 @@ export function useEditorSave(
         if (before === 'draft' || before === 'rejected') {
           draft.current.listing = await landlordApi.listingAction(saved.id, 'submit');
           toast(EDITOR.submitted);
+        } else if (before === 'rented') {
+          toast(EDITOR.savedRented);
         } else if (saved.changesPending) {
           toast(EDITOR.sentBack);
         } else {

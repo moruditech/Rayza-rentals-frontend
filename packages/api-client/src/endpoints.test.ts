@@ -111,6 +111,7 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
     a.pub.joinWaitingList('example-room', 'tenant@example.com'),
   'GET /api/receipts/{code}': (a) => a.pub.receipt('K7QM4XRD92TF'),
   'POST /api/waiting-list/unsubscribe': (a) => a.pub.leaveWaitingList(TOKEN),
+  'POST /api/me/listings/{id}/copy': (a) => a.me.copyListing(ID),
   'POST /api/me/listings/{id}/coming-soon': (a) => a.me.comingSoon(ID, '2026-02-01'),
   'GET /api/me/waiting-list': (a) => a.me.waitingCounts(),
   'GET /api/me/rent': (a) => a.me.rentSummaries(),
@@ -216,6 +217,8 @@ const cases: Record<string, (api: Apis) => Promise<unknown>> = {
       entityId: ID,
     }),
   'GET /api/admin/listings/queue': (a) => a.admin.listingQueue(),
+  'POST /api/admin/listings/{id}/lift-suspension': (a) => a.admin.liftSuspension(ID),
+  'POST /api/admin/data-export': (a) => a.admin.exportData({ email: 'person@example.com' }),
   'POST /api/admin/listings/{id}/decision': (a) =>
     a.admin.decideListing(ID, { decision: 'approve', seenUpdatedAt: '2026-01-15T08:00:00.000Z' }),
   'POST /api/admin/listings/{id}/number-confirmed': (a) =>

@@ -56,6 +56,8 @@ export function Editor({
     { label: EDITOR.checks.documents, ok: tier !== 'registered' || hasDocuments },
   ];
   const ready = checks.every((check) => check.ok) && hasPlace(values);
+  // A rented room is not submitted. It is reviewed, if needed, when relisted.
+  const rented = listing?.status === 'rented';
   const preview = <Preview values={values} area={area} cover={cover} tier={tier} />;
 
   // A mistake on this step keeps you on it.
@@ -132,21 +134,23 @@ export function Editor({
               <Button disabled={step === 1} onClick={() => void go(step - 1)}>
                 {EDITOR.backStep}
               </Button>
-              <button
-                type="button"
-                className="lnk"
-                disabled={saver.busy}
-                onClick={() => void handleSubmit((valid) => saver.save(valid))()}
-              >
-                {EDITOR.saveDraft}
-              </button>
+              {rented ? null : (
+                <button
+                  type="button"
+                  className="lnk"
+                  disabled={saver.busy}
+                  onClick={() => void handleSubmit((valid) => saver.save(valid))()}
+                >
+                  {EDITOR.saveDraft}
+                </button>
+              )}
               {step === 5 ? (
                 <Button
                   variant="primary"
-                  disabled={!ready || saver.busy}
+                  disabled={(!rented && !ready) || saver.busy}
                   onClick={() => void handleSubmit((valid) => saver.submit(valid))()}
                 >
-                  {EDITOR.submit}
+                  {rented ? EDITOR.save : EDITOR.submit}
                 </Button>
               ) : (
                 <Button variant="primary" onClick={() => void go(step + 1)}>

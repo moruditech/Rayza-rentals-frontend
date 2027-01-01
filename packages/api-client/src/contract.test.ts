@@ -16,6 +16,7 @@ const schemas: Record<string, z.ZodType> = {
   PublicListing: pub.publicListingSchema,
   Sitemap: pub.sitemapSchema,
   Availability: pub.availabilitySchema,
+  DataExport: admin.dataExportSchema,
   Account: landlord.accountSchema,
   Property: landlord.propertySchema,
   Listing: landlord.listingSchema,

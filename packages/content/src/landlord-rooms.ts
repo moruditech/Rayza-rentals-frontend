@@ -13,6 +13,7 @@ export const ROOMS = {
     continue: 'Continue editing',
     edit: 'Edit',
     delete: 'Delete',
+    copy: 'Copy room',
     pause: 'Pause',
     rented: 'Mark rented',
     renew: 'Renew',
@@ -38,6 +39,7 @@ export const ROOMS = {
   },
   /** New. */
   relistReview: 'Sent for review.',
+  copied: 'Copied. Add photos to the new room.',
   changesInReview: 'Changes in review',
   /** New. */
   changed: 'This room has changed, so that could not be done. The list is now up to date.',
@@ -203,6 +205,8 @@ export const EDITOR = {
   savedToast: 'Draft saved',
   submitted: 'Submitted. We will review it soon.',
   sentBack: 'Saved. Tenants see the current version until we approve the changes.',
+  save: 'Save',
+  savedRented: 'Saved. Changes to rent or photos are reviewed when you relist.',
   liveSaved: 'Saved. Changes are live.',
   /** New. */
   saved: 'Saved.',

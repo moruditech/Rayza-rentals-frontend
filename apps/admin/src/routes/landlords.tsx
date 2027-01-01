@@ -1,6 +1,7 @@
 import { ADMIN_NAV } from '@rayza/content';
 import { Callout } from '@rayza/ui';
 import { useRole } from '../features/session/use-role';
+import { ExportData } from '../features/search/export-data';
 import { AddLandlord } from '../features/search/add-landlord';
 import { LandlordSearch } from '../features/search/landlord-search';
 import { LandlordTable } from '../features/search/landlord-table';
@@ -28,6 +29,11 @@ export function Component() {
       {items && !search.error ? (
         <div className="stack">
           <LandlordTable items={items} onChanged={changed} onEdited={edited} onRemoved={removed} />
+        </div>
+      ) : null}
+      {role === 'super_admin' ? (
+        <div className="stack">
+          <ExportData />
         </div>
       ) : null}
     </AppShell>

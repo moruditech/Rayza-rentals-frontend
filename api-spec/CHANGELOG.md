@@ -1,5 +1,10 @@
 # API specification changes
 
+## 2027-01-01: listings and admin
+
+- `POST /api/me/listings/{id}/copy`, `POST /api/admin/listings/{id}/lift-suspension`, `POST /api/admin/data-export`.
+- `PATCH` and photo calls now accept rented rooms.
+
 ## 2026-12-31: rent
 
 - A room can have several tenants. `GET /api/me/rent/{listingId}` returns `tenancies`.

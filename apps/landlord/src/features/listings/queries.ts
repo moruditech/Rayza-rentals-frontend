@@ -104,7 +104,7 @@ export function useRoomAction() {
       action,
     }: {
       id: string;
-      action: Exclude<RoomAction, 'edit' | 'comingSoon' | 'rent'>;
+      action: Exclude<RoomAction, 'edit' | 'comingSoon' | 'rent' | 'copy'>;
     }) => {
       if (action !== 'delete') return landlordApi.listingAction(id, action);
       await landlordApi.deleteListing(id);
@@ -121,8 +121,18 @@ export function useRoomAction() {
     },
   });
 
+  const copy = useMutation({
+    mutationFn: (id: string) => landlordApi.copyListing(id),
+    onSuccess: async (listing) => {
+      toast(ROOMS.copied);
+      await client.invalidateQueries({ queryKey: ['listings'] });
+      void navigate(`/listings/${listing.id}/edit`);
+    },
+    onError: (error) => toast(problemText(error), 'bad'),
+  });
+
   return {
-    busy: mutation.isPending,
+    busy: mutation.isPending || copy.isPending,
     run: (id: string, action: RoomAction) => {
       if (action === 'edit') void navigate(`/listings/${id}/edit`);
       else if (action === 'rent') void navigate(`/listings/${id}/rent`);
@@ -135,7 +145,7 @@ export function useRoomAction() {
       ) {
         toast(RENT.moveOutFirst, 'bad');
         void navigate(`/listings/${id}/rent`);
-      }
+      } else if (action === 'copy') copy.mutate(id);
       // Coming soon has its own dialog.
       else if (action !== 'comingSoon') mutation.mutate({ id, action });
     },

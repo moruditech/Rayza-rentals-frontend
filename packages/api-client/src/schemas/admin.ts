@@ -174,3 +174,6 @@ export type AdminStats = z.infer<typeof adminStatsSchema>;
 export type SystemStatus = z.infer<typeof systemStatusSchema>;
 export type AuditPage = z.infer<typeof auditPageSchema>;
 export type Staff = z.infer<typeof staffSchema>;
+
+/** Everything held about one person. The shape depends on what they have, so it is passed on as it is. */
+export const dataExportSchema = z.looseObject({ exportedAt: z.string() });

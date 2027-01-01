@@ -17,7 +17,7 @@ export function EditorLoader({ listingId }: { listingId?: string }) {
   if (!listings.data || !properties.data || !locations.data || !verifications.data) return null;
 
   const listing = listings.data.items.find((item) => item.id === listingId);
-  if (listingId && (!listing || listing.status === 'rented' || listing.status === 'suspended')) {
+  if (listingId && (!listing || listing.status === 'suspended')) {
     return <p className="lede">{PROBLEMS.notFound}</p>;
   }
 

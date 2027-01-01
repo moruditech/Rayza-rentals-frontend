@@ -148,6 +148,8 @@ export function createLandlordApi(options: ClientOptions) {
         path: `${listing(id)}/photos/${segment(photoId)}`,
       }),
 
+    copyListing: (id: string) =>
+      http.json(listingSchema, { method: 'POST', path: `${listing(id)}/copy` }),
     comingSoon: (id: string, freeFrom: string | null) =>
       http.json(listingSchema, {
         method: 'POST',

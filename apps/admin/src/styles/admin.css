@@ -338,4 +338,20 @@
       top: 90px;
     }
   }
+
+  .room-list {
+    list-style: none;
+    padding: 0;
+  }
+  .room-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .export-data {
+    padding: 20px;
+  }
 }

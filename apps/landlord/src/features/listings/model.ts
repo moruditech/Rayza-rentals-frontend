@@ -126,7 +126,16 @@ export function nextSort(current: Sort, key: SortKey): Sort {
 }
 
 export type RoomAction =
-  'edit' | 'delete' | 'pause' | 'resume' | 'rented' | 'renew' | 'relist' | 'comingSoon' | 'rent';
+  | 'edit'
+  | 'delete'
+  | 'pause'
+  | 'resume'
+  | 'rented'
+  | 'renew'
+  | 'relist'
+  | 'comingSoon'
+  | 'rent'
+  | 'copy';
 export interface ActionButton {
   action: RoomAction;
   label: string;
@@ -141,6 +150,9 @@ export function roomActions(
   const actions = statusActions(status);
   // A tenant can still be on record after the room is listed again.
   if (hasTenant && status !== 'rented') actions.more.push({ action: 'rent', label: RENT.title });
+  if (!['draft', 'rejected', 'suspended'].includes(status)) {
+    actions.more.push({ action: 'copy', label: ROOMS.actions.copy });
+  }
   return actions;
 }
 
@@ -169,6 +181,7 @@ function statusActions(status: Listing['status']): {
       return {
         main: { action: 'relist', label: actions.relist },
         more: [
+          edit,
           { action: 'comingSoon', label: SOON.action },
           { action: 'rent', label: RENT.title },
           remove,

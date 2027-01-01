@@ -11,6 +11,7 @@ import {
   blocklistEntrySchema,
   contactRequestSchema,
   createdLandlordSchema,
+  dataExportSchema,
   staffSchema,
   adminLoginReplySchema,
   reportSummarySchema,
@@ -112,6 +113,10 @@ export function createAdminApi(options: ClientOptions) {
       http.json(adminLandlordSchema, get(landlord(userId), call)),
     landlordRooms: (userId: string, call?: CallOptions) =>
       http.json(itemsOf(adminRoomSchema), get(`${landlord(userId)}/rooms`, call)),
+    liftSuspension: (listingId: string) =>
+      http.send(post(`/api/admin/listings/${id(listingId)}/lift-suspension`)),
+    exportData: (body: { email: string; mobile?: string }) =>
+      http.json(dataExportSchema, post('/api/admin/data-export', body)),
     changeEmail: (
       userId: string,
       body: {
