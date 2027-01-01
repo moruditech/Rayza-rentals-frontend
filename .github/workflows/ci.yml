@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, listings-admin]
+    branches: [main]
 
 permissions:
   contents: read
