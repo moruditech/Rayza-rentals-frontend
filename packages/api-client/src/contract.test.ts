@@ -38,6 +38,7 @@ const schemas: Record<string, z.ZodType> = {
   AuditPage: admin.auditPageSchema,
   WaitingCounts: landlord.waitingCountsSchema,
   RentSummaries: landlord.rentSummariesSchema,
+  RentOverview: landlord.rentOverviewSchema,
   Tenancy: landlord.tenancySchema,
   TenancyReply: landlord.tenancyReplySchema,
   ReceiptCheck: pub.receiptCheckSchema,
