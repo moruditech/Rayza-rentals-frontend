@@ -6,6 +6,7 @@ import { getLocations, searchRooms } from '../../lib/api';
 import { RoomSave } from '../saved/room-save';
 import { ApiDown } from '../site/api-down';
 import { SiteShell } from '../site/site-shell';
+import { AreaAlertForm } from './area-alert-form';
 import { cardView } from './card-view';
 import { FilterLink } from './filter-link';
 import { FilterRail } from './filter-rail';
@@ -128,6 +129,14 @@ export async function SearchView({
                 Show more rooms
               </a>
             </div>
+          ) : null}
+          {area ? (
+            <AreaAlertForm
+              key={`${area.id}-${state.max}`}
+              areaId={area.id}
+              areaName={area.name}
+              maxRand={state.max}
+            />
           ) : null}
         </section>
       </div>

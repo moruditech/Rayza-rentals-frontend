@@ -19,7 +19,7 @@ export const WAITING = {
   title: 'Email me when it is listed again',
   email: 'Email address',
   send: 'Email me',
-  done: 'We will email you.',
+  done: 'Check your email to confirm.',
   kept: 'Kept for up to 90 days.',
   privacy: 'Privacy notice',
   badEmail: 'Enter a valid email address.',
@@ -31,6 +31,26 @@ export const WAITING = {
   leave: 'Unsubscribe',
   left: 'You have been unsubscribed.',
   noLink: 'This link is not complete.',
+  confirmTitle: 'Confirm your email address',
+  confirm: 'Confirm',
+  confirmed: 'Confirmed. We will email you.',
+  expired: 'This link has expired or was already used.',
+} as const;
+
+export const AREA_ALERT = {
+  title: (area: string, upTo: string | undefined) =>
+    upTo ? `Email me new rooms in ${area} up to ${upTo}` : `Email me new rooms in ${area}`,
+  kept: 'Kept for up to 6 months.',
+} as const;
+
+export const SEARCH_EXTRAS = {
+  included: 'Included',
+  utilities: 'Water and electricity',
+  sharing: 'Sharing',
+  private: 'Private room',
+  shared: 'Shared room',
+  moveIn: 'Move in by',
+  apply: 'Apply date',
 } as const;
 
 export const RENT = {

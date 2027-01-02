@@ -106,6 +106,35 @@
             }
           },
           {
+            "name": "utilitiesOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sharing",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "private",
+                "shared"
+              ]
+            }
+          },
+          {
+            "name": "availableBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
             "name": "sort",
             "in": "query",
             "required": false,
@@ -2544,6 +2573,92 @@
                 },
                 "required": [
                   "token"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/waiting-list/confirm": {
+      "post": {
+        "summary": "Confirm an address with the emailed link",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Error. A 429 carries Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/area-alerts": {
+      "post": {
+        "summary": "Email me new rooms in this area",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "areaId": {
+                    "type": "string"
+                  },
+                  "maxRentCents": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "email",
+                  "areaId"
                 ]
               }
             }
@@ -7591,6 +7706,26 @@
                 },
                 "description": "Rooms in the result that accept each term."
               },
+              "utilities": {
+                "type": "integer",
+                "description": "Rooms in the result with water and electricity."
+              },
+              "sharing": {
+                "type": "object",
+                "properties": {
+                  "private": {
+                    "type": "integer"
+                  },
+                  "shared": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "private",
+                  "shared"
+                ],
+                "description": "Private and shared rooms, with every filter except this one applied."
+              },
               "visited": {
                 "type": "integer",
                 "description": "Rooms in the result that staff have visited."
@@ -7611,6 +7746,8 @@
               "areas",
               "roomTypes",
               "terms",
+              "utilities",
+              "sharing",
               "visited",
               "rentHistogram",
               "withoutMaxRent"

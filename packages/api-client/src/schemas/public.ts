@@ -45,6 +45,8 @@ export const searchPageSchema = z.object({
     areas: counts,
     roomTypes: counts,
     terms: counts,
+    utilities: z.int(),
+    sharing: z.object({ private: z.int(), shared: z.int() }),
     visited: z.int(),
     rentHistogram: z.array(z.int()),
     withoutMaxRent: z.int(),

@@ -71,6 +71,8 @@ export const routes = [
   { method: 'POST', path: '/api/listings/{slug}/waiting-list', status: 204, body: null },
   { method: 'GET', path: '/api/receipts/{code}', status: 200, body: f.receiptCheck },
   { method: 'POST', path: '/api/waiting-list/unsubscribe', status: 204, body: null },
+  { method: 'POST', path: '/api/waiting-list/confirm', status: 204, body: null },
+  { method: 'POST', path: '/api/area-alerts', status: 204, body: null },
   { method: 'POST', path: '/api/me/listings/{id}/copy', status: 201, body: f.listing },
   { method: 'POST', path: '/api/me/listings/{id}/coming-soon', status: 200, body: f.listing },
   {

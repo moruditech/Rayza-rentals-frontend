@@ -1,5 +1,11 @@
 # API specification changes
 
+## 2027-01-02: tenant and privacy
+
+- `GET /api/listings` takes `utilitiesOnly`, `sharing` and `availableBy`; facets add `utilities` and `sharing`.
+- New: `POST /api/waiting-list/confirm`, `POST /api/area-alerts`.
+- A waiting list address counts only after it is confirmed.
+
 ## 2027-01-01: listings and admin
 
 - `POST /api/me/listings/{id}/copy`, `POST /api/admin/listings/{id}/lift-suspension`, `POST /api/admin/data-export`.
