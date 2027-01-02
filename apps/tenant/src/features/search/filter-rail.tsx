@@ -1,5 +1,5 @@
 import type { Location, RoomType, SearchPage, Term } from '@rayza/api-client';
-import { ROOM_TYPE_LABELS, TERM_LABELS } from '@rayza/content';
+import { ROOM_TYPE_LABELS, SEARCH_EXTRAS, TERM_LABELS } from '@rayza/content';
 import { AreaPicker } from './area-picker';
 import { AutoForm } from './auto-form';
 import { FilterLink } from './filter-link';
@@ -105,6 +105,39 @@ export function FilterRail({
             />
           );
         })}
+      </section>
+      <section className="fs">
+        <h3>{SEARCH_EXTRAS.included}</h3>
+        <FilterOption
+          label={SEARCH_EXTRAS.utilities}
+          selected={state.utilities}
+          count={facets.utilities}
+          href={searchHref(state, { utilities: !state.utilities })}
+        />
+      </section>
+      <section className="fs">
+        <h3>{SEARCH_EXTRAS.sharing}</h3>
+        {(['private', 'shared'] as const).map((kind) => (
+          <FilterOption
+            key={kind}
+            label={SEARCH_EXTRAS[kind]}
+            selected={state.sharing === kind}
+            count={facets.sharing[kind]}
+            href={searchHref(state, { sharing: state.sharing === kind ? undefined : kind })}
+          />
+        ))}
+      </section>
+      <section className="fs">
+        <h3>
+          <label htmlFor="f-by">{SEARCH_EXTRAS.moveIn}</label>
+        </h3>
+        <AutoForm key={state.by ?? ''}>
+          <HiddenFields state={state} except={['by']} />
+          <input id="f-by" name="by" type="date" className="fi" defaultValue={state.by} />
+          <noscript>
+            <button className="btn sm block apply">{SEARCH_EXTRAS.apply}</button>
+          </noscript>
+        </AutoForm>
       </section>
       <section className="fs">
         <h3>Verification</h3>

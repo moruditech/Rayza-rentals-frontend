@@ -36,6 +36,8 @@ export const searchPage = {
     areas: { [ID]: 1 },
     roomTypes: { single_room: 1 },
     terms: { monthToMonth: 1 },
+    utilities: 1,
+    sharing: { private: 1, shared: 0 },
     visited: 0,
     rentHistogram: [0, 1],
     withoutMaxRent: 1,

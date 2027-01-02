@@ -115,8 +115,8 @@ export const PRIVACY: DocPageContent = {
       text: 'Each receipt has a code. Anyone who has the code can check the amount, month, date paid, method, room, landlord’s name and the tenant’s initials. After the tenant moves out or the room is deleted, this record is kept for 12 months and then deleted. Deleting the landlord’s account deletes it.',
     },
     {
-      heading: 'Waiting list',
-      text: 'If you ask to be emailed when a room is listed again, we keep your email address for that room and delete it after 90 days. Every email has a link to unsubscribe. The landlord sees only how many people are waiting.',
+      heading: 'Waiting list and room alerts',
+      text: 'If you ask to be emailed about a room or an area, we first send one email to confirm the address, and delete it after 2 days if you do not confirm. A waiting list address is kept for up to 90 days and an area alert for up to 6 months. Every later email has a link to unsubscribe. The landlord sees only how many people are waiting.',
     },
     {
       heading: 'Rent tracker',
@@ -148,11 +148,15 @@ export const PRIVACY: DocPageContent = {
     },
     {
       heading: 'Security',
-      text: 'Landlord contact details, addresses and documents, tenant records and waiting list emails are encrypted, passwords are stored only in scrambled form, and access is limited. Internet addresses are used to limit abuse and protect accounts.',
+      text: 'Landlord contact details, addresses and documents, tenant records, waiting list and alert emails are encrypted, passwords are stored only in scrambled form, and access is limited. Internet addresses are used to limit abuse and protect accounts.',
     },
     {
       heading: 'How long',
-      text: 'Verification documents are deleted within 30 days of a decision. Visit statistics and waiting list emails are deleted after 90 days. Photos of a removed room are deleted after 30 days; a fingerprint of each is kept to detect reuse. Other account information is kept while you have an account, unless the law requires longer.',
+      text: 'Verification documents are deleted within 30 days of a decision. Visit statistics are deleted after 90 days. Contact requests are deleted 90 days after they are closed and never kept longer than a year. Resolved reports are deleted after a year, and our record of staff and account actions after two years. Photos of a removed room are deleted after 30 days; a fingerprint of each is kept to detect reuse. Other account information is kept while you have an account, unless the law requires longer.',
+    },
+    {
+      heading: 'Backups',
+      text: 'We keep encrypted daily backups of the database for 30 days, so deleted information stays in them for up to 30 days. If we restore a backup, accounts deleted since it was made are deleted again. A copy of room photos is kept separately and removed 30 days after a photo is deleted.',
     },
     {
       heading: 'Cookies and storage',
